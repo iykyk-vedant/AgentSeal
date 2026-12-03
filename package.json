@@ -1,0 +1,27 @@
+{
+  "name": "agentseal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AgentSeal secure cloud coding workspace monorepo",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22.18.0 <23"
+  },
+  "scripts": {
+    "lint": "node scripts/lint.mjs",
+    "typecheck": "pnpm --filter @agentseal/policy build && pnpm --filter @agentseal/recorder build && pnpm --filter @agentseal/billing build && pnpm --filter @agentseal/ens build && pnpm --filter @agentseal/hedera build && node scripts/typecheck.mjs",
+    "test": "pnpm --filter @agentseal/policy build && pnpm --filter @agentseal/recorder build && pnpm --filter @agentseal/billing build && node scripts/run-tests.mjs",
+    "test:ui": "pnpm --filter @agentseal/dashboard test:e2e",
+    "test:ui:auth": "pnpm --filter @agentseal/dashboard test:e2e:auth",
+    "agentseal": "pnpm --filter @agentseal/cli exec tsx src/index.ts",
+    "verify:ci": "node scripts/verify-ci-failure.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/pg": "8.23.1",
+    "pg": "8.23.1",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3"
+  }
+}
