@@ -1,0 +1,13 @@
+Command: npx --yes --package=ui-ux-pro-max-cli@2.15.0 uipro init --ai codex
+Exit code: 0
+
+UI/UX Pro Max Installer
+
+info Installing for: Codex (.agents/skills/)
+- Installing files...
+√ Generated from templates!
+
+info Installed folders:
+  + .agents
+
+success UI/UX Pro Max installed successfully!

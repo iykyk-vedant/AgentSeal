@@ -1,0 +1,14 @@
+node=v18.19.1
+npm=9.2.0
+git=git version 2.43.0
+python=Python 3.12.3
+codex=codex-cli 0.173.0
+package=/usr/local/lib
+└── @openai/codex@0.173.0
+
+device_auth_option=      --device-auth
+exec_usage=Run Codex non-interactively
+
+timers=Wed 2026-12-02 21:34:43 UTC      1h 48min -                                  - agentseal-m00-expire-check.timer agentseal-m00-expire-check.service
+Wed 2026-12-02 21:34:43 UTC      1h 48min -                                  - agentseal-m00-expire.timer       agentseal-m00-expire.service
+service_accounts=

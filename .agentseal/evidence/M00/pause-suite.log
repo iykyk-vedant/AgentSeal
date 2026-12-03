@@ -1,0 +1,26 @@
+
+> agentseal@0.1.0 test D:\Agent_market_Ethglobal
+> node scripts/run-tests.mjs
+
+TAP version 13
+# Subtest: M00-T04 secret scanner rejects a synthetic credential fixture
+ok 1 - M00-T04 secret scanner rejects a synthetic credential fixture
+  ---
+  duration_ms: 54.3542
+  type: 'test'
+  ...
+# Subtest: M00-T05 CI installs the pinned pnpm before setup-node resolves its cache
+ok 2 - M00-T05 CI installs the pinned pnpm before setup-node resolves its cache
+  ---
+  duration_ms: 4.084
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 123.3286

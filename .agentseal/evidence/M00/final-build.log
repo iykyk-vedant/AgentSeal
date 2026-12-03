@@ -1,0 +1,5 @@
+
+> agentseal@0.1.0 build D:\Agent_market_Ethglobal
+> node scripts/build.mjs
+
+Foundation build passed. No application packages are in scope for M00.

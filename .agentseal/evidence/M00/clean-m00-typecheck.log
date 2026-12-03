@@ -1,0 +1,5 @@
+
+> agentseal@0.1.0 typecheck C:\Users\Vedant\AppData\Local\Temp\agentseal-m00-clean-abc5c59
+> node scripts/typecheck.mjs
+
+Typecheck not applicable: no TypeScript sources exist in the M00 foundation.

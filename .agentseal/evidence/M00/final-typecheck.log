@@ -1,0 +1,5 @@
+
+> agentseal@0.1.0 typecheck D:\Agent_market_Ethglobal
+> node scripts/typecheck.mjs
+
+Typecheck not applicable: no TypeScript sources exist in the M00 foundation.

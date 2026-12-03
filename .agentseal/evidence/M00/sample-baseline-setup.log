@@ -1,0 +1,15 @@
+workdir=/home/vedantgharat37_gmail_com/agentseal-smoke
+baseline_commit=0debaa7311e6fad00918bdf14d12a0b3fc56268c
+remotes=baseline_hash=76fdbe9130e8ef888aa6b07b27aba1427091b04f3d368a14cb0de38f34ef1adc
+Traceback (most recent call last):
+  File "/home/vedantgharat37_gmail_com/agentseal-smoke/smoke_test.py", line 3, in <module>
+    assert is_even(0) is True
+           ^^^^^^^^^^
+  File "/home/vedantgharat37_gmail_com/agentseal-smoke/sample.py", line 2, in is_even
+    raise NotImplementedError("M00 smoke task is not implemented")
+NotImplementedError: M00 smoke task is not implemented
+baseline_test_exit=1
+baseline_status:
+## master
+?? __pycache__/
+?? baseline-test.log

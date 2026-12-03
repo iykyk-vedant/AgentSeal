@@ -1,0 +1,3 @@
+Command: node scripts/verify-ci-failure.mjs
+M00-T02 failed: AgentSeal test runner did not reject the injected failing fixture.
+Exit code: 1

@@ -1,0 +1,30 @@
+TAP version 13
+# Subtest: M00-T02 CI test runner rejects a deliberately failing fixture
+not ok 1 - M00-T02 CI test runner rejects a deliberately failing fixture
+  ---
+  duration_ms: 76.6952
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m00\\m00-t02-ci-rejects-failing-fixture.test.mjs:9:1'
+  failureType: 'testCodeFailure'
+  error: 'the failing fixture must produce a nonzero exit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 0
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m00/m00-t02-ci-rejects-failing-fixture.test.mjs:15:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 183.136

@@ -1,0 +1,8 @@
+{
+  "name": "agentseal-m00-codex-20261203",
+  "status": "READY",
+  "sizeGb": "20",
+  "type": "https://www.googleapis.com/compute/v1/projects/basebugbunty/zones/us-central1-a/diskTypes/pd-standard",
+  "autoDelete": null,
+  "sourceImage": "https://www.googleapis.com/compute/v1/projects/ubuntu-os-cloud/global/images/ubuntu-2404-noble-amd64-v20261130"
+}

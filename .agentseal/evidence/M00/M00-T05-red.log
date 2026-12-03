@@ -1,0 +1,3 @@
+Command: pnpm test
+Exit code: 1
+M00-T05 failed: `CI must install pnpm with the supported setup action`; the workflow had no pnpm/action-setup step before setup-node's pnpm cache.

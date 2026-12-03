@@ -1,0 +1,44 @@
+[
+  {
+    "name": "agentseal-m00-ssh-deny",
+    "network": "https://www.googleapis.com/compute/v1/projects/basebugbunty/global/networks/default",
+    "direction": "INGRESS",
+    "priority": 900,
+    "sourceRanges": [
+      "0.0.0.0/0"
+    ],
+    "targetTags": [
+      "agentseal-m00-smoke"
+    ],
+    "allowed": null,
+    "denied": [
+      {
+        "IPProtocol": "tcp",
+        "ports": [
+          "22"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "agentseal-m00-ssh-iap",
+    "network": "https://www.googleapis.com/compute/v1/projects/basebugbunty/global/networks/default",
+    "direction": "INGRESS",
+    "priority": 800,
+    "sourceRanges": [
+      "35.235.240.0/20"
+    ],
+    "targetTags": [
+      "agentseal-m00-smoke"
+    ],
+    "allowed": [
+      {
+        "IPProtocol": "tcp",
+        "ports": [
+          "22"
+        ]
+      }
+    ],
+    "denied": null
+  }
+]

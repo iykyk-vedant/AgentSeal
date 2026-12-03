@@ -1,0 +1,8 @@
+{
+  "name": "agentseal-m00-codex-20261203",
+  "status": "TERMINATED",
+  "creationTimestamp": "2026-12-03T01:10:18.446+05:30",
+  "machineType": "e2-standard-2",
+  "serviceAccounts": null,
+  "externalIp": null
+}

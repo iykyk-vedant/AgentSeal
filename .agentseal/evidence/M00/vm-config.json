@@ -1,0 +1,25 @@
+{
+  "project": "basebugbunty",
+  "name": "agentseal-m00-codex-20261203",
+  "zone": "us-central1-a",
+  "status": "RUNNING",
+  "machineType": "e2-standard-2",
+  "creationTimestamp": "2026-12-03T01:10:18.446+05:30",
+  "bootDiskSizeGb": 20,
+  "bootDiskType": "pd-standard",
+  "image": "ubuntu-2404-noble-amd64-v20261130",
+  "gpuCount": 0,
+  "serviceAccountCount": 0,
+  "network": "default",
+  "subnet": "default",
+  "networkTags": [
+    "agentseal-m00-smoke"
+  ],
+  "autoDeleteBootDisk": true,
+  "metadataKeys": [
+    "enable-oslogin",
+    "startup-script"
+  ],
+  "maxRuntimeMinutes": 120,
+  "startupPoweroffMinutes": 110
+}
