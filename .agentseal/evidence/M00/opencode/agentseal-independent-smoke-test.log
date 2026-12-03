@@ -1,0 +1,1 @@
+PASS: is_even handles zero, positive, negative, even and odd integers

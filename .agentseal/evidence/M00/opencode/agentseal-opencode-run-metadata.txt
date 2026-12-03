@@ -1,0 +1,6 @@
+OpenCode CLI: v2.4.3
+npm package: @opencode/cli@2.4.3
+Model: opencode/deepseek-v4.1-flash-free
+Authentication: no saved accounts (opencode auth list --format json returned [])
+Run mode: opencode run --standalone --format json --auto
+Task result: process exit 0; trace ends with step_finish reason stop

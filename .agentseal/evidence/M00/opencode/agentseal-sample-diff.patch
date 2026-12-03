@@ -1,0 +1,8 @@
+diff --git a/sample.py b/sample.py
+index b3bb1c5..4af32b5 100644
+--- a/sample.py
++++ b/sample.py
+@@ -1,2 +1,2 @@
+ def is_even(value):
+-    raise NotImplementedError("M00 smoke task is not implemented")
++    return value % 2 == 0
