@@ -1,0 +1,11 @@
+{
+  "login": "passed",
+  "identity": "owner",
+  "sessionRevocation": "passed",
+  "counts": {
+    "tenants": 1,
+    "users": 1,
+    "memberships": 1,
+    "owners": 1
+  }
+}

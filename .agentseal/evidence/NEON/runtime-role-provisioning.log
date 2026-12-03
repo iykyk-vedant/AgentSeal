@@ -1,0 +1,4 @@
+Provisioned agentseal_runtime using the Neon owner connection.
+Role flags: LOGIN only; NOSUPERUSER, NOCREATEDB, NOCREATEROLE, NOREPLICATION, NOBYPASSRLS.
+Granted AgentSeal schema table DML and sequence access; revoked all privileges on schema_migrations.
+Generated runtime password stored only in ignored apps/api/.env; not printed or committed.

@@ -1,0 +1,7 @@
+{
+  "role": "agentseal_runtime",
+  "elevatedAttributes": false,
+  "migrationMetadataAccess": false,
+  "tenantRows": 1,
+  "userRows": 1
+}

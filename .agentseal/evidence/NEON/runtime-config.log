@@ -1,0 +1,4 @@
+apps/api/.env uses the locally generated agentseal_runtime Neon role and required TLS/channel binding.
+apps/api/.env.migrations separately holds the owner credential solely for schema migrations.
+Both environment files are ignored by Git. Neither URL nor password appears in evidence.
+DATABASE_HOSTADDR is locally set to a Google DNS-over-HTTPS-resolved Neon endpoint address; TLS verifies the hostname.

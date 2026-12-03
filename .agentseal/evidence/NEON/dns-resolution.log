@@ -1,0 +1,3 @@
+System A and AAAA lookups failed for the Neon pooler hostname.
+Google DNS-over-HTTPS returned A records 77.112.129.102, 3.14.138.241, and 3.142.41.151.
+The migration and direct connection verification succeeded using temporary host address 3.14.138.241; TLS hostname verification remained enabled.

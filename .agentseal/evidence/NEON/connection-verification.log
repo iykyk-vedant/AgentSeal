@@ -1,0 +1,3 @@
+Command: API PostgreSQL driver connection and read-only verification.
+Result: Neon connection verified. PostgreSQL 18.7 (3190d2f); AgentSeal migrations 001-005 present; tenant rows=0.
+Credential and connection URL omitted.

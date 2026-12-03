@@ -1,0 +1,4 @@
+One initial owner account, workspace, membership, and owner role created in Neon.
+Initial password was exposed in chat and rotated immediately; existing sessions revoked.
+Fresh password was DPAPI-encrypted locally and verified with successful owner login/logout.
+No plaintext password is committed or present in evidence.

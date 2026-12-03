@@ -1,0 +1,46 @@
+{
+  "connection": {
+    "role": "neondb_owner",
+    "database": "neondb",
+    "server": "PostgreSQL 18.7"
+  },
+  "roles": [
+    {
+      "rolname": "neondb_owner",
+      "rolcanlogin": true,
+      "rolsuper": false,
+      "rolcreatedb": true,
+      "rolcreaterole": true,
+      "rolbypassrls": true
+    }
+  ],
+  "tables": [
+    "audit_events",
+    "credit_deposits",
+    "credit_ledger_entries",
+    "credit_reservations",
+    "membership_roles",
+    "memberships",
+    "outbox_events",
+    "project_pairings",
+    "project_sync_tokens",
+    "projects",
+    "schema_migrations",
+    "sessions",
+    "snapshots",
+    "tasks",
+    "tenants",
+    "users"
+  ],
+  "migrations": [
+    "001_m01.sql",
+    "002_membership_roles.sql",
+    "003_project_snapshots.sql",
+    "004_immutable_snapshots.sql",
+    "005_billing_ledger.sql"
+  ],
+  "accountCounts": {
+    "tenants": 0,
+    "users": 0
+  }
+}

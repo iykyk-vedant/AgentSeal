@@ -1,0 +1,3 @@
+Fresh DPAPI-protected password authenticated successfully through the API.
+Owner identity and membership were verified.
+Session logout returned success and session row was confirmed absent.

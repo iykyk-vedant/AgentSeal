@@ -1,0 +1,3 @@
+Initial AgentSeal owner account and workspace created through runtime role.
+Password generated using cryptographic random bytes, scrypt-hashed before insert, and never printed.
+No personal account data or password included in this log.
