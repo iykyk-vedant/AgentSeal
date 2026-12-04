@@ -1,0 +1,8 @@
+--- /mnt/d/Agent_market_Ethglobal/.agentseal/evidence/M05/local-linux-smoke/sample.before.py	2026-12-03 20:22:43.154305300 +0000
++++ /mnt/d/Agent_market_Ethglobal/.agentseal/evidence/M05/local-linux-smoke/sample.after.py	2026-12-03 20:22:53.676550500 +0000
+@@ -1,4 +1,4 @@
+ def result():
+-    return "before"
++    return "after"
+ 
+ print(result())

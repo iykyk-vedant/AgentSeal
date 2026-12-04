@@ -1,0 +1,46 @@
+Running as unit: agentseal-m05-local-opencode.service; invocation ID: e68ca5d93bfd44fd9824881f89ef6f35
+/usr/bin/strace: Process 33 attached
+/usr/bin/strace: Process 34 attached
+/usr/bin/strace: Process 35 attached
+/usr/bin/strace: Process 36 attached
+/usr/bin/strace: Process 37 attached
+/usr/bin/strace: Process 38 attached
+/usr/bin/strace: Process 39 attached
+/usr/bin/strace: Process 40 attached
+/usr/bin/strace: Process 41 attached
+/usr/bin/strace: Process 42 attached
+[pid    42] connect(9, {sa_family=AF_INET, sin_port=htons(49375), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+[pid    42] connect(10, {sa_family=AF_INET, sin_port=htons(49375), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+/usr/bin/strace: Process 48 attached
+/usr/bin/strace: Process 49 attached
+/usr/bin/strace: Process 50 attached
+/usr/bin/strace: Process 51 attached
+/usr/bin/strace: Process 52 attached
+/usr/bin/strace: Process 53 attached
+/usr/bin/strace: Process 54 attached
+[pid    42] connect(11, {sa_family=AF_INET, sin_port=htons(49375), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+[pid    54] +++ exited with 0 +++
+[pid    53] +++ exited with 0 +++
+[pid    52] +++ exited with 0 +++
+[pid    51] +++ exited with 0 +++
+[pid    50] +++ exited with 0 +++
+[pid    49] +++ exited with 0 +++
+[pid    48] +++ exited with 0 +++
+[pid    42] +++ exited with 0 +++
+[pid    41] +++ exited with 0 +++
+[pid    40] +++ exited with 0 +++
+[pid    39] +++ exited with 0 +++
+[pid    38] +++ exited with 0 +++
+[pid    37] +++ exited with 0 +++
+[pid    36] +++ exited with 0 +++
+[pid    35] +++ exited with 0 +++
+[pid    34] +++ exited with 0 +++
+[pid    33] +++ exited with 0 +++
++++ exited with 0 +++
+server listening on http://127.0.0.1:49375
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8.846s
+CPU time consumed: 3.800s
+Memory peak: 419.9M
+Memory swap peak: 0B

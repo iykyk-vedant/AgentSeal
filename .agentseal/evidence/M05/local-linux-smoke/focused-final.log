@@ -1,0 +1,232 @@
+TAP version 13
+# Subtest: GCP smoke configuration is pinned to the owner-authorized project, instance, disk, OS, runtime, and spend cap
+ok 1 - GCP smoke configuration is pinned to the owner-authorized project, instance, disk, OS, runtime, and spend cap
+  ---
+  duration_ms: 2.3598
+  type: 'test'
+  ...
+# Subtest: agent sandbox runs under a dedicated unprivileged host UID with root mapped only inside isolated namespaces
+ok 2 - agent sandbox runs under a dedicated unprivileged host UID with root mapped only inside isolated namespaces
+  ---
+  duration_ms: 0.9215
+  type: 'test'
+  ...
+# Subtest: sandbox identity files are minimal and bind read-only system lookup configuration
+ok 3 - sandbox identity files are minimal and bind read-only system lookup configuration
+  ---
+  duration_ms: 7.6225
+  type: 'test'
+  ...
+# Subtest: OpenCode stdout and stderr are both retained and failures include stderr diagnostics
+ok 4 - OpenCode stdout and stderr are both retained and failures include stderr diagnostics
+  ---
+  duration_ms: 14.374
+  type: 'test'
+  ...
+# Subtest: VM-side OpenCode provider DNS output retains every A record and excludes metadata or invalid answers
+ok 5 - VM-side OpenCode provider DNS output retains every A record and excludes metadata or invalid answers
+  ---
+  duration_ms: 2.4276
+  type: 'test'
+  ...
+# Subtest: cancellation SSH command pins the VM host key on Windows
+ok 6 - cancellation SSH command pins the VM host key on Windows
+  ---
+  duration_ms: 1.5043
+  type: 'test'
+  ...
+# Subtest: trusted verifier maps root inside namespaces while remaining UID 10001 on the host
+ok 7 - trusted verifier maps root inside namespaces while remaining UID 10001 on the host
+  ---
+  duration_ms: 1.3142
+  type: 'test'
+  ...
+# Subtest: VM staging uploads the archived snapshot, immutable prompt, and trusted verifier to their required paths
+ok 8 - VM staging uploads the archived snapshot, immutable prompt, and trusted verifier to their required paths
+  ---
+  duration_ms: 1.2393
+  type: 'test'
+  ...
+# Subtest: cloud firewall denies all egress except the OpenCode model endpoint and blocks public SSH
+ok 9 - cloud firewall denies all egress except the OpenCode model endpoint and blocks public SSH
+  ---
+  duration_ms: 1.2923
+  type: 'test'
+  ...
+# Subtest: VM host firewall keeps every provider A record reachable, permits only loopback local RPC, and denies metadata and all other egress
+ok 10 - VM host firewall keeps every provider A record reachable, permits only loopback local RPC, and denies metadata and all other egress
+  ---
+  duration_ms: 0.8596
+  type: 'test'
+  ...
+# Subtest: staged paths reject traversal, credentials, sockets, and protected host paths
+ok 11 - staged paths reject traversal, credentials, sockets, and protected host paths
+  ---
+  duration_ms: 1.1851
+  type: 'test'
+  ...
+# Subtest: before and after file content produces a deterministic reviewable unified diff
+ok 12 - before and after file content produces a deterministic reviewable unified diff
+  ---
+  duration_ms: 0.3699
+  type: 'test'
+  ...
+# Subtest: Node bootstrap verifies the downloaded archive filename against the upstream checksum manifest
+ok 13 - Node bootstrap verifies the downloaded archive filename against the upstream checksum manifest
+  ---
+  duration_ms: 0.2498
+  type: 'test'
+  ...
+# Subtest: an empty pre-cleanup evidence directory verifies as an empty manifest
+ok 14 - an empty pre-cleanup evidence directory verifies as an empty manifest
+  ---
+  duration_ms: 5.026
+  type: 'test'
+  ...
+# Subtest: delete response is verified by inventory when gcloud reports nonzero after deleting the resource
+ok 15 - delete response is verified by inventory when gcloud reports nonzero after deleting the resource
+  ---
+  duration_ms: 0.2989
+  type: 'test'
+  ...
+# Subtest: bootstrap readiness is confirmed from a host-visible serial signal before SSH connects
+ok 16 - bootstrap readiness is confirmed from a host-visible serial signal before SSH connects
+  ---
+  duration_ms: 0.1581
+  type: 'test'
+  ...
+# Subtest: IAP transport pins the SSH host key fingerprint emitted by the VM bootstrap
+ok 17 - IAP transport pins the SSH host key fingerprint emitted by the VM bootstrap
+  ---
+  duration_ms: 0.7362
+  type: 'test'
+  ...
+# Subtest: M06-T01 Linux Audit parser recognizes scoped exec, file deletion, rename, and network events only
+ok 18 - M06-T01 Linux Audit parser recognizes scoped exec, file deletion, rename, and network events only
+  ---
+  duration_ms: 4.2601
+  type: 'test'
+  ...
+# Subtest: M06-T01 Linux Audit install and cleanup commands target only the job-specific recorder rules
+ok 19 - M06-T01 Linux Audit install and cleanup commands target only the job-specific recorder rules
+  ---
+  duration_ms: 0.9752
+  type: 'test'
+  ...
+# Subtest: M06-T01 recorded Linux Audit cgroup scope is trusted when a short-lived pid has already exited
+ok 20 - M06-T01 recorded Linux Audit cgroup scope is trusted when a short-lived pid has already exited
+  ---
+  duration_ms: 0.3552
+  type: 'test'
+  ...
+# Subtest: M06-T05 partial Linux Audit setup removes only rules installed by this recorder
+ok 21 - M06-T05 partial Linux Audit setup removes only rules installed by this recorder
+  ---
+  duration_ms: 0.7377
+  type: 'test'
+  ...
+# Subtest: M06-T09 unauthenticated callers cannot list recorder evidence
+ok 22 - M06-T09 unauthenticated callers cannot list recorder evidence
+  ---
+  duration_ms: 98.644
+  type: 'test'
+  ...
+# Subtest: M06-T09 evidence API exposes tenant-scoped recorder status without raw event payloads
+ok 23 - M06-T09 evidence API exposes tenant-scoped recorder status without raw event payloads
+  ---
+  duration_ms: 102.0842
+  type: 'test'
+  ...
+# Subtest: M06-T09 trusted recorder batch ingestion verifies signatures, hides raw fields, deduplicates, and isolates tenants
+ok 24 - M06-T09 trusted recorder batch ingestion verifies signatures, hides raw fields, deduplicates, and isolates tenants
+  ---
+  duration_ms: 291.6382
+  type: 'test'
+  ...
+# Subtest: M06-T01 host recorder retains correlated process and file events with contiguous signed sequence
+ok 25 - M06-T01 host recorder retains correlated process and file events with contiguous signed sequence
+  ---
+  duration_ms: 12.1978
+  type: 'test'
+  ...
+# Subtest: M06-T02 deleting the local trace does not remove encrypted evidence retained by the vault
+ok 26 - M06-T02 deleting the local trace does not remove encrypted evidence retained by the vault
+  ---
+  duration_ms: 17.3849
+  type: 'test'
+  ...
+# Subtest: M06-T02 raw audit source is encrypted, digest-bound, idempotent, and tenant-scoped in the evidence vault
+ok 27 - M06-T02 raw audit source is encrypted, digest-bound, idempotent, and tenant-scoped in the evidence vault
+  ---
+  duration_ms: 14.3064
+  type: 'test'
+  ...
+# Subtest: M06-T03 tampering with a retained signed batch fails signature and digest verification
+ok 28 - M06-T03 tampering with a retained signed batch fails signature and digest verification
+  ---
+  duration_ms: 7.5435
+  type: 'test'
+  ...
+# Subtest: M06-T04 a missing event sequence is reported as an evidence gap
+ok 29 - M06-T04 a missing event sequence is reported as an evidence gap
+  ---
+  duration_ms: 2.5233
+  type: 'test'
+  ...
+# Subtest: M06-T05 stale heartbeat or dropped records stop the job and block release
+ok 30 - M06-T05 stale heartbeat or dropped records stop the job and block release
+  ---
+  duration_ms: 0.3486
+  type: 'test'
+  ...
+# Subtest: M06-T05 recorder watchdog invokes the supervisor stop callback once and stays fail-closed
+ok 31 - M06-T05 recorder watchdog invokes the supervisor stop callback once and stays fail-closed
+  ---
+  duration_ms: 0.4986
+  type: 'test'
+  ...
+# Subtest: M06-T06 retrying the same batch persists one idempotent evidence object
+ok 32 - M06-T06 retrying the same batch persists one idempotent evidence object
+  ---
+  duration_ms: 9.2857
+  type: 'test'
+  ...
+# Subtest: M06-T07 an absent HCS adapter refuses submission and cannot fabricate consensus verification
+ok 33 - M06-T07 an absent HCS adapter refuses submission and cannot fabricate consensus verification
+  ---
+  duration_ms: 1.023
+  type: 'test'
+  ...
+# Subtest: M06-T07 Mirror Node receipt verification requires the exact topic, sequence, time, and message
+ok 34 - M06-T07 Mirror Node receipt verification requires the exact topic, sequence, time, and message
+  ---
+  duration_ms: 1767.8434
+  type: 'test'
+  ...
+# Subtest: M06-T08 pending or missing consensus and incomplete recorder coverage block release
+ok 35 - M06-T08 pending or missing consensus and incomplete recorder coverage block release
+  ---
+  duration_ms: 0.2701
+  type: 'test'
+  ...
+# Subtest: M06-T09 evidence vault denies foreign tenant access and unsafe batch paths
+ok 36 - M06-T09 evidence vault denies foreign tenant access and unsafe batch paths
+  ---
+  duration_ms: 7.8811
+  type: 'test'
+  ...
+# Subtest: M06-T10 public HCS payload contains only opaque commitment metadata, not raw paths or source
+ok 37 - M06-T10 public HCS payload contains only opaque commitment metadata, not raw paths or source
+  ---
+  duration_ms: 7.1045
+  type: 'test'
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 37
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2277.5633

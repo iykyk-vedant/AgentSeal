@@ -1,0 +1,21 @@
+Running as unit: agentseal-m05-local-provider-probe.service; invocation ID: 15fc08bd9b1e493d9533fd5385cbc5e5
+HTTP/2 200 
+date: Thu, 03 Dec 2026 20:22:45 GMT
+content-type: application/json
+content-length: 140428
+access-control-allow-origin: *
+cache-control: no-store
+cf-placement: remote-IAD
+access-control-allow-headers: Content-Type, Authorization, X-Api-Key, X-Opencode-Org-Id, X-Org-Id, Anthropic-Version
+access-control-allow-methods: GET, OPTIONS
+server-timing: gateway;dur=0, total;dur=0
+x-opencode-log-id: 01a23d92-e0d2-7a9d-8796-e45aab58861e
+server: cloudflare
+cf-ray: a64549070da3f747-BOM
+
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 614ms
+CPU time consumed: 59ms
+Memory peak: 1.2M
+Memory swap peak: 0B

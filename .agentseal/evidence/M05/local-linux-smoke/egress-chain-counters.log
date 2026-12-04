@@ -1,0 +1,11 @@
+Chain ASL1dc8 (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 REJECT     0    --  *      *       0.0.0.0/0            169.254.169.254      reject-with icmp-port-unreachable
+    8   496 REJECT     17   --  *      *       0.0.0.0/0            0.0.0.0/0            udp dpt:53 reject-with icmp-port-unreachable
+    0     0 REJECT     6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:53 reject-with icmp-port-unreachable
+   48  7124 ACCEPT     6    --  *      *       0.0.0.0/0            127.0.0.1            tcp dpt:49375
+   43 26741 ACCEPT     6    --  *      lo      127.0.0.1            0.0.0.0/0            tcp spt:49375
+  111 53275 ACCEPT     6    --  *      *       0.0.0.0/0            104.18.10.66         tcp dpt:443
+    0     0 ACCEPT     6    --  *      *       0.0.0.0/0            104.18.11.66         tcp dpt:443
+    3   180 LOG        0    --  *      *       0.0.0.0/0            0.0.0.0/0            LOG flags 0 level 4 prefix "AGENTSEAL_BLOCK_ASL1dc8 "
+    3   180 REJECT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            reject-with icmp-port-unreachable
