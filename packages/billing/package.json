@@ -8,7 +8,12 @@
   "exports": {
     ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
     "./service": { "types": "./dist/service.d.ts", "import": "./dist/service.js" },
-    "./pricing": { "types": "./dist/pricing.d.ts", "import": "./dist/pricing.js" }
+    "./pricing": { "types": "./dist/pricing.d.ts", "import": "./dist/pricing.js" },
+    "./uniswap": { "types": "./dist/uniswap.d.ts", "import": "./dist/uniswap.js" }
+  },
+  "dependencies": {
+    "@agentseal/policy": "workspace:*",
+    "viem": "2.58.8"
   },
   "devDependencies": { "@types/pg": "8.23.1", "typescript": "5.9.3" }
 }
