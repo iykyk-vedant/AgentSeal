@@ -1,0 +1,14 @@
+{
+  "name": "@agentseal/billing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./service": { "types": "./dist/service.d.ts", "import": "./dist/service.js" },
+    "./pricing": { "types": "./dist/pricing.d.ts", "import": "./dist/pricing.js" }
+  },
+  "devDependencies": { "@types/pg": "8.23.1", "typescript": "5.9.3" }
+}
