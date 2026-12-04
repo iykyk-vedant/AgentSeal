@@ -1,0 +1,102 @@
+TAP version 13
+# Subtest: M05-T01 task run uses a stored snapshot, captures the agent result, and freezes without authorizing release
+not ok 1 - M05-T01 task run uses a stored snapshot, captures the agent result, and freezes without authorizing release
+  ---
+  duration_ms: 302.7237
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m05\\m05-t01-t08-task-runner.test.mjs:13:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":{"code":"not_found","message":"The requested resource was not found.","requestId":"1345461d-2d88-4510-862f-eca82b45a4c9"}}
+    
+    404 !== 202
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 202
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m05/m05-t01-t08-task-runner.test.mjs:20:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: M05-T05 a second active run for a project is rejected without a duplicate VM launch
+not ok 2 - M05-T05 a second active run for a project is rejected without a duplicate VM launch
+  ---
+  duration_ms: 128.4216
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m05\\m05-t01-t08-task-runner.test.mjs:29:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":{"code":"not_found","message":"The requested resource was not found.","requestId":"9024c45e-0487-4cbe-9e28-056756589e5f"}}
+    
+    404 !== 202
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 202
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m05/m05-t01-t08-task-runner.test.mjs:35:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M05-T06 the original prompt and digest are visible in RUNNING state before the runner receives control
+not ok 3 - M05-T06 the original prompt and digest are visible in RUNNING state before the runner receives control
+  ---
+  duration_ms: 106.2902
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m05\\m05-t01-t08-task-runner.test.mjs:46:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":{"code":"not_found","message":"The requested resource was not found.","requestId":"e38299fc-ebd0-4b22-9312-a9b9e7ba24ae"}}
+    
+    404 !== 202
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 202
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m05/m05-t01-t08-task-runner.test.mjs:53:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M05-T07 an unavailable runner and missing snapshot both fail closed
+not ok 4 - M05-T07 an unavailable runner and missing snapshot both fail closed
+  ---
+  duration_ms: 100.4649
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m05\\m05-t01-t08-task-runner.test.mjs:61:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":{"code":"not_found","message":"The requested resource was not found.","requestId":"5da01359-968d-4eac-bd40-4e9da884bd9f"}}
+    
+    404 !== 503
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 503
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m05/m05-t01-t08-task-runner.test.mjs:68:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1814.5716

@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: GCP smoke configuration is pinned to the owner-authorized project, instance, disk, OS, runtime, and spend cap
+ok 1 - GCP smoke configuration is pinned to the owner-authorized project, instance, disk, OS, runtime, and spend cap
+  ---
+  duration_ms: 1.03
+  type: 'test'
+  ...
+# Subtest: agent sandbox uses a nonroot PID namespace, writable staged workspace only, no host sockets or host credentials
+ok 2 - agent sandbox uses a nonroot PID namespace, writable staged workspace only, no host sockets or host credentials
+  ---
+  duration_ms: 0.2928
+  type: 'test'
+  ...
+# Subtest: cloud firewall denies all egress except the OpenCode model endpoint and blocks public SSH
+ok 3 - cloud firewall denies all egress except the OpenCode model endpoint and blocks public SSH
+  ---
+  duration_ms: 0.5405
+  type: 'test'
+  ...
+# Subtest: staged paths reject traversal, credentials, sockets, and protected host paths
+ok 4 - staged paths reject traversal, credentials, sockets, and protected host paths
+  ---
+  duration_ms: 0.6174
+  type: 'test'
+  ...
+# Subtest: before and after file content produces a deterministic reviewable unified diff
+ok 5 - before and after file content produces a deterministic reviewable unified diff
+  ---
+  duration_ms: 0.262
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 333.3839

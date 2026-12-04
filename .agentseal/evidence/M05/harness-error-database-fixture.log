@@ -1,0 +1,307 @@
+
+> agentseal@0.1.0 test D:\Agent_market_Ethglobal
+> pnpm --filter @agentseal/billing build && node scripts/run-tests.mjs
+
+
+> @agentseal/billing@0.1.0 build D:\Agent_market_Ethglobal\packages\billing
+> tsc -p tsconfig.json
+
+TAP version 13
+# Subtest: M00-T04 secret scanner rejects a synthetic credential fixture
+ok 1 - M00-T04 secret scanner rejects a synthetic credential fixture
+  ---
+  duration_ms: 251.9991
+  type: 'test'
+  ...
+# Subtest: M00-T05 CI installs the pinned pnpm before setup-node resolves its cache
+ok 2 - M00-T05 CI installs the pinned pnpm before setup-node resolves its cache
+  ---
+  duration_ms: 43.3271
+  type: 'test'
+  ...
+# Subtest: M01 database configuration requires TLS for remote Postgres and retains Neon hostname verification
+ok 3 - M01 database configuration requires TLS for remote Postgres and retains Neon hostname verification
+  ---
+  duration_ms: 157.3865
+  type: 'test'
+  ...
+# Subtest: M01 authentication rejects missing and unknown bearer sessions
+ok 4 - M01 authentication rejects missing and unknown bearer sessions
+  ---
+  duration_ms: 65.9215
+  type: 'test'
+  ...
+# Subtest: M01 authentication issues an opaque session for a valid password and revokes it on logout
+ok 5 - M01 authentication issues an opaque session for a valid password and revokes it on logout
+  ---
+  duration_ms: 345.7457
+  type: 'test'
+  ...
+# Subtest: M01-T01 tenant A cannot read or write tenant B projects and tasks
+ok 6 - M01-T01 tenant A cannot read or write tenant B projects and tasks
+  ---
+  duration_ms: 310.223
+  type: 'test'
+  ...
+# Subtest: M01-T02 developer without reviewer membership cannot approve
+ok 7 - M01-T02 developer without reviewer membership cannot approve
+  ---
+  duration_ms: 238.6553
+  type: 'test'
+  ...
+# Subtest: M01-T03 RUNNING to APPROVED transition is rejected
+ok 8 - M01-T03 RUNNING to APPROVED transition is rejected
+  ---
+  duration_ms: 273.7029
+  type: 'test'
+  ...
+# Subtest: M01-T04 repeated idempotency key and request returns the same task ID
+ok 9 - M01-T04 repeated idempotency key and request returns the same task ID
+  ---
+  duration_ms: 263.9621
+  type: 'test'
+  ...
+# Subtest: M01-T05 rejects invalid prompts and preserves a valid original prompt
+ok 10 - M01-T05 rejects invalid prompts and preserves a valid original prompt
+  ---
+  duration_ms: 346.6135
+  type: 'test'
+  ...
+# Subtest: M01-T06 concurrent expected-state transitions admit exactly one winner
+ok 11 - M01-T06 concurrent expected-state transitions admit exactly one winner
+  ---
+  duration_ms: 251.5799
+  type: 'test'
+  ...
+# Subtest: M01-T07 explicit reviewer grant augments developer membership and permits review
+ok 12 - M01-T07 explicit reviewer grant augments developer membership and permits review
+  ---
+  duration_ms: 262.2599
+  type: 'test'
+  ...
+# Subtest: M02 clean checkout accepts unchanged migrations with Windows CRLF checkout
+ok 13 - M02 clean checkout accepts unchanged migrations with Windows CRLF checkout
+  ---
+  duration_ms: 130.2294
+  type: 'test'
+  ...
+# Subtest: M02-T08 project overview lists only authenticated tenant projects
+ok 14 - M02-T08 project overview lists only authenticated tenant projects
+  ---
+  duration_ms: 214.6056
+  type: 'test'
+  ...
+# Subtest: M02-T11 a signed-in user can revoke their session before selecting a tenant
+ok 15 - M02-T11 a signed-in user can revoke their session before selecting a tenant
+  ---
+  duration_ms: 248.8157
+  type: 'test'
+  ...
+# Subtest: M03 API dev, migration and fixture commands load the ignored local .env file
+ok 16 - M03 API dev, migration and fixture commands load the ignored local .env file
+  ---
+  duration_ms: 2.896
+  type: 'test'
+  ...
+# Subtest: M03-T05/T07 real CLI logs in, connects, pushes and reports a snapshot without changing local files
+ok 17 - M03-T05/T07 real CLI logs in, connects, pushes and reports a snapshot without changing local files
+  ---
+  duration_ms: 1895.1229
+  type: 'test'
+  ...
+# Subtest: M03-T03 API rejects traversal paths in a snapshot manifest
+ok 18 - M03-T03 API rejects traversal paths in a snapshot manifest
+  ---
+  duration_ms: 317.5083
+  type: 'test'
+  ...
+# Subtest: M03-T04 API rejects a snapshot whose digest does not match its manifest
+ok 19 - M03-T04 API rejects a snapshot whose digest does not match its manifest
+  ---
+  duration_ms: 111.0749
+  type: 'test'
+  ...
+# Subtest: M03-T05 uploads and downloads an immutable snapshot with verified manifest and bytes
+ok 20 - M03-T05 uploads and downloads an immutable snapshot with verified manifest and bytes
+  ---
+  duration_ms: 154.1268
+  type: 'test'
+  ...
+# Subtest: M03-T06 project-scoped token cannot read another tenant project snapshot
+ok 21 - M03-T06 project-scoped token cannot read another tenant project snapshot
+  ---
+  duration_ms: 216.7632
+  type: 'test'
+  ...
+# Subtest: M03-T01 pairing codes are short-lived and single-use
+ok 22 - M03-T01 pairing codes are short-lived and single-use
+  ---
+  duration_ms: 229.994
+  type: 'test'
+  ...
+# Subtest: M03-T02 snapshot manifest lists included files and excludes secret contents explicitly
+ok 23 - M03-T02 snapshot manifest lists included files and excludes secret contents explicitly
+  ---
+  duration_ms: 88.0681
+  type: 'test'
+  ...
+# Subtest: M03-T03 snapshot refuses a symlink that escapes the selected project root
+ok 24 - M03-T03 snapshot refuses a symlink that escapes the selected project root
+  ---
+  duration_ms: 30.7116
+  type: 'test'
+  ...
+# Subtest: M03-T05 snapshot bytes are encrypted at rest and authenticated on read
+ok 25 - M03-T05 snapshot bytes are encrypted at rest and authenticated on read
+  ---
+  duration_ms: 37.007
+  type: 'test'
+  ...
+# Subtest: M04-T01 duplicate verified receipt credits a customer exactly once
+ok 26 - M04-T01 duplicate verified receipt credits a customer exactly once
+  ---
+  duration_ms: 349.3762
+  type: 'test'
+  ...
+# Subtest: M04-T01 live deposit endpoint fails closed when no provider verifier is configured
+ok 27 - M04-T01 live deposit endpoint fails closed when no provider verifier is configured
+  ---
+  duration_ms: 78.7967
+  type: 'test'
+  ...
+# Subtest: M04-T02 concurrent reservations cannot exceed a customer credit balance
+ok 28 - M04-T02 concurrent reservations cannot exceed a customer credit balance
+  ---
+  duration_ms: 300.9706
+  type: 'test'
+  ...
+# Subtest: M04-T03 insufficient credits deny admission before task or queue event creation
+ok 29 - M04-T03 insufficient credits deny admission before task or queue event creation
+  ---
+  duration_ms: 81.1372
+  type: 'test'
+  ...
+# Subtest: M04-T09 daily task spending limit is enforced atomically
+ok 30 - M04-T09 daily task spending limit is enforced atomically
+  ---
+  duration_ms: 468.6857
+  type: 'test'
+  ...
+# Subtest: M04-T04 settlement retry does not double-charge a reservation
+ok 31 - M04-T04 settlement retry does not double-charge a reservation
+  ---
+  duration_ms: 299.9676
+  type: 'test'
+  ...
+# Subtest: M04-T05 75 minutes plus closeout charge 35 cents and leave 8 dollars 45 cents
+ok 32 - M04-T05 75 minutes plus closeout charge 35 cents and leave 8 dollars 45 cents
+  ---
+  duration_ms: 240.0641
+  type: 'test'
+  ...
+# Subtest: M04-T06 completed monitoring settles before review and waiting for approval adds no charge
+ok 33 - M04-T06 completed monitoring settles before review and waiting for approval adds no charge
+  ---
+  duration_ms: 83.6127
+  type: 'test'
+  ...
+# Subtest: M04-T07 cancelled work charges measured time and shutdown while releasing unused reservation
+ok 34 - M04-T07 cancelled work charges measured time and shutdown while releasing unused reservation
+  ---
+  duration_ms: 82.3516
+  type: 'test'
+  ...
+# Subtest: M04-T08 customer liability remains distinct from revenue and temporary reservations
+ok 35 - M04-T08 customer liability remains distinct from revenue and temporary reservations
+  ---
+  duration_ms: 69.8288
+  type: 'test'
+  ...
+# Subtest: M04 billing workspace build emits declarations for every exported TypeScript entrypoint
+ok 36 - M04 billing workspace build emits declarations for every exported TypeScript entrypoint
+  ---
+  duration_ms: 1.0563
+  type: 'test'
+  ...
+# Subtest: M05-T01 task run uses a stored snapshot, captures the agent result, and freezes without authorizing release
+not ok 37 - M05-T01 task run uses a stored snapshot, captures the agent result, and freezes without authorizing release
+  ---
+  duration_ms: 133.4837
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m05\\m05-t01-t08-task-runner.test.mjs:13:1'
+  failureType: 'testCodeFailure'
+  error: 'inconsistent types deduced for parameter $1'
+  code: '42P08'
+  name: 'error'
+  stack: |-
+    D:\Agent_market_Ethglobal\node_modules\.pnpm\pg-pool@3.14.0_pg@8.23.1\node_modules\pg-pool\index.js:45:11
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async fixture (file:///D:/Agent_market_Ethglobal/tests/m05/helpers.mjs:63:3)
+    async TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m05/m05-t01-t08-task-runner.test.mjs:15:17)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: M05-T05 a second active run for a project is rejected without a duplicate VM launch
+not ok 38 - M05-T05 a second active run for a project is rejected without a duplicate VM launch
+  ---
+  duration_ms: 118.9737
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m05\\m05-t01-t08-task-runner.test.mjs:29:1'
+  failureType: 'testCodeFailure'
+  error: 'inconsistent types deduced for parameter $1'
+  code: '42P08'
+  name: 'error'
+  stack: |-
+    D:\Agent_market_Ethglobal\node_modules\.pnpm\pg-pool@3.14.0_pg@8.23.1\node_modules\pg-pool\index.js:45:11
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async fixture (file:///D:/Agent_market_Ethglobal/tests/m05/helpers.mjs:63:3)
+    async TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m05/m05-t01-t08-task-runner.test.mjs:32:17)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M05-T06 the original prompt and digest are visible in RUNNING state before the runner receives control
+not ok 39 - M05-T06 the original prompt and digest are visible in RUNNING state before the runner receives control
+  ---
+  duration_ms: 118.2012
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m05\\m05-t01-t08-task-runner.test.mjs:46:1'
+  failureType: 'testCodeFailure'
+  error: 'inconsistent types deduced for parameter $1'
+  code: '42P08'
+  name: 'error'
+  stack: |-
+    D:\Agent_market_Ethglobal\node_modules\.pnpm\pg-pool@3.14.0_pg@8.23.1\node_modules\pg-pool\index.js:45:11
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async fixture (file:///D:/Agent_market_Ethglobal/tests/m05/helpers.mjs:63:3)
+    async TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m05/m05-t01-t08-task-runner.test.mjs:48:17)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M05-T07 an unavailable runner and missing snapshot both fail closed
+not ok 40 - M05-T07 an unavailable runner and missing snapshot both fail closed
+  ---
+  duration_ms: 108.4438
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m05\\m05-t01-t08-task-runner.test.mjs:61:1'
+  failureType: 'testCodeFailure'
+  error: 'inconsistent types deduced for parameter $1'
+  code: '42P08'
+  name: 'error'
+  stack: |-
+    D:\Agent_market_Ethglobal\node_modules\.pnpm\pg-pool@3.14.0_pg@8.23.1\node_modules\pg-pool\index.js:45:11
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async fixture (file:///D:/Agent_market_Ethglobal/tests/m05/helpers.mjs:63:3)
+    async TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m05/m05-t01-t08-task-runner.test.mjs:64:17)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 36
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5032.3674
+ ELIFECYCLE  Test failed. See above for more details.

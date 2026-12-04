@@ -1,0 +1,63 @@
+
+> agentseal@0.1.0 build D:\Agent_market_Ethglobal
+> node scripts/build.mjs
+
+
+> @agentseal/billing@0.1.0 build D:\Agent_market_Ethglobal\packages\billing
+> tsc -p tsconfig.json
+
+
+> @agentseal/cli@0.1.0 build D:\Agent_market_Ethglobal\packages\cli
+> tsc -p tsconfig.json
+
+
+> @agentseal/api@0.1.0 build D:\Agent_market_Ethglobal\apps\api
+> tsc -p tsconfig.json
+
+
+> @agentseal/dashboard@0.1.0 build D:\Agent_market_Ethglobal\apps\dashboard
+> next build
+
+▲ Next.js 16.5.0 (Turbopack)
+✓ Running next.config.ts took 42ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1266ms
+  Running TypeScript ...
+  Finished TypeScript in 3.6s ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/16) ...
+  Generating static pages using 15 workers (4/16) 
+  Generating static pages using 15 workers (8/16) 
+  Generating static pages using 15 workers (12/16) 
+✓ Generating static pages using 15 workers (16/16) in 471ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/auth/login
+├ ƒ /api/auth/logout
+├ ƒ /api/auth/select-tenant
+├ ƒ /api/overview
+├ ƒ /api/projects
+├ ƒ /api/projects/[projectId]
+├ ƒ /api/projects/[projectId]/tasks
+├ ƒ /api/runner/status
+├ ƒ /api/session/me
+├ ƒ /api/tasks/[taskId]/cancel
+├ ƒ /api/tasks/[taskId]/events
+├ ƒ /api/tasks/[taskId]/run
+├ ƒ /api/wallet
+├ ○ /overview
+├ ○ /projects
+├ ƒ /projects/[projectId]/workspace
+├ ○ /setup
+├ ○ /sign-in
+└ ○ /wallet
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+AgentSeal workspace, API, and dashboard builds passed.

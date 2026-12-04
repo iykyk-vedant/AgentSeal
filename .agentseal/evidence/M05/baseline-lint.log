@@ -1,0 +1,6 @@
+
+> agentseal@0.1.0 lint D:\Agent_market_Ethglobal
+> node scripts/lint.mjs
+
+D:\Agent_market_Ethglobal\.agentseal\evidence\NEON\runtime-api-smoke.mjs:11: possible credential-assignment
+ ELIFECYCLE  Command failed with exit code 1.

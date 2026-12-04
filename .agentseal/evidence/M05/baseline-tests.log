@@ -1,0 +1,345 @@
+
+> agentseal@0.1.0 test D:\Agent_market_Ethglobal
+> pnpm --filter @agentseal/billing build && node scripts/run-tests.mjs
+
+
+> @agentseal/billing@0.1.0 build D:\Agent_market_Ethglobal\packages\billing
+> tsc -p tsconfig.json
+
+TAP version 13
+# Subtest: M00-T04 secret scanner rejects a synthetic credential fixture
+ok 1 - M00-T04 secret scanner rejects a synthetic credential fixture
+  ---
+  duration_ms: 169.4612
+  type: 'test'
+  ...
+# Subtest: M00-T05 CI installs the pinned pnpm before setup-node resolves its cache
+ok 2 - M00-T05 CI installs the pinned pnpm before setup-node resolves its cache
+  ---
+  duration_ms: 6.1891
+  type: 'test'
+  ...
+# Subtest: M01 database configuration requires TLS for remote Postgres and retains Neon hostname verification
+ok 3 - M01 database configuration requires TLS for remote Postgres and retains Neon hostname verification
+  ---
+  duration_ms: 161.0981
+  type: 'test'
+  ...
+# Subtest: M01 authentication rejects missing and unknown bearer sessions
+ok 4 - M01 authentication rejects missing and unknown bearer sessions
+  ---
+  duration_ms: 143.9891
+  type: 'test'
+  ...
+# Subtest: M01 authentication issues an opaque session for a valid password and revokes it on logout
+ok 5 - M01 authentication issues an opaque session for a valid password and revokes it on logout
+  ---
+  duration_ms: 435.1478
+  type: 'test'
+  ...
+# Subtest: M01-T01 tenant A cannot read or write tenant B projects and tasks
+ok 6 - M01-T01 tenant A cannot read or write tenant B projects and tasks
+  ---
+  duration_ms: 589.147
+  type: 'test'
+  ...
+# Subtest: M01-T02 developer without reviewer membership cannot approve
+ok 7 - M01-T02 developer without reviewer membership cannot approve
+  ---
+  duration_ms: 469.0145
+  type: 'test'
+  ...
+# Subtest: M01-T03 RUNNING to APPROVED transition is rejected
+ok 8 - M01-T03 RUNNING to APPROVED transition is rejected
+  ---
+  duration_ms: 497.8404
+  type: 'test'
+  ...
+# Subtest: M01-T04 repeated idempotency key and request returns the same task ID
+ok 9 - M01-T04 repeated idempotency key and request returns the same task ID
+  ---
+  duration_ms: 505.9606
+  type: 'test'
+  ...
+# Subtest: M01-T05 rejects invalid prompts and preserves a valid original prompt
+ok 10 - M01-T05 rejects invalid prompts and preserves a valid original prompt
+  ---
+  duration_ms: 610.72
+  type: 'test'
+  ...
+# Subtest: M01-T06 concurrent expected-state transitions admit exactly one winner
+ok 11 - M01-T06 concurrent expected-state transitions admit exactly one winner
+  ---
+  duration_ms: 461.6881
+  type: 'test'
+  ...
+# Subtest: M01-T07 explicit reviewer grant augments developer membership and permits review
+ok 12 - M01-T07 explicit reviewer grant augments developer membership and permits review
+  ---
+  duration_ms: 477.1601
+  type: 'test'
+  ...
+# Subtest: M02 clean checkout accepts unchanged migrations with Windows CRLF checkout
+ok 13 - M02 clean checkout accepts unchanged migrations with Windows CRLF checkout
+  ---
+  duration_ms: 189.284
+  type: 'test'
+  ...
+# Subtest: M02-T08 project overview lists only authenticated tenant projects
+ok 14 - M02-T08 project overview lists only authenticated tenant projects
+  ---
+  duration_ms: 473.3972
+  type: 'test'
+  ...
+# Subtest: M02-T11 a signed-in user can revoke their session before selecting a tenant
+ok 15 - M02-T11 a signed-in user can revoke their session before selecting a tenant
+  ---
+  duration_ms: 491.1718
+  type: 'test'
+  ...
+# Subtest: M03 API dev, migration and fixture commands load the ignored local .env file
+ok 16 - M03 API dev, migration and fixture commands load the ignored local .env file
+  ---
+  duration_ms: 1.9762
+  type: 'test'
+  ...
+# Subtest: M03-T05/T07 real CLI logs in, connects, pushes and reports a snapshot without changing local files
+ok 17 - M03-T05/T07 real CLI logs in, connects, pushes and reports a snapshot without changing local files
+  ---
+  duration_ms: 2464.6821
+  type: 'test'
+  ...
+# Subtest: M03-T03 API rejects traversal paths in a snapshot manifest
+ok 18 - M03-T03 API rejects traversal paths in a snapshot manifest
+  ---
+  duration_ms: 355.9882
+  type: 'test'
+  ...
+# Subtest: M03-T04 API rejects a snapshot whose digest does not match its manifest
+ok 19 - M03-T04 API rejects a snapshot whose digest does not match its manifest
+  ---
+  duration_ms: 124.6294
+  type: 'test'
+  ...
+# Subtest: M03-T05 uploads and downloads an immutable snapshot with verified manifest and bytes
+ok 20 - M03-T05 uploads and downloads an immutable snapshot with verified manifest and bytes
+  ---
+  duration_ms: 183.9438
+  type: 'test'
+  ...
+# Subtest: M03-T06 project-scoped token cannot read another tenant project snapshot
+ok 21 - M03-T06 project-scoped token cannot read another tenant project snapshot
+  ---
+  duration_ms: 253.8944
+  type: 'test'
+  ...
+# Subtest: M03-T01 pairing codes are short-lived and single-use
+ok 22 - M03-T01 pairing codes are short-lived and single-use
+  ---
+  duration_ms: 280.7204
+  type: 'test'
+  ...
+# Subtest: M03-T02 snapshot manifest lists included files and excludes secret contents explicitly
+ok 23 - M03-T02 snapshot manifest lists included files and excludes secret contents explicitly
+  ---
+  duration_ms: 81.7635
+  type: 'test'
+  ...
+# Subtest: M03-T03 snapshot refuses a symlink that escapes the selected project root
+ok 24 - M03-T03 snapshot refuses a symlink that escapes the selected project root
+  ---
+  duration_ms: 32.1035
+  type: 'test'
+  ...
+# Subtest: M03-T05 snapshot bytes are encrypted at rest and authenticated on read
+ok 25 - M03-T05 snapshot bytes are encrypted at rest and authenticated on read
+  ---
+  duration_ms: 53.4642
+  type: 'test'
+  ...
+# Subtest: M04-T01 duplicate verified receipt credits a customer exactly once
+not ok 26 - M04-T01 duplicate verified receipt credits a customer exactly once
+  ---
+  duration_ms: 48.5876
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m04\\m04-t01-deposits.test.mjs:5:1'
+  failureType: 'hookFailed'
+  error: 'database "agentseal_m04_test" does not exist'
+  code: '3D000'
+  name: 'error'
+  stack: |-
+    D:\Agent_market_Ethglobal\node_modules\.pnpm\pg-pool@3.14.0_pg@8.23.1\node_modules\pg-pool\index.js:45:11
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async migrate (D:\Agent_market_Ethglobal\apps\api\src\migrate.ts:11:18)
+    async TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m04\helpers.mjs:22:22)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: M04-T01 live deposit endpoint fails closed when no provider verifier is configured
+not ok 27 - M04-T01 live deposit endpoint fails closed when no provider verifier is configured
+  ---
+  duration_ms: 4.2626
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m04\\m04-t01-deposits.test.mjs:25:1'
+  failureType: 'hookFailed'
+  error: 'database "agentseal_m04_test" does not exist'
+  code: '3D000'
+  name: 'error'
+  stack: |-
+    D:\Agent_market_Ethglobal\node_modules\.pnpm\pg-pool@3.14.0_pg@8.23.1\node_modules\pg-pool\index.js:45:11
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async migrate (D:\Agent_market_Ethglobal\apps\api\src\migrate.ts:11:18)
+    async TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m04\helpers.mjs:22:22)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: M04-T02 concurrent reservations cannot exceed a customer credit balance
+not ok 28 - M04-T02 concurrent reservations cannot exceed a customer credit balance
+  ---
+  duration_ms: 48.8464
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m04\\m04-t02-t03-admission.test.mjs:5:1'
+  failureType: 'hookFailed'
+  error: 'database "agentseal_m04_test" does not exist'
+  code: '3D000'
+  name: 'error'
+  stack: |-
+    D:\Agent_market_Ethglobal\node_modules\.pnpm\pg-pool@3.14.0_pg@8.23.1\node_modules\pg-pool\index.js:45:11
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async migrate (D:\Agent_market_Ethglobal\apps\api\src\migrate.ts:11:18)
+    async TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m04\helpers.mjs:22:22)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: M04-T03 insufficient credits deny admission before task or queue event creation
+not ok 29 - M04-T03 insufficient credits deny admission before task or queue event creation
+  ---
+  duration_ms: 3.9649
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m04\\m04-t02-t03-admission.test.mjs:18:1'
+  failureType: 'hookFailed'
+  error: 'database "agentseal_m04_test" does not exist'
+  code: '3D000'
+  name: 'error'
+  stack: |-
+    D:\Agent_market_Ethglobal\node_modules\.pnpm\pg-pool@3.14.0_pg@8.23.1\node_modules\pg-pool\index.js:45:11
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async migrate (D:\Agent_market_Ethglobal\apps\api\src\migrate.ts:11:18)
+    async TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m04\helpers.mjs:22:22)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: M04-T09 daily task spending limit is enforced atomically
+not ok 30 - M04-T09 daily task spending limit is enforced atomically
+  ---
+  duration_ms: 0.1406
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m04\\m04-t02-t03-admission.test.mjs:27:1'
+  failureType: 'hookFailed'
+  error: 'database "agentseal_m04_test" does not exist'
+  code: '3D000'
+  name: 'error'
+  stack: |-
+    D:\Agent_market_Ethglobal\node_modules\.pnpm\pg-pool@3.14.0_pg@8.23.1\node_modules\pg-pool\index.js:45:11
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async migrate (D:\Agent_market_Ethglobal\apps\api\src\migrate.ts:11:18)
+    async TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m04\helpers.mjs:22:22)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: M04-T04 settlement retry does not double-charge a reservation
+not ok 31 - M04-T04 settlement retry does not double-charge a reservation
+  ---
+  duration_ms: 47.8754
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m04\\m04-t04-t08-settlement.test.mjs:12:1'
+  failureType: 'hookFailed'
+  error: 'database "agentseal_m04_test" does not exist'
+  code: '3D000'
+  name: 'error'
+  stack: |-
+    D:\Agent_market_Ethglobal\node_modules\.pnpm\pg-pool@3.14.0_pg@8.23.1\node_modules\pg-pool\index.js:45:11
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async migrate (D:\Agent_market_Ethglobal\apps\api\src\migrate.ts:11:18)
+    async TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m04\helpers.mjs:22:22)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: M04-T05 75 minutes plus closeout charge 35 cents and leave 8 dollars 45 cents
+not ok 32 - M04-T05 75 minutes plus closeout charge 35 cents and leave 8 dollars 45 cents
+  ---
+  duration_ms: 3.8074
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m04\\m04-t04-t08-settlement.test.mjs:28:1'
+  failureType: 'hookFailed'
+  error: 'database "agentseal_m04_test" does not exist'
+  code: '3D000'
+  name: 'error'
+  stack: |-
+    D:\Agent_market_Ethglobal\node_modules\.pnpm\pg-pool@3.14.0_pg@8.23.1\node_modules\pg-pool\index.js:45:11
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async migrate (D:\Agent_market_Ethglobal\apps\api\src\migrate.ts:11:18)
+    async TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m04\helpers.mjs:22:22)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: M04-T06 completed monitoring settles before review and waiting for approval adds no charge
+not ok 33 - M04-T06 completed monitoring settles before review and waiting for approval adds no charge
+  ---
+  duration_ms: 0.1527
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m04\\m04-t04-t08-settlement.test.mjs:51:1'
+  failureType: 'hookFailed'
+  error: 'database "agentseal_m04_test" does not exist'
+  code: '3D000'
+  name: 'error'
+  stack: |-
+    D:\Agent_market_Ethglobal\node_modules\.pnpm\pg-pool@3.14.0_pg@8.23.1\node_modules\pg-pool\index.js:45:11
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async migrate (D:\Agent_market_Ethglobal\apps\api\src\migrate.ts:11:18)
+    async TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m04\helpers.mjs:22:22)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: M04-T07 cancelled work charges measured time and shutdown while releasing unused reservation
+not ok 34 - M04-T07 cancelled work charges measured time and shutdown while releasing unused reservation
+  ---
+  duration_ms: 0.2545
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m04\\m04-t04-t08-settlement.test.mjs:69:1'
+  failureType: 'hookFailed'
+  error: 'database "agentseal_m04_test" does not exist'
+  code: '3D000'
+  name: 'error'
+  stack: |-
+    D:\Agent_market_Ethglobal\node_modules\.pnpm\pg-pool@3.14.0_pg@8.23.1\node_modules\pg-pool\index.js:45:11
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async migrate (D:\Agent_market_Ethglobal\apps\api\src\migrate.ts:11:18)
+    async TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m04\helpers.mjs:22:22)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: M04-T08 customer liability remains distinct from revenue and temporary reservations
+not ok 35 - M04-T08 customer liability remains distinct from revenue and temporary reservations
+  ---
+  duration_ms: 0.125
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m04\\m04-t04-t08-settlement.test.mjs:85:1'
+  failureType: 'hookFailed'
+  error: 'database "agentseal_m04_test" does not exist'
+  code: '3D000'
+  name: 'error'
+  stack: |-
+    D:\Agent_market_Ethglobal\node_modules\.pnpm\pg-pool@3.14.0_pg@8.23.1\node_modules\pg-pool\index.js:45:11
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async migrate (D:\Agent_market_Ethglobal\apps\api\src\migrate.ts:11:18)
+    async TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m04\helpers.mjs:22:22)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+  ...
+# Subtest: M04 billing workspace build emits declarations for every exported TypeScript entrypoint
+ok 36 - M04 billing workspace build emits declarations for every exported TypeScript entrypoint
+  ---
+  duration_ms: 1.6922
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 26
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5862.9211
+ ELIFECYCLE  Test failed. See above for more details.

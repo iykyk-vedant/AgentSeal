@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "D:\Agent_market_Ethglobal\fixtures\m05-python-is-even\smoke_test.py", line 4, in <module>
+    assert is_even(0) is True
+           ^^^^^^^^^^^^^^^^^^
+AssertionError
