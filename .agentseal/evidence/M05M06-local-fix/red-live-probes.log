@@ -1,0 +1,176 @@
+TAP version 13
+# Subtest: GCP smoke configuration is pinned to the owner-authorized project, instance, disk, OS, runtime, and spend cap
+ok 1 - GCP smoke configuration is pinned to the owner-authorized project, instance, disk, OS, runtime, and spend cap
+  ---
+  duration_ms: 2.672
+  type: 'test'
+  ...
+# Subtest: agent sandbox runs under a dedicated unprivileged host UID with root mapped only inside isolated namespaces
+ok 2 - agent sandbox runs under a dedicated unprivileged host UID with root mapped only inside isolated namespaces
+  ---
+  duration_ms: 1.9784
+  type: 'test'
+  ...
+# Subtest: sandbox identity files are minimal and bind read-only system lookup configuration
+ok 3 - sandbox identity files are minimal and bind read-only system lookup configuration
+  ---
+  duration_ms: 1.8628
+  type: 'test'
+  ...
+# Subtest: M06 runner partitions audit events around already-buffered heartbeats without exceeding 1,000 per batch
+ok 4 - M06 runner partitions audit events around already-buffered heartbeats without exceeding 1,000 per batch
+  ---
+  duration_ms: 0.5157
+  type: 'test'
+  ...
+# Subtest: M05-T02 trusted verifier checks a real host dummy path and Docker socket are not reachable in bwrap
+not ok 5 - M05-T02 trusted verifier checks a real host dummy path and Docker socket are not reachable in bwrap
+  ---
+  duration_ms: 1.5714
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m05\\gcp-runner-policy.test.mjs:80:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /\/opt\/agentseal\/host-protected-dummy\.txt/. Input:
+    
+    'print("M05-T01 sample verified")'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'print("M05-T01 sample verified")'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m05/gcp-runner-policy.test.mjs:82:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M05-T03 timeout probe starts a child inside AppArmor+bwrap and verifies the whole process tree is stopped
+not ok 6 - M05-T03 timeout probe starts a child inside AppArmor+bwrap and verifies the whole process tree is stopped
+  ---
+  duration_ms: 11.6706
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m05\\gcp-runner-policy.test.mjs:89:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(command.includes('--property=User=10001'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m05/gcp-runner-policy.test.mjs:91:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: disposable VM cleanup explicitly stops the authorized instance before deletion
+ok 7 - disposable VM cleanup explicitly stops the authorized instance before deletion
+  ---
+  duration_ms: 0.4925
+  type: 'test'
+  ...
+# Subtest: OpenCode stdout and stderr are both retained and failures include stderr diagnostics
+ok 8 - OpenCode stdout and stderr are both retained and failures include stderr diagnostics
+  ---
+  duration_ms: 24.5221
+  type: 'test'
+  ...
+# Subtest: VM-side OpenCode provider DNS output retains every A record and excludes metadata or invalid answers
+ok 9 - VM-side OpenCode provider DNS output retains every A record and excludes metadata or invalid answers
+  ---
+  duration_ms: 2.8549
+  type: 'test'
+  ...
+# Subtest: cancellation SSH command pins the VM host key on Windows
+ok 10 - cancellation SSH command pins the VM host key on Windows
+  ---
+  duration_ms: 1.7203
+  type: 'test'
+  ...
+# Subtest: trusted verifier maps root inside namespaces while remaining UID 10001 on the host
+ok 11 - trusted verifier maps root inside namespaces while remaining UID 10001 on the host
+  ---
+  duration_ms: 0.6624
+  type: 'test'
+  ...
+# Subtest: VM staging uploads the archived snapshot, immutable prompt, and trusted verifier to their required paths
+ok 12 - VM staging uploads the archived snapshot, immutable prompt, and trusted verifier to their required paths
+  ---
+  duration_ms: 0.9447
+  type: 'test'
+  ...
+# Subtest: cloud firewall denies all egress except the OpenCode model endpoint and blocks public SSH
+ok 13 - cloud firewall denies all egress except the OpenCode model endpoint and blocks public SSH
+  ---
+  duration_ms: 1.274
+  type: 'test'
+  ...
+# Subtest: VM host firewall keeps every provider A record reachable, permits only loopback local RPC, and denies metadata and all other egress
+ok 14 - VM host firewall keeps every provider A record reachable, permits only loopback local RPC, and denies metadata and all other egress
+  ---
+  duration_ms: 0.5136
+  type: 'test'
+  ...
+# Subtest: staged paths reject traversal, credentials, sockets, and protected host paths
+ok 15 - staged paths reject traversal, credentials, sockets, and protected host paths
+  ---
+  duration_ms: 1.4383
+  type: 'test'
+  ...
+# Subtest: before and after file content produces a deterministic reviewable unified diff
+ok 16 - before and after file content produces a deterministic reviewable unified diff
+  ---
+  duration_ms: 0.4641
+  type: 'test'
+  ...
+# Subtest: Node bootstrap verifies the downloaded archive filename against the upstream checksum manifest
+ok 17 - Node bootstrap verifies the downloaded archive filename against the upstream checksum manifest
+  ---
+  duration_ms: 0.3461
+  type: 'test'
+  ...
+# Subtest: an empty pre-cleanup evidence directory verifies as an empty manifest
+ok 18 - an empty pre-cleanup evidence directory verifies as an empty manifest
+  ---
+  duration_ms: 10.3694
+  type: 'test'
+  ...
+# Subtest: delete response is verified by inventory when gcloud reports nonzero after deleting the resource
+ok 19 - delete response is verified by inventory when gcloud reports nonzero after deleting the resource
+  ---
+  duration_ms: 0.7341
+  type: 'test'
+  ...
+# Subtest: bootstrap readiness is confirmed from a host-visible serial signal before SSH connects
+ok 20 - bootstrap readiness is confirmed from a host-visible serial signal before SSH connects
+  ---
+  duration_ms: 0.4403
+  type: 'test'
+  ...
+# Subtest: IAP transport pins the SSH host key fingerprint emitted by the VM bootstrap
+ok 21 - IAP transport pins the SSH host key fingerprint emitted by the VM bootstrap
+  ---
+  duration_ms: 1.4534
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 19
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 357.9925

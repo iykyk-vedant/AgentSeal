@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: timeout probe launch allows Windows IAP and Plink to finish
+not ok 1 - timeout probe launch allows Windows IAP and Plink to finish
+  ---
+  duration_ms: 8.9391
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m05\\gcp-runner-policy.test.mjs:173:3'
+  failureType: 'testCodeFailure'
+  error: 'timeout probe launch deadline must be at least 30000 ms; received 15000 ms'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m05\gcp-runner-policy.test.mjs:178:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: raw audit export allows Windows IAP and Plink to finish
+not ok 2 - raw audit export allows Windows IAP and Plink to finish
+  ---
+  duration_ms: 1.7715
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m05\\gcp-runner-policy.test.mjs:173:3'
+  failureType: 'testCodeFailure'
+  error: 'raw audit export deadline must be at least 45000 ms; received 20000 ms'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m05\gcp-runner-policy.test.mjs:178:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: post-verifier host probe cleanup allows Windows IAP and Plink to finish
+not ok 3 - post-verifier host probe cleanup allows Windows IAP and Plink to finish
+  ---
+  duration_ms: 1.4439
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m05\\gcp-runner-policy.test.mjs:173:3'
+  failureType: 'testCodeFailure'
+  error: 'post-verifier host probe cleanup deadline must be at least 30000 ms; received 10000 ms'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m05\gcp-runner-policy.test.mjs:178:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 245.9075

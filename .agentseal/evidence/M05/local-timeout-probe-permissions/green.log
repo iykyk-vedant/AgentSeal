@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: M05-T03 timeout verifier checks the private probe directory as root and explains failures
+ok 1 - M05-T03 timeout verifier checks the private probe directory as root and explains failures
+  ---
+  duration_ms: 3.9172
+  type: 'test'
+  ...
+# Subtest: generated remote Bash scripts pass bash -n before any VM is booted
+ok 2 - generated remote Bash scripts pass bash -n before any VM is booted
+  ---
+  duration_ms: 1203.2433
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1975.1808
