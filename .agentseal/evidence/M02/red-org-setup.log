@@ -1,0 +1,47 @@
+[WebServer] (node:41632) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:40992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:14920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:37140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:25772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 ..\..\tests\ui\m02-acceptance.spec.ts:100:1 › M02-T09 organization setup chooses a server-validated membership (30.0s)
+
+
+  1) ..\..\tests\ui\m02-acceptance.spec.ts:100:1 › M02-T09 organization setup chooses a server-validated membership 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Open Example Engineering' })
+
+
+      109 |   await page.goto('/setup');
+      110 |   await expect(page.getByRole('heading', { name: 'Choose your organization' })).toBeVisible();
+    > 111 |   await page.getByRole('button', { name: 'Open Example Engineering' }).click();
+          |                                                                        ^
+      112 |   await expect(page).toHaveURL(/\/overview$/);
+      113 | });
+      114 |
+        at D:\Agent_market_Ethglobal\tests\ui\m02-acceptance.spec.ts:111:72
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m02-acceptance-M02-T09-org-182fb-server-validated-membership\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m02-acceptance-M02-T09-org-182fb-server-validated-membership\error-context.md
+
+  1 failed
+    ..\..\tests\ui\m02-acceptance.spec.ts:100:1 › M02-T09 organization setup chooses a server-validated membership 
+undefined
+D:\Agent_market_Ethglobal\apps\dashboard:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: playwright test --config playwright.config.ts --grep M02-T09

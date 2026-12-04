@@ -1,0 +1,34 @@
+
+> agentseal@0.1.0 test:ui:auth C:\Users\Vedant\AppData\Local\Temp\agentseal-m02-verify-b1102a6
+> pnpm --filter @agentseal/dashboard test:e2e:auth
+
+
+> @agentseal/dashboard@0.1.0 test:e2e:auth C:\Users\Vedant\AppData\Local\Temp\agentseal-m02-verify-b1102a6\apps\dashboard
+> playwright test --config playwright.auth.config.ts
+
+[WebServer] (node:10540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:40908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:37900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:31300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:40052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:36660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:37:1 › M02 auth proxy signs in, selects a verified tenant, loads real empty project data, and logs out (2.4s)
+  ok 2 ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:61:1 › M02 auth proxy refuses a tenant outside the signed-in memberships (622ms)
+  ok 3 ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:73:1 › M02 setup allows logout before choosing a tenant (798ms)
+
+  3 passed (12.8s)

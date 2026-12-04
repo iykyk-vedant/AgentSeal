@@ -1,0 +1,147 @@
+
+> agentseal@0.1.0 test:ui D:\Agent_market_Ethglobal
+> pnpm --filter @agentseal/dashboard test:e2e
+
+
+> @agentseal/dashboard@0.1.0 test:e2e D:\Agent_market_Ethglobal\apps\dashboard
+> playwright test
+
+[WebServer] (node:32100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:36084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:17224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 7 tests using 7 workers
+
+(node:34136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29392) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 6 ..\..\tests\ui\m02-acceptance.spec.ts:36:1 › M02-T03 320px shell has no page-level horizontal overflow (1.6s)
+  ok 5 ..\..\tests\ui\m02-acceptance.spec.ts:70:1 › M02-T06 API failure shows persistent retry and no fabricated KPIs (1.8s)
+  ok 2 ..\..\tests\ui\m02-acceptance.spec.ts:45:1 › M02-T04 shell matches six contracted viewports and saves screenshots (2.1s)
+[WebServer] ⨯ Error: Functions are not valid as a child of Client Components. This may happen if you return children instead of <children /> from render. Or maybe you meant to call this function rather than return it.
+[WebServer]   <... children={function children}>
+[WebServer]                 ^^^^^^^^^^^^^^^^^^^
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '413242977'
+[WebServer] }
+[WebServer] [browser] Uncaught Error: Functions are not valid as a child of Client Components. This may happen if you return children instead of <children /> from render. Or maybe you meant to call this function rather than return it.
+[WebServer]   <... children={function children}>
+[WebServer]                 ^^^^^^^^^^^^^^^^^^^
+  ok 3 ..\..\tests\ui\m02-acceptance.spec.ts:12:1 › M02-T01 unauthenticated overview redirects to sign-in without exposing workspace data (2.9s)
+  x  4 ..\..\tests\ui\m02-acceptance.spec.ts:58:1 › M02-T05 sign-in and overview have no serious or critical axe violations (3.2s)
+  x  1 ..\..\tests\ui\m02-acceptance.spec.ts:18:1 › M02-T02 workspace dialog traps keyboard focus and restores it to the trigger (6.8s)
+  x  7 ..\..\tests\ui\m02-acceptance.spec.ts:78:1 › M02-T07 navigation uses real links and marks the current page (8.0s)
+
+
+  1) ..\..\tests\ui\m02-acceptance.spec.ts:18:1 › M02-T02 workspace dialog traps keyboard focus and restores it to the trigger 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('dialog', { name: 'Workspace access' }).getByRole('button', { name: 'Close' })
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('dialog', { name: 'Workspace access' }).getByRole('button', { name: 'Close' }) with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'Workspace access' }).getByRole('button', { name: 'Close' })
+        14 × locator resolved to <button aria-label="Close" class="dialog-close">…</button>
+           - unexpected value "inactive"
+
+
+      28 |   await expect(dialog.getByRole('button', { name: 'Done' })).toBeFocused();
+      29 |   await page.keyboard.press('Tab');
+    > 30 |   await expect(dialog.getByRole('button', { name: 'Close' })).toBeFocused();
+         |                                                               ^
+      31 |   await page.keyboard.press('Escape');
+      32 |   await expect(dialog).not.toBeVisible();
+      33 |   await expect(trigger).toBeFocused();
+        at D:\Agent_market_Ethglobal\tests\ui\m02-acceptance.spec.ts:30:63
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m02-acceptance-M02-T02-wor-df974--restores-it-to-the-trigger\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m02-acceptance-M02-T02-wor-df974--restores-it-to-the-trigger\error-context.md
+
+  2) ..\..\tests\ui\m02-acceptance.spec.ts:58:1 › M02-T05 sign-in and overview have no serious or critical axe violations 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "color-contrast",
+    + ]
+
+      65 |   await expect(page.getByRole('heading', { name: 'Overview' })).toBeVisible();
+      66 |   results = await new AxeBuilder({ page }).analyze();
+    > 67 |   expect(results.violations.filter((item) => ['critical', 'serious'].includes(item.impact ?? '')).map((item) => item.id)).toEqual([]);
+         |                                                                                                                           ^
+      68 | });
+      69 |
+      70 | test('M02-T06 API failure shows persistent retry and no fabricated KPIs', async ({ page }) => {
+        at D:\Agent_market_Ethglobal\tests\ui\m02-acceptance.spec.ts:67:123
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m02-acceptance-M02-T05-sig-2fa74--or-critical-axe-violations\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m02-acceptance-M02-T05-sig-2fa74--or-critical-axe-violations\error-context.md
+
+  3) ..\..\tests\ui\m02-acceptance.spec.ts:78:1 › M02-T07 navigation uses real links and marks the current page 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('link', { name: 'Projects' })
+    Expected: "page"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('link', { name: 'Projects' }) with timeout 5000ms
+      - waiting for getByRole('link', { name: 'Projects' })
+
+
+      84 |   await page.getByRole('link', { name: 'Projects' }).click();
+      85 |   await expect(page).toHaveURL(/\/projects$/);
+    > 86 |   await expect(page.getByRole('link', { name: 'Projects' })).toHaveAttribute('aria-current', 'page');
+         |                                                              ^
+      87 |   await expect(page.getByRole('heading', { name: 'Projects' })).toBeVisible();
+      88 | });
+      89 |
+        at D:\Agent_market_Ethglobal\tests\ui\m02-acceptance.spec.ts:86:62
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m02-acceptance-M02-T07-nav-54991--and-marks-the-current-page\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m02-acceptance-M02-T07-nav-54991--and-marks-the-current-page\error-context.md
+
+  3 failed
+    ..\..\tests\ui\m02-acceptance.spec.ts:18:1 › M02-T02 workspace dialog traps keyboard focus and restores it to the trigger 
+    ..\..\tests\ui\m02-acceptance.spec.ts:58:1 › M02-T05 sign-in and overview have no serious or critical axe violations 
+    ..\..\tests\ui\m02-acceptance.spec.ts:78:1 › M02-T07 navigation uses real links and marks the current page 
+  4 passed (13.1s)
+D:\Agent_market_Ethglobal\apps\dashboard:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @agentseal/dashboard@0.1.0 test:e2e: `playwright test`
+Exit status 1
+ ELIFECYCLE  Command failed with exit code 1.

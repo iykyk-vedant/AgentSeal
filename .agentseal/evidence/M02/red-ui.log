@@ -1,0 +1,243 @@
+[WebServer] (node:29424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:12092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:3952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 7 tests using 7 workers
+
+(node:20104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9500) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:35540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  7 ..\..\tests\ui\m02-acceptance.spec.ts:58:1 › M02-T05 sign-in and overview have no serious or critical axe violations (6.5s)
+  x  4 ..\..\tests\ui\m02-acceptance.spec.ts:36:1 › M02-T03 320px shell has no page-level horizontal overflow (6.5s)
+  x  1 ..\..\tests\ui\m02-acceptance.spec.ts:12:1 › M02-T01 unauthenticated overview redirects to sign-in without exposing workspace data (6.5s)
+  x  2 ..\..\tests\ui\m02-acceptance.spec.ts:45:1 › M02-T04 shell matches six contracted viewports and saves screenshots (6.5s)
+  x  5 ..\..\tests\ui\m02-acceptance.spec.ts:70:1 › M02-T06 API failure shows persistent retry and no fabricated KPIs (6.6s)
+  x  3 ..\..\tests\ui\m02-acceptance.spec.ts:78:1 › M02-T07 navigation uses real links and marks the current page (6.5s)
+  x  6 ..\..\tests\ui\m02-acceptance.spec.ts:18:1 › M02-T02 workspace dialog traps keyboard focus and restores it to the trigger (30.1s)
+
+
+  1) ..\..\tests\ui\m02-acceptance.spec.ts:12:1 › M02-T01 unauthenticated overview redirects to sign-in without exposing workspace data 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/sign-in(?:\?.*)?$/
+    Received string:  "http://127.0.0.1:3100/overview"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        14 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:3100/overview"
+
+
+      12 | test('M02-T01 unauthenticated overview redirects to sign-in without exposing workspace data', async ({ page }) => {
+      13 |   await page.goto('/overview');
+    > 14 |   await expect(page).toHaveURL(/\/sign-in(?:\?.*)?$/);
+         |                      ^
+      15 |   await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
+      16 | });
+      17 |
+        at D:\Agent_market_Ethglobal\tests\ui\m02-acceptance.spec.ts:14:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m02-acceptance-M02-T01-una-bc2ae-out-exposing-workspace-data\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m02-acceptance-M02-T01-una-bc2ae-out-exposing-workspace-data\error-context.md
+
+  2) ..\..\tests\ui\m02-acceptance.spec.ts:18:1 › M02-T02 workspace dialog traps keyboard focus and restores it to the trigger 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.focus: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Workspace access' })
+
+
+      20 |   await page.goto('/overview');
+      21 |   const trigger = page.getByRole('button', { name: 'Workspace access' });
+    > 22 |   await trigger.focus();
+         |                 ^
+      23 |   await page.keyboard.press('Enter');
+      24 |   const dialog = page.getByRole('dialog', { name: 'Workspace access' });
+      25 |   await expect(dialog).toBeVisible();
+        at D:\Agent_market_Ethglobal\tests\ui\m02-acceptance.spec.ts:22:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m02-acceptance-M02-T02-wor-df974--restores-it-to-the-trigger\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m02-acceptance-M02-T02-wor-df974--restores-it-to-the-trigger\error-context.md
+
+  3) ..\..\tests\ui\m02-acceptance.spec.ts:36:1 › M02-T03 320px shell has no page-level horizontal overflow 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Overview' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Overview' }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Overview' })
+
+
+      38 |   await page.setViewportSize({ width: 320, height: 640 });
+      39 |   await page.goto('/overview');
+    > 40 |   await expect(page.getByRole('heading', { name: 'Overview' })).toBeVisible();
+         |                                                                 ^
+      41 |   const widths = await page.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
+      42 |   expect(widths.scroll, `document scroll width ${widths.scroll} exceeded ${widths.client}`).toBeLessThanOrEqual(widths.client);
+      43 | });
+        at D:\Agent_market_Ethglobal\tests\ui\m02-acceptance.spec.ts:40:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m02-acceptance-M02-T03-320-a06eb-e-level-horizontal-overflow\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m02-acceptance-M02-T03-320-a06eb-e-level-horizontal-overflow\error-context.md
+
+  4) ..\..\tests\ui\m02-acceptance.spec.ts:45:1 › M02-T04 shell matches six contracted viewports and saves screenshots 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Overview' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Overview' }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Overview' })
+
+
+      46 |   await signedIn(page);
+      47 |   await page.goto('/overview');
+    > 48 |   await expect(page.getByRole('heading', { name: 'Overview' })).toBeVisible();
+         |                                                                 ^
+      49 |   for (const [width, height] of [[1440, 900], [1280, 800], [1024, 768], [768, 1024], [390, 844], [320, 640]]) {
+      50 |     await page.setViewportSize({ width, height });
+      51 |     await expect(page.getByRole('heading', { name: 'Overview' })).toBeVisible();
+        at D:\Agent_market_Ethglobal\tests\ui\m02-acceptance.spec.ts:48:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m02-acceptance-M02-T04-she-de5c4-ports-and-saves-screenshots\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m02-acceptance-M02-T04-she-de5c4-ports-and-saves-screenshots\error-context.md
+
+  5) ..\..\tests\ui\m02-acceptance.spec.ts:58:1 › M02-T05 sign-in and overview have no serious or critical axe violations 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Sign in' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Sign in' }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Sign in' })
+
+
+      58 | test('M02-T05 sign-in and overview have no serious or critical axe violations', async ({ page }) => {
+      59 |   await page.goto('/sign-in');
+    > 60 |   await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
+         |                                                                ^
+      61 |   let results = await new AxeBuilder({ page }).analyze();
+      62 |   expect(results.violations.filter((item) => ['critical', 'serious'].includes(item.impact ?? '')).map((item) => item.id)).toEqual([]);
+      63 |   await signedIn(page);
+        at D:\Agent_market_Ethglobal\tests\ui\m02-acceptance.spec.ts:60:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m02-acceptance-M02-T05-sig-2fa74--or-critical-axe-violations\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m02-acceptance-M02-T05-sig-2fa74--or-critical-axe-violations\error-context.md
+
+  6) ..\..\tests\ui\m02-acceptance.spec.ts:70:1 › M02-T06 API failure shows persistent retry and no fabricated KPIs 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Retry' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Retry' }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Retry' })
+
+
+      71 |   await signedIn(page);
+      72 |   await page.goto('/overview');
+    > 73 |   await expect(page.getByRole('button', { name: 'Retry' })).toBeVisible();
+         |                                                             ^
+      74 |   await expect(page.getByText(/could not load workspace activity/i)).toBeVisible();
+      75 |   await expect(page.getByText(/\$\d+|\b\d+ running\b|\b\d+ awaiting review\b/i)).toHaveCount(0);
+      76 | });
+        at D:\Agent_market_Ethglobal\tests\ui\m02-acceptance.spec.ts:73:61
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m02-acceptance-M02-T06-API-bc030-etry-and-no-fabricated-KPIs\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m02-acceptance-M02-T06-API-bc030-etry-and-no-fabricated-KPIs\error-context.md
+
+  7) ..\..\tests\ui\m02-acceptance.spec.ts:78:1 › M02-T07 navigation uses real links and marks the current page 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('link', { name: 'Overview' })
+    Expected: "/overview"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('link', { name: 'Overview' }) with timeout 5000ms
+      - waiting for getByRole('link', { name: 'Overview' })
+
+
+      80 |   await page.goto('/overview');
+      81 |   const overview = page.getByRole('link', { name: 'Overview' });
+    > 82 |   await expect(overview).toHaveAttribute('href', '/overview');
+         |                          ^
+      83 |   await expect(overview).toHaveAttribute('aria-current', 'page');
+      84 |   await page.getByRole('link', { name: 'Projects' }).click();
+      85 |   await expect(page).toHaveURL(/\/projects$/);
+        at D:\Agent_market_Ethglobal\tests\ui\m02-acceptance.spec.ts:82:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m02-acceptance-M02-T07-nav-54991--and-marks-the-current-page\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m02-acceptance-M02-T07-nav-54991--and-marks-the-current-page\error-context.md
+
+  7 failed
+    ..\..\tests\ui\m02-acceptance.spec.ts:12:1 › M02-T01 unauthenticated overview redirects to sign-in without exposing workspace data 
+    ..\..\tests\ui\m02-acceptance.spec.ts:18:1 › M02-T02 workspace dialog traps keyboard focus and restores it to the trigger 
+    ..\..\tests\ui\m02-acceptance.spec.ts:36:1 › M02-T03 320px shell has no page-level horizontal overflow 
+    ..\..\tests\ui\m02-acceptance.spec.ts:45:1 › M02-T04 shell matches six contracted viewports and saves screenshots 
+    ..\..\tests\ui\m02-acceptance.spec.ts:58:1 › M02-T05 sign-in and overview have no serious or critical axe violations 
+    ..\..\tests\ui\m02-acceptance.spec.ts:70:1 › M02-T06 API failure shows persistent retry and no fabricated KPIs 
+    ..\..\tests\ui\m02-acceptance.spec.ts:78:1 › M02-T07 navigation uses real links and marks the current page 
+undefined
+D:\Agent_market_Ethglobal\apps\dashboard:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: playwright test --config playwright.config.ts

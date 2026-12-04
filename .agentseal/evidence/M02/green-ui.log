@@ -1,0 +1,42 @@
+
+> agentseal@0.1.0 test:ui D:\Agent_market_Ethglobal
+> pnpm --filter @agentseal/dashboard test:e2e
+
+
+> @agentseal/dashboard@0.1.0 test:e2e D:\Agent_market_Ethglobal\apps\dashboard
+> playwright test
+
+[WebServer] (node:14816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:16520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:11336) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:40968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 7 tests using 7 workers
+
+(node:19172) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:40304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39040) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3892) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:40920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 ..\..\tests\ui\m02-acceptance.spec.ts:36:1 › M02-T03 320px shell has no page-level horizontal overflow (1.5s)
+  ok 7 ..\..\tests\ui\m02-acceptance.spec.ts:70:1 › M02-T06 API failure shows persistent retry and no fabricated KPIs (1.4s)
+  ok 6 ..\..\tests\ui\m02-acceptance.spec.ts:18:1 › M02-T02 workspace dialog traps keyboard focus and restores it to the trigger (1.6s)
+  ok 1 ..\..\tests\ui\m02-acceptance.spec.ts:45:1 › M02-T04 shell matches six contracted viewports and saves screenshots (1.9s)
+  ok 2 ..\..\tests\ui\m02-acceptance.spec.ts:78:1 › M02-T07 navigation uses real links and marks the current page (2.0s)
+  ok 3 ..\..\tests\ui\m02-acceptance.spec.ts:12:1 › M02-T01 unauthenticated overview redirects to sign-in without exposing workspace data (2.2s)
+  ok 5 ..\..\tests\ui\m02-acceptance.spec.ts:58:1 › M02-T05 sign-in and overview have no serious or critical axe violations (2.7s)
+
+  7 passed (7.2s)

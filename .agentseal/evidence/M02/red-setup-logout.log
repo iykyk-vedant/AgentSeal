@@ -1,0 +1,60 @@
+[WebServer] (node:30460) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34612) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:18844) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:16088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:14128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:36988) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:73:1 › M02 setup allows logout before choosing a tenant (6.0s)
+
+
+  1) ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:73:1 › M02 setup allows logout before choosing a tenant 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Sign out' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Sign out' }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Sign out' })
+
+
+      77 |   await page.getByRole('button', { name: 'Sign in' }).click();
+      78 |   await expect(page).toHaveURL(/\/setup$/);
+    > 79 |   await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
+         |                                                                ^
+      80 |   await page.getByRole('button', { name: 'Sign out' }).click();
+      81 |   await expect(page).toHaveURL(/\/sign-in$/);
+      82 |   expect((await page.context().cookies()).some((cookie) => cookie.name === 'agentseal_session')).toBe(false);
+        at D:\Agent_market_Ethglobal\tests\ui-auth\m02-auth-proxy.spec.ts:79:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m02-auth-proxy-M02-setup-a-7f62b-ut-before-choosing-a-tenant\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m02-auth-proxy-M02-setup-a-7f62b-ut-before-choosing-a-tenant\error-context.md
+
+    Error Context: test-results\m02-auth-proxy-M02-setup-a-7f62b-ut-before-choosing-a-tenant\error-context.md
+
+  1 failed
+    ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:73:1 › M02 setup allows logout before choosing a tenant 
+undefined
+D:\Agent_market_Ethglobal\apps\dashboard:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: playwright test --config playwright.auth.config.ts --grep setup allows logout

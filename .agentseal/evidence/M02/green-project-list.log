@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: M02-T08 project overview lists only authenticated tenant projects
+ok 1 - M02-T08 project overview lists only authenticated tenant projects
+  ---
+  duration_ms: 78.9317
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 797.7926

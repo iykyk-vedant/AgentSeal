@@ -1,0 +1,45 @@
+
+> agentseal@0.1.0 build C:\Users\Vedant\AppData\Local\Temp\agentseal-m02-verify-b1102a6
+> node scripts/build.mjs
+
+
+> @agentseal/api@0.1.0 build C:\Users\Vedant\AppData\Local\Temp\agentseal-m02-verify-b1102a6\apps\api
+> tsc -p tsconfig.json
+
+
+> @agentseal/dashboard@0.1.0 build C:\Users\Vedant\AppData\Local\Temp\agentseal-m02-verify-b1102a6\apps\dashboard
+> next build
+
+▲ Next.js 16.5.0 (Turbopack)
+✓ Running next.config.ts took 47ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.2s
+  Running TypeScript ...
+  Finished TypeScript in 2.7s ...
+  Collecting page data using 13 workers ...
+  Generating static pages using 13 workers (0/12) ...
+  Generating static pages using 13 workers (3/12) 
+  Generating static pages using 13 workers (6/12) 
+  Generating static pages using 13 workers (9/12) 
+✓ Generating static pages using 13 workers (12/12) in 457ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/auth/login
+├ ƒ /api/auth/logout
+├ ƒ /api/auth/select-tenant
+├ ƒ /api/overview
+├ ƒ /api/session/me
+├ ○ /overview
+├ ○ /projects
+├ ○ /setup
+└ ○ /sign-in
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+AgentSeal workspace, API, and dashboard builds passed.

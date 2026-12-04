@@ -1,0 +1,33 @@
+TAP version 13
+# Subtest: M02-T11 a signed-in user can revoke their session before selecting a tenant
+not ok 1 - M02-T11 a signed-in user can revoke their session before selecting a tenant
+  ---
+  duration_ms: 75.977
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m02\\m02-t11-logout-before-tenant.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":{"code":"tenant_selection_required","message":"Select a tenant with the x-tenant-id header.","requestId":"7b7cb2d9-795b-40d7-beb2-6d679974dd0e"}}
+    
+    400 !== 204
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 204
+  actual: 400
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m02/m02-t11-logout-before-tenant.test.mjs:14:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 753.7383

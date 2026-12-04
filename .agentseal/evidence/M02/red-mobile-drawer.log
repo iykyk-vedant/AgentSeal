@@ -1,0 +1,45 @@
+[WebServer] (node:1784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:10796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:2192) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:25040) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:21212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 ..\..\tests\ui\m02-acceptance.spec.ts:45:1 › M02-T04 shell matches six contracted viewports and saves screenshots (591ms)
+
+
+  1) ..\..\tests\ui\m02-acceptance.spec.ts:45:1 › M02-T04 shell matches six contracted viewports and saves screenshots 
+
+    Error: mobile drawer was visible at 390px: {"client":390,"scroll":390,"sidebarWidth":290,"sidebarRight":290,"sidebarClass":"sidebar","sidebarTransform":"matrix(1, 0, 0, 1, 0, 0)","contentOffset":0,"headerHeight":56}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0
+    Received:    290
+
+      60 |     else if (width >= 1024) { expect(sizes.sidebarWidth).toBe(208); expect(sizes.headerHeight).toBe(64); }
+      61 |     else if (width >= 768) { expect(sizes.sidebarWidth).toBe(64); expect(sizes.headerHeight).toBe(56); }
+    > 62 |     else { expect(sizes.sidebarRight, `mobile drawer was visible at ${width}px: ${JSON.stringify(sizes)}`).toBeLessThanOrEqual(0); expect(sizes.contentOffset).toBe(0); expect(sizes.headerHeight).toBe(56); }
+         |                                                                                                            ^
+      63 |     await page.screenshot({ path: testInfo.outputPath(`M02-${width}x${height}.png`), fullPage: true });
+      64 |   }
+      65 | });
+        at D:\Agent_market_Ethglobal\tests\ui\m02-acceptance.spec.ts:62:108
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m02-acceptance-M02-T04-she-de5c4-ports-and-saves-screenshots\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m02-acceptance-M02-T04-she-de5c4-ports-and-saves-screenshots\error-context.md
+
+  1 failed
+    ..\..\tests\ui\m02-acceptance.spec.ts:45:1 › M02-T04 shell matches six contracted viewports and saves screenshots 
+undefined
+D:\Agent_market_Ethglobal\apps\dashboard:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: playwright test --config playwright.config.ts --grep M02-T04

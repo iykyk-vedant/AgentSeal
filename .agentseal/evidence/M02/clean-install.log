@@ -1,0 +1,34 @@
+Scope: all 3 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +121
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 121, reused 0, downloaded 47, added 6
+Progress: resolved 121, reused 0, downloaded 89, added 17
+Progress: resolved 121, reused 0, downloaded 110, added 56
+Progress: resolved 121, reused 0, downloaded 114, added 104
+Progress: resolved 121, reused 0, downloaded 116, added 114
+Progress: resolved 121, reused 0, downloaded 118, added 118
+Progress: resolved 121, reused 0, downloaded 119, added 118
+Progress: resolved 121, reused 0, downloaded 119, added 119
+Progress: resolved 121, reused 0, downloaded 120, added 119
+Progress: resolved 121, reused 0, downloaded 120, added 120
+Progress: resolved 121, reused 0, downloaded 121, added 120
+Progress: resolved 121, reused 0, downloaded 121, added 121
+Progress: resolved 121, reused 0, downloaded 121, added 121, done
+
+devDependencies:
++ @types/node 22.20.7
++ @types/pg 8.23.1
++ pg 8.23.1
++ tsx 4.20.6
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: esbuild@0.25.12.                                    │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 20.3s using pnpm v10.33.0

@@ -1,0 +1,49 @@
+[WebServer] (node:38396) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:21436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:40124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:7420) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:32896) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+M02 axe detail [{"id":"color-contrast","nodes":[{"target":[".eyebrow"],"summary":"Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #64748b, background color: #f7f8fa, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"}]}]
+  x  1 ..\..\tests\ui\m02-acceptance.spec.ts:58:1 › M02-T05 sign-in and overview have no serious or critical axe violations (1.3s)
+
+
+  1) ..\..\tests\ui\m02-acceptance.spec.ts:58:1 › M02-T05 sign-in and overview have no serious or critical axe violations 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "color-contrast",
+    + ]
+
+      66 |   results = await new AxeBuilder({ page }).analyze();
+      67 |   console.log('M02 axe detail', JSON.stringify(results.violations.filter((item) => ['critical', 'serious'].includes(item.impact ?? '')).map((item) => ({ id: item.id, nodes: item.nodes.map((node) => ({ target: node.target, summary: node.failureSummary })) }))));
+    > 68 |   expect(results.violations.filter((item) => ['critical', 'serious'].includes(item.impact ?? '')).map((item) => item.id)).toEqual([]);
+         |                                                                                                                           ^
+      69 | });
+      70 |
+      71 | test('M02-T06 API failure shows persistent retry and no fabricated KPIs', async ({ page }) => {
+        at D:\Agent_market_Ethglobal\tests\ui\m02-acceptance.spec.ts:68:123
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m02-acceptance-M02-T05-sig-2fa74--or-critical-axe-violations\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m02-acceptance-M02-T05-sig-2fa74--or-critical-axe-violations\error-context.md
+
+  1 failed
+    ..\..\tests\ui\m02-acceptance.spec.ts:58:1 › M02-T05 sign-in and overview have no serious or critical axe violations 
+undefined
+D:\Agent_market_Ethglobal\apps\dashboard:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: playwright test --config playwright.config.ts --grep M02-T05

@@ -1,0 +1,39 @@
+TAP version 13
+# Subtest: M02 clean checkout accepts unchanged migrations with Windows CRLF checkout
+not ok 1 - M02 clean checkout accepts unchanged migrations with Windows CRLF checkout
+  ---
+  duration_ms: 38.2257
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-m02-clean-1c92bf4\\tests\\m02\\m02-migration-line-ending.test.mjs:10:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted rejection.
+    Actual message: "Applied migration 001_m01.sql has changed."
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: 'Applied migration 001_m01.sql has changed.'
+  stack: |-
+    migrate (C:\Users\Vedant\AppData\Local\Temp\agentseal-m02-clean-1c92bf4\apps\api\src\migrate.ts:26:59)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async waitForActual (node:assert:565:5)
+    async Function.doesNotReject (node:assert:706:33)
+    async TestContext.<anonymous> (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-m02-clean-1c92bf4/tests/m02/m02-migration-line-ending.test.mjs:13:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  operator: 'doesNotReject'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-m02-clean-1c92bf4/tests/m02/m02-migration-line-ending.test.mjs:13:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 311.8529
