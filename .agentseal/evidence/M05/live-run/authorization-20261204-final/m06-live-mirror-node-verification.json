@@ -1,0 +1,36 @@
+{
+  "runId": "dfb9a793e1e7",
+  "vmName": "agentseal-m05-dfb9a793e1e7",
+  "sessionId": "b78bc295-cb05-4d81-999f-714736786e24",
+  "taskId": "7f4fffea-6c9e-437a-96b0-c0f226d44e13",
+  "coverageComplete": true,
+  "droppedEvents": 0,
+  "eventCount": 161,
+  "auditExport": {
+    "byteSize": 221696,
+    "lineCount": 774,
+    "lostBefore": 0,
+    "lostAfter": 0,
+    "ausearchExitCode": 0
+  },
+  "batch": {
+    "batchId": "b78bc295-cb05-4d81-999f-714736786e24_1_161",
+    "firstSequence": 1,
+    "lastSequence": 161,
+    "merkleRoot": "4a9500474fe81570ce87fc2b01b1578be8297df3c4e707c1d1b36235312b12bd",
+    "rawEvidenceDigest": "e968537099c847496d5045d6c094870798dc06694fe3b0a71a062b2b18f933b5"
+  },
+  "hcsCommitment": {
+    "verificationState": "VERIFIED",
+    "network": "testnet",
+    "topicId": "0.0.11717278",
+    "sequenceNumber": 2,
+    "consensusTimestamp": "1796389271.650770607",
+    "transactionId": "0.0.11324672@1796389265.852856334",
+    "transactionResult": "SUCCESS",
+    "mirrorNodeMessageUrl": "https://testnet.mirrornode.hedera.com/api/v1/topics/0.0.11717278/messages/2",
+    "mirrorNodeTransactionUrl": "https://testnet.mirrornode.hedera.com/api/v1/transactions/0.0.11324672-1796389265-852856334",
+    "hashScanTopicUrl": "https://hashscan.io/testnet/topic/0.0.11717278?sequenceNumber=2",
+    "hashScanTxUrl": "https://hashscan.io/testnet/transaction/0.0.11324672-1796389265-852856334"
+  }
+}

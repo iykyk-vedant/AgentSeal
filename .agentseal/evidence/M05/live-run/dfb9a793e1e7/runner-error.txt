@@ -1,0 +1,9 @@
+ssh failed (exit 2): Running as unit: agentseal-m05-verifier.service
+/usr/bin/python3: can't open file '/tmp/smoke_test.py': [Errno 2] No such file or directory
+Finished with result: exit-code
+Main processes terminated with: code=exited/status=2
+Service runtime: 89ms
+CPU time consumed: 63ms
+Memory peak: 1.7M
+Memory swap peak: 0B
+

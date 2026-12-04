@@ -1,0 +1,25 @@
+{
+  "sessionId": "b78bc295-cb05-4d81-999f-714736786e24",
+  "eventCount": 161,
+  "batches": [
+    {
+      "batchId": "b78bc295-cb05-4d81-999f-714736786e24_1_161",
+      "count": 161,
+      "firstSequence": 1,
+      "lastSequence": 161,
+      "merkleRoot": "4a9500474fe81570ce87fc2b01b1578be8297df3c4e707c1d1b36235312b12bd",
+      "previousBatchDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hcsReceipt": {
+        "batchId": "b78bc295-cb05-4d81-999f-714736786e24_1_161",
+        "verificationState": "VERIFIED",
+        "duplicate": false,
+        "topicId": "0.0.11717278",
+        "sequenceNumber": 2,
+        "consensusTimestamp": "1796389271.650770607"
+      }
+    }
+  ],
+  "rawEvidenceDigest": "e968537099c847496d5045d6c094870798dc06694fe3b0a71a062b2b18f933b5",
+  "coverageComplete": true,
+  "droppedEvents": 0
+}
