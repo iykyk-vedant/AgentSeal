@@ -1,0 +1,8 @@
+Hedera testnet connectivity probe: PASS
+createHieroHcsAdapterFromEnvironment: initialized and closed
+HCS submission: successful testnet receipt
+Mirror Node verification: exact message and receipt verified by adapter
+Message scope: connectivity probe only; not recorder evidence
+Private key: not included in evidence or output
+GCP VM: not started
+Exit code: 0

@@ -1,0 +1,10 @@
+{
+  "purpose": "Connectivity only; does not satisfy M06 recorder evidence gate.",
+  "network": "testnet",
+  "topicId": "0.0.11717278",
+  "sequenceNumber": 1,
+  "consensusTimestamp": "1796323202.757068784",
+  "transactionId": "0.0.11324672@1796323192.870582873",
+  "message": "{\"schema\":\"agentseal.hcs-connectivity-probe.v1\",\"purpose\":\"connectivity probe only; not recorder evidence\",\"nonce\":\"28214621-fc93-4ac2-94fd-d67fce9e59d4\",\"createdAt\":\"2026-12-03T18:39:59.420Z\"}",
+  "verifiedByAdapter": true
+}
