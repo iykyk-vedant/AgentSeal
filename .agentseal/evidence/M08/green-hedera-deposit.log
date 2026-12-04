@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: M08-T01 verified stablecoin receipt credits only exact configured tenant recipient and network
+ok 1 - M08-T01 verified stablecoin receipt credits only exact configured tenant recipient and network
+  ---
+  duration_ms: 15.5274
+  type: 'test'
+  ...
+# Subtest: M08-T01 wrong network, token, recipient, failed transaction, and invalid amount fail closed
+ok 2 - M08-T01 wrong network, token, recipient, failed transaction, and invalid amount fail closed
+  ---
+  duration_ms: 1.1451
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 266.8486

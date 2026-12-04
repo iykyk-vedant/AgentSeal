@@ -1,0 +1,4 @@
+M08 wallet receipt UI RED
+Command: pnpm exec playwright test --config playwright.config.ts tests/ui/m08-wallet-deposit.spec.ts
+Observed exit code: 1.
+Both tests timed out waiting to open the Add funds form because the existing button was disabled and no receipt form existed. This was a feature-level failure before implementation; the unchanged tests then passed after wiring the UI to the receipt-verification proxy.
