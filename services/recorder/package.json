@@ -1,0 +1,28 @@
+{
+  "name": "@agentseal/recorder",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./hedera": {
+      "types": "./dist/hedera.d.ts",
+      "import": "./dist/hedera.js"
+    },
+    "./auditd": {
+      "types": "./dist/auditd.d.ts",
+      "import": "./dist/auditd.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@hiero-ledger/sdk": "2.91.0"
+  }
+}
