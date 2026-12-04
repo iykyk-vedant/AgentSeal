@@ -1,0 +1,5 @@
+
+> @agentseal/api@0.1.0 db:fixture D:\Agent_market_Ethglobal\apps\api
+> tsx src/dev-fixture.ts
+
+Local AgentSeal owner fixture is ready. Password was not printed.

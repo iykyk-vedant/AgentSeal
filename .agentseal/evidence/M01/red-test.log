@@ -1,0 +1,165 @@
+
+> agentseal@0.1.0 test D:\Agent_market_Ethglobal
+> node scripts/run-tests.mjs
+
+TAP version 13
+# Subtest: M00-T04 secret scanner rejects a synthetic credential fixture
+ok 1 - M00-T04 secret scanner rejects a synthetic credential fixture
+  ---
+  duration_ms: 110.7044
+  type: 'test'
+  ...
+# Subtest: M00-T05 CI installs the pinned pnpm before setup-node resolves its cache
+ok 2 - M00-T05 CI installs the pinned pnpm before setup-node resolves its cache
+  ---
+  duration_ms: 5.2332
+  type: 'test'
+  ...
+# Subtest: M01-T01 tenant A cannot read or write tenant B projects and tasks
+not ok 3 - M01-T01 tenant A cannot read or write tenant B projects and tasks
+  ---
+  duration_ms: 493.6289
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m01\\m01-t01-tenant-isolation.test.mjs:5:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m01/m01-t01-tenant-isolation.test.mjs:14:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: M01-T02 developer without reviewer membership cannot approve
+not ok 4 - M01-T02 developer without reviewer membership cannot approve
+  ---
+  duration_ms: 499.098
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m01\\m01-t02-review-role.test.mjs:5:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"message":"Route POST:/v1/tasks/0cc3d331-b55e-44cc-8d99-77560d228415/approve not found","error":"Not Found","statusCode":404}
+    
+    404 !== 403
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 403
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m01/m01-t02-review-role.test.mjs:10:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: M01-T03 RUNNING to APPROVED transition is rejected
+not ok 5 - M01-T03 RUNNING to APPROVED transition is rejected
+  ---
+  duration_ms: 491.9928
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m01\\m01-t03-transition-guard.test.mjs:5:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"message":"Route POST:/v1/tasks/4cbb0405-f2ad-4ade-9482-91e03cd446d1/approve not found","error":"Not Found","statusCode":404}
+    
+    404 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m01/m01-t03-transition-guard.test.mjs:10:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: M01-T04 repeated idempotency key and request returns the same task ID
+not ok 6 - M01-T04 repeated idempotency key and request returns the same task ID
+  ---
+  duration_ms: 469.5067
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m01\\m01-t04-idempotency.test.mjs:5:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"message":"Route POST:/v1/projects/59170392-7240-4492-bd1d-4e36ca5548a4/tasks not found","error":"Not Found","statusCode":404}
+    
+    404 !== 201
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 201
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m01/m01-t04-idempotency.test.mjs:11:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: M01-T05 rejects invalid prompts and preserves a valid original prompt
+not ok 7 - M01-T05 rejects invalid prompts and preserves a valid original prompt
+  ---
+  duration_ms: 473.4796
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m01\\m01-t05-prompt-integrity.test.mjs:5:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m01/m01-t05-prompt-integrity.test.mjs:8:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: M01-T06 concurrent expected-state transitions admit exactly one winner
+not ok 8 - M01-T06 concurrent expected-state transitions admit exactly one winner
+  ---
+  duration_ms: 120.2398
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m01\\m01-t06-concurrent-cas.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m01/m01-t06-concurrent-cas.test.mjs:14:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 2
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1593.4054
+ ELIFECYCLE  Test failed. See above for more details.

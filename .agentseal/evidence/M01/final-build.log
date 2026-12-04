@@ -1,0 +1,9 @@
+
+> agentseal@0.1.0 build D:\Agent_market_Ethglobal
+> node scripts/build.mjs
+
+
+> @agentseal/api@0.1.0 build D:\Agent_market_Ethglobal\apps\api
+> tsc -p tsconfig.json
+
+AgentSeal workspace and API build passed.

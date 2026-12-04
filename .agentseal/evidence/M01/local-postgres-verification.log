@@ -1,0 +1,18 @@
+BEGIN
+  current_database  | current_setting | inet_server_addr | inet_server_port 
+--------------------+-----------------+------------------+------------------
+ agentseal_m01_test | 18.1            | 127.0.0.1        |            55432
+(1 row)
+
+         version          |                             checksum                             
+--------------------------+------------------------------------------------------------------
+ 001_m01.sql              | c0488baa2ef717e778922a13950d63e8db3f139d9733805e4f2a2e55c4d292ee
+ 002_membership_roles.sql | 37813c47eec62b57869ecf85920284b452b333c2ac3b6e0ba1d97ba18a297e7a
+(2 rows)
+
+ synthetic_tenant_count 
+------------------------
+                     97
+(1 row)
+
+ROLLBACK

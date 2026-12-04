@@ -1,0 +1,5 @@
+
+> @agentseal/api@0.1.0 db:migrate D:\Agent_market_Ethglobal\apps\api
+> tsx src/migrate-cli.ts
+
+AgentSeal database migrations applied.

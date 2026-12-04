@@ -1,0 +1,27 @@
+TAP version 13
+# Subtest: M01-T07 explicit reviewer grant augments developer membership and permits review
+not ok 1 - M01-T07 explicit reviewer grant augments developer membership and permits review
+  ---
+  duration_ms: 55.3878
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m01\\m01-t07-multiple-membership-roles.test.mjs:5:1'
+  failureType: 'testCodeFailure'
+  error: 'relation "agentseal.membership_roles" does not exist'
+  code: '42P01'
+  name: 'error'
+  stack: |-
+    D:\Agent_market_Ethglobal\node_modules\.pnpm\pg-pool@3.14.0_pg@8.23.1\node_modules\pg-pool\index.js:45:11
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m01/m01-t07-multiple-membership-roles.test.mjs:7:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 753.2051

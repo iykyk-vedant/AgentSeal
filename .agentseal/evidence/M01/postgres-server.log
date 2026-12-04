@@ -1,0 +1,626 @@
+2026-12-03 02:23:40.890 IST [11804] LOG:  starting PostgreSQL 18.1 on x86_64-windows, compiled by msvc-19.44.35221, 64-bit
+2026-12-03 02:23:40.891 IST [11804] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+2026-12-03 02:23:40.990 IST [3192] LOG:  database system was shut down at 2026-12-03 02:23:28 IST
+2026-12-03 02:23:41.014 IST [11804] LOG:  database system is ready to accept connections
+2026-12-03 02:28:40.993 IST [36020] LOG:  checkpoint starting: time
+2026-12-03 02:28:45.717 IST [36020] LOG:  checkpoint complete: wrote 43 buffers (0.3%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.697 s, sync=0.016 s, total=4.725 s; sync files=11, longest=0.005 s, average=0.002 s; distance=333 kB, estimate=333 kB; lsn=0/1844828, redo lsn=0/1844798
+2026-12-03 02:29:34.149 IST [17752] FATAL:  role "Vedant" does not exist
+2026-12-03 02:34:50.353 IST [8896] FATAL:  database "agentseal_m01_test" does not exist
+2026-12-03 02:36:17.636 IST [10864] ERROR:  duplicate key value violates unique constraint "pg_namespace_nspname_index"
+2026-12-03 02:36:17.636 IST [10864] DETAIL:  Key (nspname)=(agentseal) already exists.
+2026-12-03 02:36:17.636 IST [10864] STATEMENT:  CREATE SCHEMA IF NOT EXISTS agentseal;
+	
+	CREATE TABLE IF NOT EXISTS agentseal.tenants (
+	  id uuid PRIMARY KEY,
+	  name text NOT NULL CHECK (length(name) BETWEEN 1 AND 120),
+	  created_at timestamptz NOT NULL DEFAULT now()
+	);
+	
+	CREATE TABLE IF NOT EXISTS agentseal.users (
+	  id uuid PRIMARY KEY,
+	  email text NOT NULL,
+	  password_hash text NOT NULL,
+	  created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE UNIQUE INDEX IF NOT EXISTS users_email_lower_unique ON agentseal.users (lower(email));
+	
+	CREATE TABLE IF NOT EXISTS agentseal.memberships (
+	  tenant_id uuid NOT NULL REFERENCES agentseal.tenants(id) ON DELETE CASCADE,
+	  user_id uuid NOT NULL REFERENCES agentseal.users(id) ON DELETE CASCADE,
+	  role text NOT NULL CHECK (role IN ('owner', 'developer', 'reviewer', 'auditor')),
+	  created_at timestamptz NOT NULL DEFAULT now(),
+	  PRIMARY KEY (tenant_id, user_id)
+	);
+	
+	CREATE TABLE IF NOT EXISTS agentseal.sessions (
+	  token_hash char(64) PRIMARY KEY CHECK (token_hash ~ '^[a-f0-9]{64}$'),
+	  user_id uuid NOT NULL REFERENCES agentseal.users(id) ON DELETE CASCADE,
+	  expires_at timestamptz NOT NULL,
+	  created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE INDEX IF NOT EXISTS sessions_expiry_idx ON agentseal.sessions(expires_at);
+	
+	CREATE TABLE IF NOT EXISTS agentseal.projects (
+	  id uuid PRIMARY KEY,
+	  tenant_id uuid NOT NULL REFERENCES agentseal.tenants(id) ON DELETE CASCADE,
+	  name text NOT NULL CHECK (length(name) BETWEEN 1 AND 120),
+	  created_by uuid NOT NULL REFERENCES agentseal.users(id),
+	  created_at timestamptz NOT NULL DEFAULT now(),
+	  UNIQUE (id, tenant_id)
+	);
+	CREATE INDEX IF NOT EXISTS projects_tenant_idx ON agentseal.projects(tenant_id, created_at DESC);
+	
+	CREATE TABLE IF NOT EXISTS agentseal.tasks (
+	  id uuid PRIMARY KEY,
+	  tenant_id uuid NOT NULL,
+	  project_id uuid NOT NULL,
+	  created_by uuid NOT NULL REFERENCES agentseal.users(id),
+	  idempotency_key text NOT NULL CHECK (length(idempotency_key) BETWEEN 1 AND 128),
+	  request_sha256 char(64) NOT NULL CHECK (request_sha256 ~ '^[a-f0-9]{64}$'),
+	  prompt text NOT NULL CHECK (length(prompt) BETWEEN 1 AND 10000),
+	  prompt_sha256 char(64) NOT NULL CHECK (prompt_sha256 ~ '^[a-f0-9]{64}$'),
+	  state text NOT NULL DEFAULT 'QUEUED' CHECK (state IN ('QUEUED', 'RUNNING', 'REVIEW_REQUIRED', 'APPROVED', 'REJECTED', 'FAILED', 'CANCELLED')),
+	  version integer NOT NULL DEFAULT 0 CHECK (version >= 0),
+	  created_at timestamptz NOT NULL DEFAULT now(),
+	  updated_at timestamptz NOT NULL DEFAULT now(),
+	  FOREIGN KEY (project_id, tenant_id) REFERENCES agentseal.projects(id, tenant_id) ON DELETE CASCADE,
+	  UNIQUE (tenant_id, created_by, idempotency_key)
+	);
+	CREATE INDEX IF NOT EXISTS tasks_tenant_idx ON agentseal.tasks(tenant_id, created_at DESC);
+	CREATE INDEX IF NOT EXISTS tasks_project_idx ON agentseal.tasks(project_id, created_at DESC);
+	
+	CREATE OR REPLACE FUNCTION agentseal.prevent_task_intent_mutation() RETURNS trigger
+	LANGUAGE plpgsql AS $$
+	BEGIN
+	  IF NEW.tenant_id IS DISTINCT FROM OLD.tenant_id
+	     OR NEW.project_id IS DISTINCT FROM OLD.project_id
+	     OR NEW.created_by IS DISTINCT FROM OLD.created_by
+	     OR NEW.idempotency_key IS DISTINCT FROM OLD.idempotency_key
+	     OR NEW.request_sha256 IS DISTINCT FROM OLD.request_sha256
+	     OR NEW.prompt IS DISTINCT FROM OLD.prompt
+	     OR NEW.prompt_sha256 IS DISTINCT FROM OLD.prompt_sha256 THEN
+	    RAISE EXCEPTION 'task intent is immutable' USING ERRCODE = '23514';
+	  END IF;
+	  RETURN NEW;
+	END;
+	$$;
+	DROP TRIGGER IF EXISTS tasks_intent_immutable ON agentseal.tasks;
+	CREATE TRIGGER tasks_intent_immutable BEFORE UPDATE ON agentseal.tasks
+	FOR EACH ROW EXECUTE FUNCTION agentseal.prevent_task_intent_mutation();
+	
+	CREATE TABLE IF NOT EXISTS agentseal.audit_events (
+	  id uuid PRIMARY KEY,
+	  tenant_id uuid NOT NULL REFERENCES agentseal.tenants(id) ON DELETE CASCADE,
+	  actor_user_id uuid REFERENCES agentseal.users(id),
+	  entity_type text NOT NULL,
+	  entity_id uuid NOT NULL,
+	  event_type text NOT NULL,
+	  payload jsonb NOT NULL DEFAULT '{}'::jsonb,
+	  created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE INDEX IF NOT EXISTS audit_events_tenant_idx ON agentseal.audit_events(tenant_id, created_at DESC);
+	
+	CREATE OR REPLACE FUNCTION agentseal.prevent_audit_mutation() RETURNS trigger
+	LANGUAGE plpgsql AS $$
+	BEGIN
+	  RAISE EXCEPTION 'audit events are append-only' USING ERRCODE = '23514';
+	END;
+	$$;
+	DROP TRIGGER IF EXISTS audit_events_immutable ON agentseal.audit_events;
+	CREATE TRIGGER audit_events_immutable BEFORE UPDATE OR DELETE ON agentseal.audit_events
+	FOR EACH ROW EXECUTE FUNCTION agentseal.prevent_audit_mutation();
+	
+	CREATE TABLE IF NOT EXISTS agentseal.outbox_events (
+	  id uuid PRIMARY KEY,
+	  tenant_id uuid NOT NULL REFERENCES agentseal.tenants(id) ON DELETE CASCADE,
+	  aggregate_type text NOT NULL,
+	  aggregate_id uuid NOT NULL,
+	  event_type text NOT NULL,
+	  payload jsonb NOT NULL,
+	  created_at timestamptz NOT NULL DEFAULT now(),
+	  published_at timestamptz
+	);
+	CREATE INDEX IF NOT EXISTS outbox_pending_idx ON agentseal.outbox_events(created_at) WHERE published_at IS NULL;
+	
+2026-12-03 02:36:17.636 IST [14068] ERROR:  duplicate key value violates unique constraint "pg_namespace_nspname_index"
+2026-12-03 02:36:17.636 IST [14068] DETAIL:  Key (nspname)=(agentseal) already exists.
+2026-12-03 02:36:17.636 IST [14068] STATEMENT:  CREATE SCHEMA IF NOT EXISTS agentseal;
+	
+	CREATE TABLE IF NOT EXISTS agentseal.tenants (
+	  id uuid PRIMARY KEY,
+	  name text NOT NULL CHECK (length(name) BETWEEN 1 AND 120),
+	  created_at timestamptz NOT NULL DEFAULT now()
+	);
+	
+	CREATE TABLE IF NOT EXISTS agentseal.users (
+	  id uuid PRIMARY KEY,
+	  email text NOT NULL,
+	  password_hash text NOT NULL,
+	  created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE UNIQUE INDEX IF NOT EXISTS users_email_lower_unique ON agentseal.users (lower(email));
+	
+	CREATE TABLE IF NOT EXISTS agentseal.memberships (
+	  tenant_id uuid NOT NULL REFERENCES agentseal.tenants(id) ON DELETE CASCADE,
+	  user_id uuid NOT NULL REFERENCES agentseal.users(id) ON DELETE CASCADE,
+	  role text NOT NULL CHECK (role IN ('owner', 'developer', 'reviewer', 'auditor')),
+	  created_at timestamptz NOT NULL DEFAULT now(),
+	  PRIMARY KEY (tenant_id, user_id)
+	);
+	
+	CREATE TABLE IF NOT EXISTS agentseal.sessions (
+	  token_hash char(64) PRIMARY KEY CHECK (token_hash ~ '^[a-f0-9]{64}$'),
+	  user_id uuid NOT NULL REFERENCES agentseal.users(id) ON DELETE CASCADE,
+	  expires_at timestamptz NOT NULL,
+	  created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE INDEX IF NOT EXISTS sessions_expiry_idx ON agentseal.sessions(expires_at);
+	
+	CREATE TABLE IF NOT EXISTS agentseal.projects (
+	  id uuid PRIMARY KEY,
+	  tenant_id uuid NOT NULL REFERENCES agentseal.tenants(id) ON DELETE CASCADE,
+	  name text NOT NULL CHECK (length(name) BETWEEN 1 AND 120),
+	  created_by uuid NOT NULL REFERENCES agentseal.users(id),
+	  created_at timestamptz NOT NULL DEFAULT now(),
+	  UNIQUE (id, tenant_id)
+	);
+	CREATE INDEX IF NOT EXISTS projects_tenant_idx ON agentseal.projects(tenant_id, created_at DESC);
+	
+	CREATE TABLE IF NOT EXISTS agentseal.tasks (
+	  id uuid PRIMARY KEY,
+	  tenant_id uuid NOT NULL,
+	  project_id uuid NOT NULL,
+	  created_by uuid NOT NULL REFERENCES agentseal.users(id),
+	  idempotency_key text NOT NULL CHECK (length(idempotency_key) BETWEEN 1 AND 128),
+	  request_sha256 char(64) NOT NULL CHECK (request_sha256 ~ '^[a-f0-9]{64}$'),
+	  prompt text NOT NULL CHECK (length(prompt) BETWEEN 1 AND 10000),
+	  prompt_sha256 char(64) NOT NULL CHECK (prompt_sha256 ~ '^[a-f0-9]{64}$'),
+	  state text NOT NULL DEFAULT 'QUEUED' CHECK (state IN ('QUEUED', 'RUNNING', 'REVIEW_REQUIRED', 'APPROVED', 'REJECTED', 'FAILED', 'CANCELLED')),
+	  version integer NOT NULL DEFAULT 0 CHECK (version >= 0),
+	  created_at timestamptz NOT NULL DEFAULT now(),
+	  updated_at timestamptz NOT NULL DEFAULT now(),
+	  FOREIGN KEY (project_id, tenant_id) REFERENCES agentseal.projects(id, tenant_id) ON DELETE CASCADE,
+	  UNIQUE (tenant_id, created_by, idempotency_key)
+	);
+	CREATE INDEX IF NOT EXISTS tasks_tenant_idx ON agentseal.tasks(tenant_id, created_at DESC);
+	CREATE INDEX IF NOT EXISTS tasks_project_idx ON agentseal.tasks(project_id, created_at DESC);
+	
+	CREATE OR REPLACE FUNCTION agentseal.prevent_task_intent_mutation() RETURNS trigger
+	LANGUAGE plpgsql AS $$
+	BEGIN
+	  IF NEW.tenant_id IS DISTINCT FROM OLD.tenant_id
+	     OR NEW.project_id IS DISTINCT FROM OLD.project_id
+	     OR NEW.created_by IS DISTINCT FROM OLD.created_by
+	     OR NEW.idempotency_key IS DISTINCT FROM OLD.idempotency_key
+	     OR NEW.request_sha256 IS DISTINCT FROM OLD.request_sha256
+	     OR NEW.prompt IS DISTINCT FROM OLD.prompt
+	     OR NEW.prompt_sha256 IS DISTINCT FROM OLD.prompt_sha256 THEN
+	    RAISE EXCEPTION 'task intent is immutable' USING ERRCODE = '23514';
+	  END IF;
+	  RETURN NEW;
+	END;
+	$$;
+	DROP TRIGGER IF EXISTS tasks_intent_immutable ON agentseal.tasks;
+	CREATE TRIGGER tasks_intent_immutable BEFORE UPDATE ON agentseal.tasks
+	FOR EACH ROW EXECUTE FUNCTION agentseal.prevent_task_intent_mutation();
+	
+	CREATE TABLE IF NOT EXISTS agentseal.audit_events (
+	  id uuid PRIMARY KEY,
+	  tenant_id uuid NOT NULL REFERENCES agentseal.tenants(id) ON DELETE CASCADE,
+	  actor_user_id uuid REFERENCES agentseal.users(id),
+	  entity_type text NOT NULL,
+	  entity_id uuid NOT NULL,
+	  event_type text NOT NULL,
+	  payload jsonb NOT NULL DEFAULT '{}'::jsonb,
+	  created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE INDEX IF NOT EXISTS audit_events_tenant_idx ON agentseal.audit_events(tenant_id, created_at DESC);
+	
+	CREATE OR REPLACE FUNCTION agentseal.prevent_audit_mutation() RETURNS trigger
+	LANGUAGE plpgsql AS $$
+	BEGIN
+	  RAISE EXCEPTION 'audit events are append-only' USING ERRCODE = '23514';
+	END;
+	$$;
+	DROP TRIGGER IF EXISTS audit_events_immutable ON agentseal.audit_events;
+	CREATE TRIGGER audit_events_immutable BEFORE UPDATE OR DELETE ON agentseal.audit_events
+	FOR EACH ROW EXECUTE FUNCTION agentseal.prevent_audit_mutation();
+	
+	CREATE TABLE IF NOT EXISTS agentseal.outbox_events (
+	  id uuid PRIMARY KEY,
+	  tenant_id uuid NOT NULL REFERENCES agentseal.tenants(id) ON DELETE CASCADE,
+	  aggregate_type text NOT NULL,
+	  aggregate_id uuid NOT NULL,
+	  event_type text NOT NULL,
+	  payload jsonb NOT NULL,
+	  created_at timestamptz NOT NULL DEFAULT now(),
+	  published_at timestamptz
+	);
+	CREATE INDEX IF NOT EXISTS outbox_pending_idx ON agentseal.outbox_events(created_at) WHERE published_at IS NULL;
+	
+2026-12-03 02:36:17.636 IST [2532] ERROR:  duplicate key value violates unique constraint "pg_namespace_nspname_index"
+2026-12-03 02:36:17.636 IST [2532] DETAIL:  Key (nspname)=(agentseal) already exists.
+2026-12-03 02:36:17.636 IST [2532] STATEMENT:  CREATE SCHEMA IF NOT EXISTS agentseal;
+	
+	CREATE TABLE IF NOT EXISTS agentseal.tenants (
+	  id uuid PRIMARY KEY,
+	  name text NOT NULL CHECK (length(name) BETWEEN 1 AND 120),
+	  created_at timestamptz NOT NULL DEFAULT now()
+	);
+	
+	CREATE TABLE IF NOT EXISTS agentseal.users (
+	  id uuid PRIMARY KEY,
+	  email text NOT NULL,
+	  password_hash text NOT NULL,
+	  created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE UNIQUE INDEX IF NOT EXISTS users_email_lower_unique ON agentseal.users (lower(email));
+	
+	CREATE TABLE IF NOT EXISTS agentseal.memberships (
+	  tenant_id uuid NOT NULL REFERENCES agentseal.tenants(id) ON DELETE CASCADE,
+	  user_id uuid NOT NULL REFERENCES agentseal.users(id) ON DELETE CASCADE,
+	  role text NOT NULL CHECK (role IN ('owner', 'developer', 'reviewer', 'auditor')),
+	  created_at timestamptz NOT NULL DEFAULT now(),
+	  PRIMARY KEY (tenant_id, user_id)
+	);
+	
+	CREATE TABLE IF NOT EXISTS agentseal.sessions (
+	  token_hash char(64) PRIMARY KEY CHECK (token_hash ~ '^[a-f0-9]{64}$'),
+	  user_id uuid NOT NULL REFERENCES agentseal.users(id) ON DELETE CASCADE,
+	  expires_at timestamptz NOT NULL,
+	  created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE INDEX IF NOT EXISTS sessions_expiry_idx ON agentseal.sessions(expires_at);
+	
+	CREATE TABLE IF NOT EXISTS agentseal.projects (
+	  id uuid PRIMARY KEY,
+	  tenant_id uuid NOT NULL REFERENCES agentseal.tenants(id) ON DELETE CASCADE,
+	  name text NOT NULL CHECK (length(name) BETWEEN 1 AND 120),
+	  created_by uuid NOT NULL REFERENCES agentseal.users(id),
+	  created_at timestamptz NOT NULL DEFAULT now(),
+	  UNIQUE (id, tenant_id)
+	);
+	CREATE INDEX IF NOT EXISTS projects_tenant_idx ON agentseal.projects(tenant_id, created_at DESC);
+	
+	CREATE TABLE IF NOT EXISTS agentseal.tasks (
+	  id uuid PRIMARY KEY,
+	  tenant_id uuid NOT NULL,
+	  project_id uuid NOT NULL,
+	  created_by uuid NOT NULL REFERENCES agentseal.users(id),
+	  idempotency_key text NOT NULL CHECK (length(idempotency_key) BETWEEN 1 AND 128),
+	  request_sha256 char(64) NOT NULL CHECK (request_sha256 ~ '^[a-f0-9]{64}$'),
+	  prompt text NOT NULL CHECK (length(prompt) BETWEEN 1 AND 10000),
+	  prompt_sha256 char(64) NOT NULL CHECK (prompt_sha256 ~ '^[a-f0-9]{64}$'),
+	  state text NOT NULL DEFAULT 'QUEUED' CHECK (state IN ('QUEUED', 'RUNNING', 'REVIEW_REQUIRED', 'APPROVED', 'REJECTED', 'FAILED', 'CANCELLED')),
+	  version integer NOT NULL DEFAULT 0 CHECK (version >= 0),
+	  created_at timestamptz NOT NULL DEFAULT now(),
+	  updated_at timestamptz NOT NULL DEFAULT now(),
+	  FOREIGN KEY (project_id, tenant_id) REFERENCES agentseal.projects(id, tenant_id) ON DELETE CASCADE,
+	  UNIQUE (tenant_id, created_by, idempotency_key)
+	);
+	CREATE INDEX IF NOT EXISTS tasks_tenant_idx ON agentseal.tasks(tenant_id, created_at DESC);
+	CREATE INDEX IF NOT EXISTS tasks_project_idx ON agentseal.tasks(project_id, created_at DESC);
+	
+	CREATE OR REPLACE FUNCTION agentseal.prevent_task_intent_mutation() RETURNS trigger
+	LANGUAGE plpgsql AS $$
+	BEGIN
+	  IF NEW.tenant_id IS DISTINCT FROM OLD.tenant_id
+	     OR NEW.project_id IS DISTINCT FROM OLD.project_id
+	     OR NEW.created_by IS DISTINCT FROM OLD.created_by
+	     OR NEW.idempotency_key IS DISTINCT FROM OLD.idempotency_key
+	     OR NEW.request_sha256 IS DISTINCT FROM OLD.request_sha256
+	     OR NEW.prompt IS DISTINCT FROM OLD.prompt
+	     OR NEW.prompt_sha256 IS DISTINCT FROM OLD.prompt_sha256 THEN
+	    RAISE EXCEPTION 'task intent is immutable' USING ERRCODE = '23514';
+	  END IF;
+	  RETURN NEW;
+	END;
+	$$;
+	DROP TRIGGER IF EXISTS tasks_intent_immutable ON agentseal.tasks;
+	CREATE TRIGGER tasks_intent_immutable BEFORE UPDATE ON agentseal.tasks
+	FOR EACH ROW EXECUTE FUNCTION agentseal.prevent_task_intent_mutation();
+	
+	CREATE TABLE IF NOT EXISTS agentseal.audit_events (
+	  id uuid PRIMARY KEY,
+	  tenant_id uuid NOT NULL REFERENCES agentseal.tenants(id) ON DELETE CASCADE,
+	  actor_user_id uuid REFERENCES agentseal.users(id),
+	  entity_type text NOT NULL,
+	  entity_id uuid NOT NULL,
+	  event_type text NOT NULL,
+	  payload jsonb NOT NULL DEFAULT '{}'::jsonb,
+	  created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE INDEX IF NOT EXISTS audit_events_tenant_idx ON agentseal.audit_events(tenant_id, created_at DESC);
+	
+	CREATE OR REPLACE FUNCTION agentseal.prevent_audit_mutation() RETURNS trigger
+	LANGUAGE plpgsql AS $$
+	BEGIN
+	  RAISE EXCEPTION 'audit events are append-only' USING ERRCODE = '23514';
+	END;
+	$$;
+	DROP TRIGGER IF EXISTS audit_events_immutable ON agentseal.audit_events;
+	CREATE TRIGGER audit_events_immutable BEFORE UPDATE OR DELETE ON agentseal.audit_events
+	FOR EACH ROW EXECUTE FUNCTION agentseal.prevent_audit_mutation();
+	
+	CREATE TABLE IF NOT EXISTS agentseal.outbox_events (
+	  id uuid PRIMARY KEY,
+	  tenant_id uuid NOT NULL REFERENCES agentseal.tenants(id) ON DELETE CASCADE,
+	  aggregate_type text NOT NULL,
+	  aggregate_id uuid NOT NULL,
+	  event_type text NOT NULL,
+	  payload jsonb NOT NULL,
+	  created_at timestamptz NOT NULL DEFAULT now(),
+	  published_at timestamptz
+	);
+	CREATE INDEX IF NOT EXISTS outbox_pending_idx ON agentseal.outbox_events(created_at) WHERE published_at IS NULL;
+	
+2026-12-03 02:36:17.636 IST [38748] ERROR:  duplicate key value violates unique constraint "pg_namespace_nspname_index"
+2026-12-03 02:36:17.636 IST [38748] DETAIL:  Key (nspname)=(agentseal) already exists.
+2026-12-03 02:36:17.636 IST [38748] STATEMENT:  CREATE SCHEMA IF NOT EXISTS agentseal;
+	
+	CREATE TABLE IF NOT EXISTS agentseal.tenants (
+	  id uuid PRIMARY KEY,
+	  name text NOT NULL CHECK (length(name) BETWEEN 1 AND 120),
+	  created_at timestamptz NOT NULL DEFAULT now()
+	);
+	
+	CREATE TABLE IF NOT EXISTS agentseal.users (
+	  id uuid PRIMARY KEY,
+	  email text NOT NULL,
+	  password_hash text NOT NULL,
+	  created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE UNIQUE INDEX IF NOT EXISTS users_email_lower_unique ON agentseal.users (lower(email));
+	
+	CREATE TABLE IF NOT EXISTS agentseal.memberships (
+	  tenant_id uuid NOT NULL REFERENCES agentseal.tenants(id) ON DELETE CASCADE,
+	  user_id uuid NOT NULL REFERENCES agentseal.users(id) ON DELETE CASCADE,
+	  role text NOT NULL CHECK (role IN ('owner', 'developer', 'reviewer', 'auditor')),
+	  created_at timestamptz NOT NULL DEFAULT now(),
+	  PRIMARY KEY (tenant_id, user_id)
+	);
+	
+	CREATE TABLE IF NOT EXISTS agentseal.sessions (
+	  token_hash char(64) PRIMARY KEY CHECK (token_hash ~ '^[a-f0-9]{64}$'),
+	  user_id uuid NOT NULL REFERENCES agentseal.users(id) ON DELETE CASCADE,
+	  expires_at timestamptz NOT NULL,
+	  created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE INDEX IF NOT EXISTS sessions_expiry_idx ON agentseal.sessions(expires_at);
+	
+	CREATE TABLE IF NOT EXISTS agentseal.projects (
+	  id uuid PRIMARY KEY,
+	  tenant_id uuid NOT NULL REFERENCES agentseal.tenants(id) ON DELETE CASCADE,
+	  name text NOT NULL CHECK (length(name) BETWEEN 1 AND 120),
+	  created_by uuid NOT NULL REFERENCES agentseal.users(id),
+	  created_at timestamptz NOT NULL DEFAULT now(),
+	  UNIQUE (id, tenant_id)
+	);
+	CREATE INDEX IF NOT EXISTS projects_tenant_idx ON agentseal.projects(tenant_id, created_at DESC);
+	
+	CREATE TABLE IF NOT EXISTS agentseal.tasks (
+	  id uuid PRIMARY KEY,
+	  tenant_id uuid NOT NULL,
+	  project_id uuid NOT NULL,
+	  created_by uuid NOT NULL REFERENCES agentseal.users(id),
+	  idempotency_key text NOT NULL CHECK (length(idempotency_key) BETWEEN 1 AND 128),
+	  request_sha256 char(64) NOT NULL CHECK (request_sha256 ~ '^[a-f0-9]{64}$'),
+	  prompt text NOT NULL CHECK (length(prompt) BETWEEN 1 AND 10000),
+	  prompt_sha256 char(64) NOT NULL CHECK (prompt_sha256 ~ '^[a-f0-9]{64}$'),
+	  state text NOT NULL DEFAULT 'QUEUED' CHECK (state IN ('QUEUED', 'RUNNING', 'REVIEW_REQUIRED', 'APPROVED', 'REJECTED', 'FAILED', 'CANCELLED')),
+	  version integer NOT NULL DEFAULT 0 CHECK (version >= 0),
+	  created_at timestamptz NOT NULL DEFAULT now(),
+	  updated_at timestamptz NOT NULL DEFAULT now(),
+	  FOREIGN KEY (project_id, tenant_id) REFERENCES agentseal.projects(id, tenant_id) ON DELETE CASCADE,
+	  UNIQUE (tenant_id, created_by, idempotency_key)
+	);
+	CREATE INDEX IF NOT EXISTS tasks_tenant_idx ON agentseal.tasks(tenant_id, created_at DESC);
+	CREATE INDEX IF NOT EXISTS tasks_project_idx ON agentseal.tasks(project_id, created_at DESC);
+	
+	CREATE OR REPLACE FUNCTION agentseal.prevent_task_intent_mutation() RETURNS trigger
+	LANGUAGE plpgsql AS $$
+	BEGIN
+	  IF NEW.tenant_id IS DISTINCT FROM OLD.tenant_id
+	     OR NEW.project_id IS DISTINCT FROM OLD.project_id
+	     OR NEW.created_by IS DISTINCT FROM OLD.created_by
+	     OR NEW.idempotency_key IS DISTINCT FROM OLD.idempotency_key
+	     OR NEW.request_sha256 IS DISTINCT FROM OLD.request_sha256
+	     OR NEW.prompt IS DISTINCT FROM OLD.prompt
+	     OR NEW.prompt_sha256 IS DISTINCT FROM OLD.prompt_sha256 THEN
+	    RAISE EXCEPTION 'task intent is immutable' USING ERRCODE = '23514';
+	  END IF;
+	  RETURN NEW;
+	END;
+	$$;
+	DROP TRIGGER IF EXISTS tasks_intent_immutable ON agentseal.tasks;
+	CREATE TRIGGER tasks_intent_immutable BEFORE UPDATE ON agentseal.tasks
+	FOR EACH ROW EXECUTE FUNCTION agentseal.prevent_task_intent_mutation();
+	
+	CREATE TABLE IF NOT EXISTS agentseal.audit_events (
+	  id uuid PRIMARY KEY,
+	  tenant_id uuid NOT NULL REFERENCES agentseal.tenants(id) ON DELETE CASCADE,
+	  actor_user_id uuid REFERENCES agentseal.users(id),
+	  entity_type text NOT NULL,
+	  entity_id uuid NOT NULL,
+	  event_type text NOT NULL,
+	  payload jsonb NOT NULL DEFAULT '{}'::jsonb,
+	  created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE INDEX IF NOT EXISTS audit_events_tenant_idx ON agentseal.audit_events(tenant_id, created_at DESC);
+	
+	CREATE OR REPLACE FUNCTION agentseal.prevent_audit_mutation() RETURNS trigger
+	LANGUAGE plpgsql AS $$
+	BEGIN
+	  RAISE EXCEPTION 'audit events are append-only' USING ERRCODE = '23514';
+	END;
+	$$;
+	DROP TRIGGER IF EXISTS audit_events_immutable ON agentseal.audit_events;
+	CREATE TRIGGER audit_events_immutable BEFORE UPDATE OR DELETE ON agentseal.audit_events
+	FOR EACH ROW EXECUTE FUNCTION agentseal.prevent_audit_mutation();
+	
+	CREATE TABLE IF NOT EXISTS agentseal.outbox_events (
+	  id uuid PRIMARY KEY,
+	  tenant_id uuid NOT NULL REFERENCES agentseal.tenants(id) ON DELETE CASCADE,
+	  aggregate_type text NOT NULL,
+	  aggregate_id uuid NOT NULL,
+	  event_type text NOT NULL,
+	  payload jsonb NOT NULL,
+	  created_at timestamptz NOT NULL DEFAULT now(),
+	  published_at timestamptz
+	);
+	CREATE INDEX IF NOT EXISTS outbox_pending_idx ON agentseal.outbox_events(created_at) WHERE published_at IS NULL;
+	
+2026-12-03 02:36:17.636 IST [7480] ERROR:  duplicate key value violates unique constraint "pg_namespace_nspname_index"
+2026-12-03 02:36:17.636 IST [7480] DETAIL:  Key (nspname)=(agentseal) already exists.
+2026-12-03 02:36:17.636 IST [7480] STATEMENT:  CREATE SCHEMA IF NOT EXISTS agentseal;
+	
+	CREATE TABLE IF NOT EXISTS agentseal.tenants (
+	  id uuid PRIMARY KEY,
+	  name text NOT NULL CHECK (length(name) BETWEEN 1 AND 120),
+	  created_at timestamptz NOT NULL DEFAULT now()
+	);
+	
+	CREATE TABLE IF NOT EXISTS agentseal.users (
+	  id uuid PRIMARY KEY,
+	  email text NOT NULL,
+	  password_hash text NOT NULL,
+	  created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE UNIQUE INDEX IF NOT EXISTS users_email_lower_unique ON agentseal.users (lower(email));
+	
+	CREATE TABLE IF NOT EXISTS agentseal.memberships (
+	  tenant_id uuid NOT NULL REFERENCES agentseal.tenants(id) ON DELETE CASCADE,
+	  user_id uuid NOT NULL REFERENCES agentseal.users(id) ON DELETE CASCADE,
+	  role text NOT NULL CHECK (role IN ('owner', 'developer', 'reviewer', 'auditor')),
+	  created_at timestamptz NOT NULL DEFAULT now(),
+	  PRIMARY KEY (tenant_id, user_id)
+	);
+	
+	CREATE TABLE IF NOT EXISTS agentseal.sessions (
+	  token_hash char(64) PRIMARY KEY CHECK (token_hash ~ '^[a-f0-9]{64}$'),
+	  user_id uuid NOT NULL REFERENCES agentseal.users(id) ON DELETE CASCADE,
+	  expires_at timestamptz NOT NULL,
+	  created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE INDEX IF NOT EXISTS sessions_expiry_idx ON agentseal.sessions(expires_at);
+	
+	CREATE TABLE IF NOT EXISTS agentseal.projects (
+	  id uuid PRIMARY KEY,
+	  tenant_id uuid NOT NULL REFERENCES agentseal.tenants(id) ON DELETE CASCADE,
+	  name text NOT NULL CHECK (length(name) BETWEEN 1 AND 120),
+	  created_by uuid NOT NULL REFERENCES agentseal.users(id),
+	  created_at timestamptz NOT NULL DEFAULT now(),
+	  UNIQUE (id, tenant_id)
+	);
+	CREATE INDEX IF NOT EXISTS projects_tenant_idx ON agentseal.projects(tenant_id, created_at DESC);
+	
+	CREATE TABLE IF NOT EXISTS agentseal.tasks (
+	  id uuid PRIMARY KEY,
+	  tenant_id uuid NOT NULL,
+	  project_id uuid NOT NULL,
+	  created_by uuid NOT NULL REFERENCES agentseal.users(id),
+	  idempotency_key text NOT NULL CHECK (length(idempotency_key) BETWEEN 1 AND 128),
+	  request_sha256 char(64) NOT NULL CHECK (request_sha256 ~ '^[a-f0-9]{64}$'),
+	  prompt text NOT NULL CHECK (length(prompt) BETWEEN 1 AND 10000),
+	  prompt_sha256 char(64) NOT NULL CHECK (prompt_sha256 ~ '^[a-f0-9]{64}$'),
+	  state text NOT NULL DEFAULT 'QUEUED' CHECK (state IN ('QUEUED', 'RUNNING', 'REVIEW_REQUIRED', 'APPROVED', 'REJECTED', 'FAILED', 'CANCELLED')),
+	  version integer NOT NULL DEFAULT 0 CHECK (version >= 0),
+	  created_at timestamptz NOT NULL DEFAULT now(),
+	  updated_at timestamptz NOT NULL DEFAULT now(),
+	  FOREIGN KEY (project_id, tenant_id) REFERENCES agentseal.projects(id, tenant_id) ON DELETE CASCADE,
+	  UNIQUE (tenant_id, created_by, idempotency_key)
+	);
+	CREATE INDEX IF NOT EXISTS tasks_tenant_idx ON agentseal.tasks(tenant_id, created_at DESC);
+	CREATE INDEX IF NOT EXISTS tasks_project_idx ON agentseal.tasks(project_id, created_at DESC);
+	
+	CREATE OR REPLACE FUNCTION agentseal.prevent_task_intent_mutation() RETURNS trigger
+	LANGUAGE plpgsql AS $$
+	BEGIN
+	  IF NEW.tenant_id IS DISTINCT FROM OLD.tenant_id
+	     OR NEW.project_id IS DISTINCT FROM OLD.project_id
+	     OR NEW.created_by IS DISTINCT FROM OLD.created_by
+	     OR NEW.idempotency_key IS DISTINCT FROM OLD.idempotency_key
+	     OR NEW.request_sha256 IS DISTINCT FROM OLD.request_sha256
+	     OR NEW.prompt IS DISTINCT FROM OLD.prompt
+	     OR NEW.prompt_sha256 IS DISTINCT FROM OLD.prompt_sha256 THEN
+	    RAISE EXCEPTION 'task intent is immutable' USING ERRCODE = '23514';
+	  END IF;
+	  RETURN NEW;
+	END;
+	$$;
+	DROP TRIGGER IF EXISTS tasks_intent_immutable ON agentseal.tasks;
+	CREATE TRIGGER tasks_intent_immutable BEFORE UPDATE ON agentseal.tasks
+	FOR EACH ROW EXECUTE FUNCTION agentseal.prevent_task_intent_mutation();
+	
+	CREATE TABLE IF NOT EXISTS agentseal.audit_events (
+	  id uuid PRIMARY KEY,
+	  tenant_id uuid NOT NULL REFERENCES agentseal.tenants(id) ON DELETE CASCADE,
+	  actor_user_id uuid REFERENCES agentseal.users(id),
+	  entity_type text NOT NULL,
+	  entity_id uuid NOT NULL,
+	  event_type text NOT NULL,
+	  payload jsonb NOT NULL DEFAULT '{}'::jsonb,
+	  created_at timestamptz NOT NULL DEFAULT now()
+	);
+	CREATE INDEX IF NOT EXISTS audit_events_tenant_idx ON agentseal.audit_events(tenant_id, created_at DESC);
+	
+	CREATE OR REPLACE FUNCTION agentseal.prevent_audit_mutation() RETURNS trigger
+	LANGUAGE plpgsql AS $$
+	BEGIN
+	  RAISE EXCEPTION 'audit events are append-only' USING ERRCODE = '23514';
+	END;
+	$$;
+	DROP TRIGGER IF EXISTS audit_events_immutable ON agentseal.audit_events;
+	CREATE TRIGGER audit_events_immutable BEFORE UPDATE OR DELETE ON agentseal.audit_events
+	FOR EACH ROW EXECUTE FUNCTION agentseal.prevent_audit_mutation();
+	
+	CREATE TABLE IF NOT EXISTS agentseal.outbox_events (
+	  id uuid PRIMARY KEY,
+	  tenant_id uuid NOT NULL REFERENCES agentseal.tenants(id) ON DELETE CASCADE,
+	  aggregate_type text NOT NULL,
+	  aggregate_id uuid NOT NULL,
+	  event_type text NOT NULL,
+	  payload jsonb NOT NULL,
+	  created_at timestamptz NOT NULL DEFAULT now(),
+	  published_at timestamptz
+	);
+	CREATE INDEX IF NOT EXISTS outbox_pending_idx ON agentseal.outbox_events(created_at) WHERE published_at IS NULL;
+	
+2026-12-03 02:36:17.684 IST [34196] ERROR:  null value in column "request_sha256" of relation "tasks" violates not-null constraint
+2026-12-03 02:36:17.684 IST [34196] DETAIL:  Failing row contains (8c65ff1e-e7fd-487b-b170-0ef59085c20d, 8bf70971-6e61-4b7d-b2a8-9ae8e92249ba, b3af511b-30fa-46d1-bcf3-39dd2151e3c5, 9a1a56f7-183e-45ec-9f4d-daa4ce7ce304, 3ab93088-3430-4d2a-b5b9-cc7a86df716d, null, Fixture task prompt, 66e48d0b5e8db4ff042bd958d422dff4e7b4901a4b9d95ce9e7685bf3910c44f, RUNNING, 0, 2026-12-03 02:36:17.684163+05:30, 2026-12-03 02:36:17.684163+05:30).
+2026-12-03 02:36:17.684 IST [34196] STATEMENT:  INSERT INTO agentseal.tasks (id, tenant_id, project_id, created_by, idempotency_key, prompt, prompt_sha256, state)
+	         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+2026-12-03 02:38:40.745 IST [36020] LOG:  checkpoint starting: time
+2026-12-03 02:40:35.174 IST [36020] LOG:  checkpoint complete: wrote 1048 buffers (6.4%), wrote 1 SLRU buffers; 1 WAL file(s) added, 0 removed, 0 recycled; write=114.056 s, sync=0.278 s, total=114.429 s; sync files=342, longest=0.005 s, average=0.001 s; distance=5028 kB, estimate=5028 kB; lsn=0/1D2DB28, redo lsn=0/1D2DA98
+2026-12-03 02:42:22.571 IST [11228] ERROR:  task intent is immutable
+2026-12-03 02:42:22.571 IST [11228] CONTEXT:  PL/pgSQL function agentseal.prevent_task_intent_mutation() line 10 at RAISE
+2026-12-03 02:42:22.571 IST [11228] STATEMENT:  UPDATE agentseal.tasks SET prompt=$2 WHERE id=$1
+2026-12-03 02:43:40.215 IST [36020] LOG:  checkpoint starting: time
+2026-12-03 02:43:48.479 IST [36020] LOG:  checkpoint complete: wrote 75 buffers (0.5%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=8.190 s, sync=0.059 s, total=8.265 s; sync files=64, longest=0.005 s, average=0.001 s; distance=261 kB, estimate=4552 kB; lsn=0/1D6F2D0, redo lsn=0/1D6F240
+2026-12-03 02:44:16.435 IST [2956] ERROR:  task intent is immutable
+2026-12-03 02:44:16.435 IST [2956] CONTEXT:  PL/pgSQL function agentseal.prevent_task_intent_mutation() line 10 at RAISE
+2026-12-03 02:44:16.435 IST [2956] STATEMENT:  UPDATE agentseal.tasks SET prompt=$2 WHERE id=$1
+2026-12-03 02:48:40.491 IST [36020] LOG:  checkpoint starting: time
+2026-12-03 02:48:43.263 IST [36020] LOG:  checkpoint complete: wrote 25 buffers (0.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=2.733 s, sync=0.026 s, total=2.773 s; sync files=26, longest=0.005 s, average=0.001 s; distance=65 kB, estimate=4103 kB; lsn=0/1D7F9A0, redo lsn=0/1D7F910
+2026-12-03 02:49:44.719 IST [19876] ERROR:  task intent is immutable
+2026-12-03 02:49:44.719 IST [19876] CONTEXT:  PL/pgSQL function agentseal.prevent_task_intent_mutation() line 10 at RAISE
+2026-12-03 02:49:44.719 IST [19876] STATEMENT:  UPDATE agentseal.tasks SET prompt=$2 WHERE id=$1
+2026-12-03 02:53:40.279 IST [36020] LOG:  checkpoint starting: time
+2026-12-03 02:53:40.444 IST [39608] ERROR:  relation "agentseal.membership_roles" does not exist at character 13
+2026-12-03 02:53:40.444 IST [39608] STATEMENT:  INSERT INTO agentseal.membership_roles(tenant_id, user_id, role) VALUES ($1, $2, 'reviewer')
+2026-12-03 02:53:44.144 IST [36020] LOG:  checkpoint complete: wrote 35 buffers (0.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.821 s, sync=0.035 s, total=3.866 s; sync files=35, longest=0.005 s, average=0.001 s; distance=151 kB, estimate=3708 kB; lsn=0/1DB30C0, redo lsn=0/1DA5758
+2026-12-03 02:56:02.230 IST [15256] ERROR:  task intent is immutable
+2026-12-03 02:56:02.230 IST [15256] CONTEXT:  PL/pgSQL function agentseal.prevent_task_intent_mutation() line 10 at RAISE
+2026-12-03 02:56:02.230 IST [15256] STATEMENT:  UPDATE agentseal.tasks SET prompt=$2 WHERE id=$1
+2026-12-03 02:57:01.895 IST [18408] ERROR:  task intent is immutable
+2026-12-03 02:57:01.895 IST [18408] CONTEXT:  PL/pgSQL function agentseal.prevent_task_intent_mutation() line 10 at RAISE
+2026-12-03 02:57:01.895 IST [18408] STATEMENT:  UPDATE agentseal.tasks SET prompt=$2 WHERE id=$1
+2026-12-03 02:58:40.153 IST [36020] LOG:  checkpoint starting: time
+2026-12-03 02:58:50.064 IST [36020] LOG:  checkpoint complete: wrote 90 buffers (0.5%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=9.836 s, sync=0.060 s, total=9.912 s; sync files=70, longest=0.003 s, average=0.001 s; distance=469 kB, estimate=3384 kB; lsn=0/1E1ACA0, redo lsn=0/1E1AC10
+2026-12-03 03:01:12.773 IST [11804] LOG:  received fast shutdown request
+2026-12-03 03:01:12.775 IST [11804] LOG:  aborting any active transactions
+2026-12-03 03:01:12.782 IST [11804] LOG:  background worker "logical replication launcher" (PID 24360) exited with exit code 1
+2026-12-03 03:01:12.783 IST [36020] LOG:  shutting down
+2026-12-03 03:01:12.784 IST [36020] LOG:  checkpoint starting: shutdown immediate
+2026-12-03 03:01:12.798 IST [36020] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.016 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=3045 kB; lsn=0/1E1AD50, redo lsn=0/1E1AD50
+2026-12-03 03:01:12.819 IST [11804] LOG:  database system is shut down
