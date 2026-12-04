@@ -3,15 +3,17 @@ import {
   createWalletClient,
   encodeFunctionData,
   getAddress,
+  keccak256,
   http,
   namehash,
   parseAbi,
+  toHex,
   zeroAddress,
   type Hex,
 } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 import { mainnet, sepolia } from 'viem/chains';
-import { normalize } from 'viem/ens';
+import { normalize, packetToBytes } from 'viem/ens';
 import { decodeErc7930Entries } from './erc7930.js';
 import { resolveEnsip25Inputs, validateStrictHttpsUrl } from './ensip.js';
 
@@ -31,8 +33,9 @@ const ENS_NAME_WRAPPER_ABI = parseAbi([
 ]);
 
 const ENS_PUBLIC_RESOLVER_ABI = parseAbi([
-  'function setText(bytes32 node, string key, string value)',
+  'function setText(bytes name, string key, string value)',
   'function multicall(bytes[] data) returns (bytes[])',
+  'function hasRoles(uint256 resource, uint256 roleBitmap, address account) view returns (bool)',
   'function isApprovedForAll(address account, address operator) view returns (bool)',
   'function isApprovedFor(address owner, bytes32 node, address delegate) view returns (bool)',
 ]);
@@ -43,6 +46,8 @@ export interface EnsAuthorityReader {
   getResolver(node: `0x${string}`): Promise<string | null>;
   isApprovedForAll(owner: `0x${string}`, actor: `0x${string}`): Promise<boolean>;
   isApprovedFor(owner: `0x${string}`, node: `0x${string}`, actor: `0x${string}`): Promise<boolean>;
+  getResolverForName?(name: string): Promise<string | null>;
+  hasTextRole?(resolver: `0x${string}`, key: string, actor: `0x${string}`): Promise<boolean>;
 }
 
 export interface EnsPermissionCheckResult {
@@ -125,6 +130,18 @@ export function createViemAuthorityReader(options: { chainId: 1 | 11155111; rpcU
   };
 
   return {
+    async getResolverForName(name) {
+      return await publicClient.getEnsResolver({ name: normalize(name) }) ?? null;
+    },
+    async hasTextRole(resolver, key, actor) {
+      const resource = BigInt(keccak256(toHex(key)));
+      return await publicClient.readContract({
+        address: resolver,
+        abi: ENS_PUBLIC_RESOLVER_ABI,
+        functionName: 'hasRoles',
+        args: [resource, 1n << 4n, actor],
+      });
+    },
     async getOwner(node) {
       const addr = await publicClient.readContract({
         address: ENS_REGISTRY_ADDRESS,
@@ -181,87 +198,7 @@ export function createViemAuthorityReader(options: { chainId: 1 | 11155111; rpcU
 }
 
 export function createLiveEnsAuthorityReader(options: { chainId: 1 | 11155111; rpcUrl: string }): EnsAuthorityReader {
-  assertValidChainAndRpc(options.chainId, options.rpcUrl);
-  const publicClient = createPublicClient({
-    chain: options.chainId === 1 ? mainnet : sepolia,
-    transport: http(options.rpcUrl),
-  });
-  const wrapperAddress = ENS_NAME_WRAPPER_ADDRESSES[options.chainId];
-
-  const getResolver = async (node: `0x${string}`): Promise<string | null> => {
-    const addr = await publicClient.readContract({
-      address: ENS_REGISTRY_ADDRESS,
-      abi: ENS_REGISTRY_ABI,
-      functionName: 'resolver',
-      args: [node],
-    });
-    return addr === zeroAddress ? null : addr;
-  };
-
-  return {
-    async getOwner(node) {
-      const addr = await publicClient.readContract({
-        address: ENS_REGISTRY_ADDRESS,
-        abi: ENS_REGISTRY_ABI,
-        functionName: 'owner',
-        args: [node],
-      });
-      return addr === zeroAddress ? null : addr;
-    },
-    async getWrapperOwner(node) {
-      try {
-        const addr = await publicClient.readContract({
-          address: wrapperAddress,
-          abi: ENS_NAME_WRAPPER_ABI,
-          functionName: 'ownerOf',
-          args: [BigInt(node)],
-        });
-        return addr === zeroAddress ? null : addr;
-      } catch {
-        return null;
-      }
-    },
-    getResolver,
-    async isApprovedForAll(owner, actor) {
-      // Resolver-level isApprovedForAll check requires resolver address; fallback to NameWrapper if wrapped
-      try {
-        const isWrapperOperator = await publicClient.readContract({
-          address: wrapperAddress,
-          abi: ENS_PUBLIC_RESOLVER_ABI,
-          functionName: 'isApprovedForAll',
-          args: [owner, actor],
-        });
-        return Boolean(isWrapperOperator);
-      } catch {
-        return false;
-      }
-    },
-    async isApprovedFor(owner, node, actor) {
-      const resolverAddr = await getResolver(node);
-      if (!resolverAddr) return false;
-      try {
-        const approvedForAll = await publicClient.readContract({
-          address: getAddress(resolverAddr),
-          abi: ENS_PUBLIC_RESOLVER_ABI,
-          functionName: 'isApprovedForAll',
-          args: [owner, actor],
-        });
-        if (approvedForAll) return true;
-      } catch {
-        // Not all resolvers implement isApprovedForAll
-      }
-      try {
-        return await publicClient.readContract({
-          address: getAddress(resolverAddr),
-          abi: ENS_PUBLIC_RESOLVER_ABI,
-          functionName: 'isApprovedFor',
-          args: [owner, node, actor],
-        });
-      } catch {
-        return false;
-      }
-    },
-  };
+  return createViemAuthorityReader(options);
 }
 
 function isSafeRecordKey(key: string): boolean {
@@ -293,6 +230,31 @@ export async function checkEnsRecordUpdatePermission(input: {
     }
     return createLiveEnsAuthorityReader({ chainId: input.chainId, rpcUrl: input.rpcUrl });
   })();
+
+  if (authority.getResolverForName && authority.hasTextRole) {
+    const rawResolver = await authority.getResolverForName(normalizedName);
+    const resolver = rawResolver && rawResolver !== zeroAddress ? getAddress(rawResolver) : null;
+    if (!resolver) reasons.push('missing_resolver');
+    const granted = resolver
+      ? await Promise.all(checkedKeys.map((key) => authority.hasTextRole!(resolver, key, actor)))
+      : [];
+    if (granted.some((hasRole) => !hasRole)) reasons.push('unauthorized_actor');
+    if (input.allowedDelegateKeys) {
+      const allowedKeys = new Set(input.allowedDelegateKeys);
+      if (checkedKeys.some((key) => !allowedKeys.has(key))) reasons.push('delegate_key_not_permitted');
+    }
+    return {
+      authorized: reasons.length === 0,
+      role: reasons.length === 0 ? 'approved_node_delegate' : 'unauthorized',
+      normalizedName,
+      node,
+      actor,
+      owner: null,
+      resolver,
+      reasons,
+      checkedKeys,
+    };
+  }
 
   const [rawOwner, rawResolver] = await Promise.all([
     authority.getOwner(node),
@@ -424,7 +386,7 @@ export async function prepareEnsRecordUpdate(input: {
     data: encodeFunctionData({
       abi: ENS_PUBLIC_RESOLVER_ABI,
       functionName: 'setText',
-      args: [permission.node, update.key, update.value],
+      args: [toHex(packetToBytes(permission.normalizedName)), update.key, update.value],
     }),
   }));
 
@@ -501,7 +463,7 @@ export async function executeEnsRecordUpdate(input: {
         address: prepared.resolver,
         abi: ENS_PUBLIC_RESOLVER_ABI,
         functionName: 'setText',
-        args: [prepared.node, input.updates[0].key, input.updates[0].value],
+        args: [toHex(packetToBytes(prepared.permission.normalizedName)), input.updates[0].key, input.updates[0].value],
       });
     } else {
       txHash = await walletClient.writeContract({

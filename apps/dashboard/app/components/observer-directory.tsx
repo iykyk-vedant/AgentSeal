@@ -219,7 +219,7 @@ export function ObserverDirectory() {
           paymentDestination: {
             ...(selected.chainId !== null ? { chainId: selected.chainId } : {}),
             chain: selected.chainId !== null ? `eip155:${selected.chainId}` : selected.chainType,
-            address: selected.address ?? 'native',
+            address: observer.address,
             asset: selected.address ?? 'native',
           },
         }),

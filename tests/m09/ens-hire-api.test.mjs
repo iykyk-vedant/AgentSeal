@@ -33,7 +33,7 @@ const proof = await createEnsip28ConsentProof({
   name: 'verified.agentseal.eth',
   chainId: 11155111,
   account: VERIFIED_ACCOUNT,
-  expiresAt: '2099-01-01T00:00:00.000Z',
+  expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(),
 });
 
 const app = createApp({

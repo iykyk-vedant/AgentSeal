@@ -622,3 +622,27 @@ test('M10-T02/T04 excess slippage, insufficient balance, and reverted receipt fa
     (err) => err.code === 'transaction_reverted',
   );
 });
+
+test('M10-T05 provider payment fails closed before broadcast without a delivery verifier', async () => {
+  const { createUniswapTreasuryService } = uniswap();
+  let sent = false;
+  const service = createUniswapTreasuryService({
+    tradingClient: {},
+    signer: {
+      address: EXPECTED_TEST_WALLET,
+      chainId: 8453,
+      network: 'base',
+      async getBalance() { return 1_000_000n; },
+      async getAllowance() { return 0n; },
+      async sendConstrainedTransaction() { sent = true; return { txHash: TX_HASH_1, blockNumber: 1n, feeCents: 0 }; },
+      async getNativeBalance() { return 1_000_000_000_000_000_000n; },
+    },
+    policy: makeBasePolicy(),
+  });
+  await assert.rejects(() => service.payProviderInvoice({
+    invoiceId: 'invoice-no-verifier', paymentId: 'payment-no-verifier', providerId: 'provider',
+    network: 'base', chainId: 8453, token: USDC_BASE, recipient: PROVIDER,
+    amountUnits: '5000', amountCents: 5, source: 'earned', resourceDescription: 'resource test',
+  }), (err) => err.code === 'provider_delivery_verifier_required');
+  assert.equal(sent, false);
+});

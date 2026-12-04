@@ -11,7 +11,9 @@ import { registerSnapshotRoutes } from './projects/snapshots.js';
 import { registerTaskRoutes } from './tasks/routes.js';
 import { registerBillingRoutes, type DepositVerifier } from './billing/routes.js';
 import { registerEconomicsRoutes, type EconomicsRoutesOptions } from './billing/economics-routes.js';
+import { registerTreasuryRoutes } from './billing/treasury-routes.js';
 import { BillingError } from '@agentseal/billing/service';
+import type { UniswapTreasuryService } from '@agentseal/billing/uniswap';
 import { registerRunnerRoutes, type OnTaskFrozen, type RecorderLifecycle, type TaskRunner } from './tasks/runner.js';
 import { registerEvidenceRoutes } from './evidence/routes.js';
 import { registerAuditRoutes } from './tasks/audits.js';
@@ -22,7 +24,7 @@ import type { HcsCommitmentAdapter } from '@agentseal/recorder';
 import type { EncryptedEvidenceVault } from '@agentseal/recorder';
 import type { ReadOnlyObserverAdapter } from './tasks/observer-adapter.js';
 
-export function createApp(options: { pool: Pool; snapshotStorage?: import('./projects/snapshot-storage.js').SnapshotStorage; evidenceVault?: EncryptedEvidenceVault; releaseSigningKey?: KeyObject; depositVerifier?: DepositVerifier; taskRunner?: TaskRunner; allowUnrecordedExecution?: boolean; recorderIngestToken?: string; hcsAdapter?: HcsCommitmentAdapter; hcsTopicId?: string; auditIngestToken?: string; auditObserver?: ReadOnlyObserverAdapter; autoAudit?: boolean; ensResolver?: EnsObserverResolver; economics?: EconomicsRoutesOptions }) {
+export function createApp(options: { pool: Pool; snapshotStorage?: import('./projects/snapshot-storage.js').SnapshotStorage; evidenceVault?: EncryptedEvidenceVault; releaseSigningKey?: KeyObject; depositVerifier?: DepositVerifier; taskRunner?: TaskRunner; allowUnrecordedExecution?: boolean; recorderIngestToken?: string; hcsAdapter?: HcsCommitmentAdapter; hcsTopicId?: string; auditIngestToken?: string; auditObserver?: ReadOnlyObserverAdapter; autoAudit?: boolean; ensResolver?: EnsObserverResolver; economics?: EconomicsRoutesOptions; uniswapTreasury?: UniswapTreasuryService }) {
   const app = Fastify({ logger: false, bodyLimit: 15 * 1024 * 1024, genReqId: () => randomUUID() });
   app.setErrorHandler((error, request, reply) => {
     if (error instanceof ApiError) {
@@ -49,6 +51,7 @@ export function createApp(options: { pool: Pool; snapshotStorage?: import('./pro
   registerSnapshotRoutes(app, options.pool, options.snapshotStorage);
   registerBillingRoutes(app,options.pool,options.depositVerifier);
   registerEconomicsRoutes(app, options.pool, options.economics ?? {});
+  registerTreasuryRoutes(app, options.pool, options.uniswapTreasury);
   registerTaskRoutes(app, options.pool, options.snapshotStorage, options.releaseSigningKey);
   registerAuditRoutes(app, options.pool, options.auditIngestToken, options.auditObserver, options.snapshotStorage);
   registerEnsRoutes(app, options.ensResolver, { pool: options.pool });

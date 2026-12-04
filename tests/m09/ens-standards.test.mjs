@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { privateKeyToAccount } from '../../packages/ens/node_modules/viem/_esm/accounts/index.js';
+import { decodeFunctionData, parseAbi, toHex } from '../../packages/ens/node_modules/viem/_esm/index.js';
+import { packetToBytes } from '../../packages/ens/node_modules/viem/_esm/ens/index.js';
 import {
   checkEnsRecordUpdatePermission,
   createEnsObserverResolver,
@@ -72,7 +74,7 @@ test('M09 ENSIP-31 decodes concatenated ERC-7930 v1 payment-preference entries a
   assert.equal(truncated.valid, false);
 });
 
-test('M09 ENSIP-25/26/28/31 full verification succeeds with valid EIP-191 proof and fails on tampered proof', async () => {
+test('M09 ENSIP-25/26/28/31 full verification succeeds with valid EIP-712 proof and fails on tampered proof', async () => {
   const registryAddress = '0x8004A169FB4a3325136EB29fA0ceB6D2e539a432';
   const registryErc7930 = encodeErc7930EvmAddress({ chainId: 8453, address: registryAddress });
   const agentId = '42';
@@ -85,7 +87,7 @@ test('M09 ENSIP-25/26/28/31 full verification succeeds with valid EIP-191 proof 
     name: 'agentseal.eth',
     chainId: 11155111,
     account: TEST_ACCOUNT,
-    expiresAt: '2099-01-01T00:00:00.000Z',
+    expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(),
   });
 
   const textRecords = {
@@ -118,6 +120,7 @@ test('M09 ENSIP-25/26/28/31 full verification succeeds with valid EIP-191 proof 
   assert.equal(verifiedResult.ensip25?.registryChainId, 8453);
   assert.equal(verifiedResult.ensip26?.verified, true);
   assert.equal(verifiedResult.ensip28?.verified, true);
+  assert.equal(verifiedResult.ensip28?.proofType, 'eip712');
   assert.equal(verifiedResult.ensip31?.verified, true);
   assert.equal(verifiedResult.paymentPreferences?.length, 1);
   assert.equal(verifiedResult.paymentPreferences?.[0]?.chainId, 8453);
@@ -127,7 +130,7 @@ test('M09 ENSIP-25/26/28/31 full verification succeeds with valid EIP-191 proof 
     name: 'agentseal.eth',
     chainId: 11155111,
     account: OTHER_ACCOUNT,
-    expiresAt: '2099-01-01T00:00:00.000Z',
+    expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(),
   });
   const tamperedResolver = createEnsObserverResolver({
     chainId: 11155111,
@@ -150,23 +153,23 @@ test('M09 ENSIP-25/26/28/31 full verification succeeds with valid EIP-191 proof 
   assert.ok(tampered.reasons.includes('invalid_account_association_proof'));
 });
 
-test('M09 ENSIP-28 verifies EIP-1271 smart contract signatures via client.verifyMessage', async () => {
+test('M09 ENSIP-28 verifies EIP-1271 smart contract signatures via client.verifyTypedData', async () => {
   const contractAddress = '0x3333333333333333333333333333333333333333';
   const registryErc7930 = encodeErc7930EvmAddress({
     chainId: 8453,
     address: '0x8004A169FB4a3325136EB29fA0ceB6D2e539a432',
   });
-  const message = formatEnsip28ConsentMessage({
-    name: 'safe-observer.eth',
-    chainId: 11155111,
-    address: contractAddress,
+  const proof = await createEnsip28ConsentProof({
+    name: 'safe-observer.eth', chainId: 11155111,
+    account: { address: contractAddress, signTypedData: async () => '0x1271deadbeef' },
+    expiresAt: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(),
   });
   const records = {
     'agent-context': 'Safe-backed observer',
     'agent-endpoint[web]': 'https://safe-observer.example/audit',
     'payment-preference': encodeErc7930EvmAddress({ chainId: 8453 }),
     'accounts[11155111]': `0x${'0'.repeat(24)}${contractAddress.slice(2).toLowerCase()}`,
-    [`accounts[11155111][${contractAddress}]`]: JSON.stringify({ message, signature: '0x1271deadbeef' }),
+    [`accounts[11155111][${contractAddress}]`]: proof,
     [`agent-registration[${registryErc7930}][7]`]: '1',
   };
 
@@ -274,4 +277,33 @@ test('M09-T04 delegated permission checker and pre-submit calldata builder refus
   assert.equal(sent, true);
   assert.equal(receipt.txHash, '0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa');
   assert.equal(JSON.stringify(receipt).includes(TEST_SIGNER_KEY.slice(2)), false);
+});
+
+test('M09 ENSv2 uses resolver text-key roles and DNS-encoded name setters', async () => {
+  const resolverAddress = '0x8FADE66B79cC9f707aB26799354482EB93a5B7dD';
+  const authority = {
+    getOwner: async () => null,
+    getWrapperOwner: async () => null,
+    getResolver: async () => null,
+    isApprovedForAll: async () => false,
+    isApprovedFor: async () => false,
+    getResolverForName: async () => resolverAddress,
+    hasTextRole: async (_resolver, key) => key === 'agent-context',
+  };
+  const prepared = await prepareEnsRecordUpdate({
+    name: 'agentseal.eth',
+    actor: TEST_ACCOUNT.address,
+    updates: [{ key: 'agent-context', value: 'AgentSeal observer' }],
+    authority,
+  });
+  assert.equal(prepared.permission.authorized, true);
+  const decoded = decodeFunctionData({
+    abi: parseAbi(['function setText(bytes name, string key, string value)']),
+    data: prepared.calls[0].data,
+  });
+  assert.equal(decoded.args[0], toHex(packetToBytes('agentseal.eth')));
+  const denied = await checkEnsRecordUpdatePermission({
+    name: 'agentseal.eth', actor: TEST_ACCOUNT.address, keys: ['payment-preference'], authority,
+  });
+  assert.equal(denied.authorized, false);
 });

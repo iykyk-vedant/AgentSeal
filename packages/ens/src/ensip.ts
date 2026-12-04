@@ -42,7 +42,7 @@ export interface Ensip26Verification {
 export interface Ensip28Verification {
   verified: boolean;
   accountListed: boolean;
-  proofType: 'eip191' | 'eip1271' | null;
+  proofType: 'eip712' | 'eip1271' | null;
   expiresAt: string | null;
   signerAddress: string | null;
 }
@@ -59,7 +59,7 @@ export type VerifyMessageFn = (params: {
   signature: `0x${string}`;
 }) => Promise<boolean>;
 
-const ENSIP28_TYPES = {
+export const ENSIP28_TYPES = {
   Consent: [
     { name: 'node', type: 'bytes32' },
     { name: 'accountChainId', type: 'uint256' },
@@ -297,21 +297,26 @@ export async function verifyEnsip28Association(params: {
     account: checksummed,
     expiresAt: expirySeconds,
   };
+  let recovered: string | null = null;
   try {
-    const recovered = await recoverTypedDataAddress({ domain, types: ENSIP28_TYPES, primaryType: 'Consent', message, signature });
-    if (recovered.toLowerCase() === checksummed.toLowerCase()) {
+    recovered = await recoverTypedDataAddress({ domain, types: ENSIP28_TYPES, primaryType: 'Consent', message, signature });
+  } catch {
+    recovered = null;
+  }
+  if (recovered?.toLowerCase() === checksummed.toLowerCase()) {
       return {
         verification: {
           verified: true,
           accountListed: true,
-          proofType: 'eip191',
+          proofType: 'eip712',
           expiresAt: expiresAtIso,
           signerAddress: checksummed,
         },
         reason: null,
       };
-    }
-    if (params.verifyMessageFn) {
+  }
+  if (params.verifyMessageFn) {
+    try {
       const contractOk = await params.verifyMessageFn({ address: checksummed, domain, message, signature });
       if (contractOk) {
         return {
@@ -325,13 +330,13 @@ export async function verifyEnsip28Association(params: {
           reason: null,
         };
       }
+    } catch {
+      // A contract account that reverts is not associated.
     }
-  } catch {
-    // Fall through to invalid proof failure
   }
 
   return {
-    verification: { verified: false, accountListed: true, proofType: null, expiresAt, signerAddress: null },
+    verification: { verified: false, accountListed: true, proofType: null, expiresAt: expiresAtIso, signerAddress: null },
     reason: 'invalid_account_association_proof',
   };
 }

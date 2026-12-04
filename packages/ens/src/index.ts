@@ -11,6 +11,7 @@ import {
 } from './erc7930.js';
 import {
   createEnsip28ConsentProof,
+  ENSIP28_TYPES,
   formatEnsip28ConsentMessage,
   parseEnsip28AccountList,
   resolveEnsip25Inputs,
@@ -149,8 +150,8 @@ export function createEnsObserverResolver(options: {
       async resolveText(name, key) {
         return await publicClient.getEnsText({ name: normalize(name), key, strict: true }) ?? null;
       },
-      async verifyMessage({ address, message, signature }) {
-        return await publicClient.verifyMessage({ address, message, signature });
+      async verifyMessage({ address, domain, message, signature }) {
+        return await publicClient.verifyTypedData({ address, domain, types: ENSIP28_TYPES, primaryType: 'Consent', message, signature });
       },
     };
   })();

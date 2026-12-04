@@ -48,9 +48,8 @@ test.after(async () => {
 });
 
 test('M10 API enforces owner/operator authorization and fails closed when unconfigured', async () => {
-  assert.ok(treasuryRoutesModule, 'apps/api/src/billing/treasury-routes.ts must export registerTreasuryRoutes');
+  assert.ok(typeof treasuryRoutesModule?.registerTreasuryRoutes === 'function', 'apps/api/src/billing/treasury-routes.ts must export registerTreasuryRoutes');
   const app = createApp({ pool });
-  treasuryRoutesModule.registerTreasuryRoutes(app, pool, undefined);
   await app.ready();
 
   try {
@@ -180,8 +179,7 @@ test('M10 API executes authorized quote, swap, provider-pay, capital top-up, and
     now: () => 1000,
   });
 
-  const app = createApp({ pool });
-  treasuryRoutesModule.registerTreasuryRoutes(app, pool, service);
+  const app = createApp({ pool, uniswapTreasury: service });
   await app.ready();
 
   try {

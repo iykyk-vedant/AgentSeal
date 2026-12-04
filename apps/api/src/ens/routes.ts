@@ -49,7 +49,6 @@ export interface EnsRoutesOptions {
   pool?: Pool;
 }
 
-const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const evmAddressPattern = /^0x[a-fA-F0-9]{40}$/;
 
 const lookupQuerySchema = z.object({
@@ -92,16 +91,7 @@ async function resolveTenantContext(
     }
     return { tenantId: principal.tenantId, userId: principal.userId };
   }
-  const authorization = request.headers.authorization;
-  const match = authorization && /^Bearer ([A-Za-z0-9._~-]{16,512})$/.exec(authorization);
-  if (!match?.[1]) {
-    throw new ApiError(401, 'unauthorized', 'A valid bearer session is required.');
-  }
-  const tenantHeader = request.headers['x-tenant-id'];
-  if (typeof tenantHeader !== 'string' || !uuidPattern.test(tenantHeader)) {
-    throw new ApiError(400, 'invalid_tenant', 'Select a valid tenant with the x-tenant-id header.');
-  }
-  return { tenantId: tenantHeader, userId: 'session-user' };
+  throw new ApiError(503, 'auth_unavailable', 'Observer hire storage and authentication are not configured.');
 }
 
 function parseChainIdFromDestination(dest: ObserverHirePaymentDestination): number | null {

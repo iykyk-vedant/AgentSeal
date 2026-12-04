@@ -1089,6 +1089,13 @@ export function createUniswapTreasuryService(options: {
       if (!input.paymentId || seenPaymentIds.has(input.paymentId)) {
         throw new UniswapTreasuryError(409, 'duplicate_payment', 'This provider paymentId has already been executed.');
       }
+      if (!options.providerVerifier) {
+        throw new UniswapTreasuryError(
+          503,
+          'provider_delivery_verifier_required',
+          'Provider delivery verification is required before any invoice payment can be sent.',
+        );
+      }
       if (!isEvmAddress(input.token) || !isEvmAddress(input.recipient)) {
         throw new UniswapTreasuryError(400, 'invalid_address', 'Provider payment token and recipient must be valid EVM addresses.');
       }
@@ -1152,16 +1159,14 @@ export function createUniswapTreasuryService(options: {
         };
 
       const confirmed = await options.signer.sendConstrainedTransaction(txPayload);
-      const delivery = options.providerVerifier
-        ? await options.providerVerifier.verifyDelivery({
-          invoiceId: input.invoiceId,
-          providerId: input.providerId,
-          txHash: confirmed.txHash,
-          recipient: input.recipient,
-          token: input.token,
-          amountUnits: amountUnits.toString(),
-        })
-        : { delivered: true, verifiedAt: new Date(nowFn() * 1000).toISOString() };
+      const delivery = await options.providerVerifier.verifyDelivery({
+        invoiceId: input.invoiceId,
+        providerId: input.providerId,
+        txHash: confirmed.txHash,
+        recipient: input.recipient,
+        token: input.token,
+        amountUnits: amountUnits.toString(),
+      });
 
       if (!delivery.delivered) {
         throw new UniswapTreasuryError(502, 'provider_delivery_unverified', 'Provider payment confirmed on-chain, but service delivery could not be verified.');

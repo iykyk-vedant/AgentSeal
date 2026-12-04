@@ -7,7 +7,7 @@ import type { Pool } from 'pg';
 const migrationsDirectory = join(dirname(fileURLToPath(import.meta.url)), '..', 'migrations');
 
 export async function migrate(pool: Pool): Promise<void> {
-    const filenames = ['001_m01.sql', '002_membership_roles.sql', '003_project_snapshots.sql', '004_immutable_snapshots.sql', '005_billing_ledger.sql', '006_cloud_runner.sql', '007_independent_evidence.sql', '008_audit_reports.sql', '009_hedera_economics.sql', '010_deposit_payer_audit.sql', '011_ens_observer_hires.sql'];
+    const filenames = ['001_m01.sql', '002_membership_roles.sql', '003_project_snapshots.sql', '004_immutable_snapshots.sql', '005_billing_ledger.sql', '006_cloud_runner.sql', '007_independent_evidence.sql', '008_audit_reports.sql', '009_hedera_economics.sql', '010_deposit_payer_audit.sql', '011_ens_observer_hires.sql', '012_uniswap_treasury.sql'];
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
