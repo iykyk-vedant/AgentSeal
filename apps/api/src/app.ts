@@ -51,7 +51,7 @@ export function createApp(options: { pool: Pool; snapshotStorage?: import('./pro
   registerEconomicsRoutes(app, options.pool, options.economics ?? {});
   registerTaskRoutes(app, options.pool, options.snapshotStorage, options.releaseSigningKey);
   registerAuditRoutes(app, options.pool, options.auditIngestToken, options.auditObserver, options.snapshotStorage);
-  registerEnsRoutes(app, options.ensResolver);
+  registerEnsRoutes(app, options.ensResolver, { pool: options.pool });
   let recorderLifecycle: RecorderLifecycle | undefined;
   if (options.evidenceVault && options.recorderIngestToken && options.hcsAdapter && options.hcsTopicId) {
     const headers = { authorization: `Bearer ${options.recorderIngestToken}` };
