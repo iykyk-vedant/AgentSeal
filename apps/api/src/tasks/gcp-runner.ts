@@ -2,7 +2,7 @@ import { createHash, generateKeyPairSync, randomUUID } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { access, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
-import { basename, dirname, join, relative, resolve, sep } from 'node:path';
+import { basename, dirname, join, relative, resolve, sep, win32 } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import type { TaskRunner, RunnerResult, RunnerSnapshot } from './runner.js';
 import type { RunnerPatchChange } from './patch.js';
@@ -268,12 +268,12 @@ export function buildNodeChecksumCommand(version: string): string {
 
 export function buildGcloudExecutable(platform = process.platform, environment: NodeJS.ProcessEnv = process.env): { command: string; prefixArgs: string[]; env?: NodeJS.ProcessEnv } {
   if (platform !== 'win32') return { command: environment.AGENTSEAL_GCLOUD_COMMAND ?? 'gcloud', prefixArgs: [] };
-  const local = environment.LOCALAPPDATA ?? join(homedir(), 'AppData', 'Local');
-  const sdkRoot = join(local, 'Google', 'Cloud SDK', 'google-cloud-sdk');
-  const python = join(sdkRoot, 'platform', 'bundledpython', 'python.exe');
+  const local = environment.LOCALAPPDATA ?? win32.join(homedir(), 'AppData', 'Local');
+  const sdkRoot = win32.join(local, 'Google', 'Cloud SDK', 'google-cloud-sdk');
+  const python = win32.join(sdkRoot, 'platform', 'bundledpython', 'python.exe');
   return {
     command: python,
-    prefixArgs: ['-S', join(sdkRoot, 'lib', 'gcloud.py')],
+    prefixArgs: ['-S', win32.join(sdkRoot, 'lib', 'gcloud.py')],
     env: { CLOUDSDK_ROOT_DIR: sdkRoot, CLOUDSDK_PYTHON_ARGS: '-S', CLOUDSDK_GSUTIL_PYTHON: python },
   };
 }
