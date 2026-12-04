@@ -1,0 +1,245 @@
+
+> agentseal@0.1.0 test D:\Agent_market_Ethglobal
+> node scripts/run-tests.mjs
+
+TAP version 13
+# Subtest: M04-T01 duplicate verified receipt credits a customer exactly once
+not ok 1 - M04-T01 duplicate verified receipt credits a customer exactly once
+  ---
+  duration_ms: 260.7407
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m04\\m04-t01-deposits.test.mjs:5:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":{"code":"not_found","message":"The requested resource was not found.","requestId":"5b9b6d16-f656-41f5-9e7e-2c8a57c34971"}}
+    
+    404 !== 201
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 201
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m04\m04-t01-deposits.test.mjs:8:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: M04-T01 live deposit endpoint fails closed when no provider verifier is configured
+not ok 2 - M04-T01 live deposit endpoint fails closed when no provider verifier is configured
+  ---
+  duration_ms: 82.0558
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m04\\m04-t01-deposits.test.mjs:25:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":{"code":"not_found","message":"The requested resource was not found.","requestId":"9f50f74c-7aa9-4db2-a77e-205634701076"}}
+    
+    404 !== 503
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 503
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m04\m04-t01-deposits.test.mjs:31:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M04-T02 concurrent reservations cannot exceed a customer credit balance
+not ok 3 - M04-T02 concurrent reservations cannot exceed a customer credit balance
+  ---
+  duration_ms: 268.1794
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m04\\m04-t02-t03-admission.test.mjs:5:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":{"code":"not_found","message":"The requested resource was not found.","requestId":"5299954a-9931-4c8d-8de6-8e962275da65"}}
+    
+    404 !== 201
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 201
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m04/m04-t02-t03-admission.test.mjs:8:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: M04-T03 insufficient credits deny admission before task or queue event creation
+not ok 4 - M04-T03 insufficient credits deny admission before task or queue event creation
+  ---
+  duration_ms: 104.3722
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m04\\m04-t02-t03-admission.test.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"task":{"id":"9a4a3b72-09e4-4f19-a7a8-54ec92694384","tenantId":"68e87a34-1e6a-43c5-8a0f-a55cce01df00","projectId":"9c970927-f521-47ec-9be5-e9614cbe32f2","createdBy":"dfd3b30f-720e-4b11-96d0-f7aa6f1cee0f","prompt":"M04 synthetic billing fixture","promptSha256":"3819513437690765b48972a6391198532a1b47608acdb5a648240d0552c9d32e","state":"QUEUED","version":0,"createdAt":"2026-12-02T23:32:05.153Z","updatedAt":"2026-12-02T23:32:05.153Z"}}
+    
+    201 !== 402
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 402
+  actual: 201
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m04/m04-t02-t03-admission.test.mjs:21:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M04-T09 daily task spending limit is enforced atomically
+not ok 5 - M04-T09 daily task spending limit is enforced atomically
+  ---
+  duration_ms: 64.9651
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m04\\m04-t02-t03-admission.test.mjs:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":{"code":"not_found","message":"The requested resource was not found.","requestId":"6e473cba-b6f9-4186-826f-ca5ffd067039"}}
+    
+    404 !== 201
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 201
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m04/m04-t02-t03-admission.test.mjs:30:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M04-T04 settlement retry does not double-charge a reservation
+not ok 6 - M04-T04 settlement retry does not double-charge a reservation
+  ---
+  duration_ms: 258.5257
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m04\\m04-t04-t08-settlement.test.mjs:12:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 201
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 201
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m04/m04-t04-t08-settlement.test.mjs:14:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: M04-T05 75 minutes plus closeout charge 35 cents and leave 8 dollars 45 cents
+not ok 7 - M04-T05 75 minutes plus closeout charge 35 cents and leave 8 dollars 45 cents
+  ---
+  duration_ms: 75.8114
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m04\\m04-t04-t08-settlement.test.mjs:28:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 201
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 201
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m04/m04-t04-t08-settlement.test.mjs:30:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M04-T06 completed monitoring settles before review and waiting for approval adds no charge
+not ok 8 - M04-T06 completed monitoring settles before review and waiting for approval adds no charge
+  ---
+  duration_ms: 72.5122
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m04\\m04-t04-t08-settlement.test.mjs:51:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 201
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 201
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m04/m04-t04-t08-settlement.test.mjs:53:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M04-T07 cancelled work charges measured time and shutdown while releasing unused reservation
+not ok 9 - M04-T07 cancelled work charges measured time and shutdown while releasing unused reservation
+  ---
+  duration_ms: 63.0919
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m04\\m04-t04-t08-settlement.test.mjs:69:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 201
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 201
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m04/m04-t04-t08-settlement.test.mjs:71:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M04-T08 customer liability remains distinct from revenue and temporary reservations
+not ok 10 - M04-T08 customer liability remains distinct from revenue and temporary reservations
+  ---
+  duration_ms: 64.6982
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m04\\m04-t04-t08-settlement.test.mjs:85:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 201
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 201
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m04/m04-t04-t08-settlement.test.mjs:87:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 0
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1684.8509
+ ELIFECYCLE  Test failed. See above for more details.

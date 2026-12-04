@@ -1,0 +1,125 @@
+[WebServer] (node:18376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:18084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:37000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:40812) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 4 workers
+
+(node:32736) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33024) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 ..\..\tests\ui\m04-wallet.spec.ts:58:1 › M04 overview reads available credits from wallet data (894ms)
+  x  1 ..\..\tests\ui\m04-wallet.spec.ts:36:1 › M04 Wallet shows a low-balance warning and does not imply deposits are available (1.6s)
+  x  4 ..\..\tests\ui\m04-wallet.spec.ts:21:1 › M04 Wallet shows available, reserved, consumed, verified receipts and a fixture label (1.5s)
+  ok 2 ..\..\tests\ui\m04-wallet.spec.ts:44:1 › M04 Wallet is accessible and fits all six contracted viewport sizes (2.6s)
+
+
+  1) ..\..\tests\ui\m04-wallet.spec.ts:21:1 › M04 Wallet shows available, reserved, consumed, verified receipts and a fixture label 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('$1.55', { exact: true })
+    Expected: visible
+    Error: strict mode violation: getByText('$1.55', { exact: true }) resolved to 2 elements:
+        1) <strong>$1.55</strong> aka getByRole('region', { name: 'Wallet balance summary' }).getByText('$1.55')
+        2) <dd>$1.55</dd> aka getByRole('definition').filter({ hasText: '$1.55' })
+
+    Call log:
+      - Expect "toBeVisible" getByText('$1.55', { exact: true }) with timeout 5000ms
+      - waiting for getByText('$1.55', { exact: true })
+
+
+      28 |   await expect(page.getByText('Consumed (last 30 days)',{exact:true})).toBeVisible();
+      29 |   await expect(page.getByText('0.0.fixture-transaction')).toBeVisible();
+    > 30 |   await expect(page.getByText('$1.55',{exact:true})).toBeVisible();
+         |                                                      ^
+      31 |   await expect(page.getByRole('button',{name:'Add funds'})).toBeDisabled();
+      32 |   await expect(page.getByText(/Hedera receipt verification arrives in M08/i)).toBeVisible();
+      33 |   await expect(page.getByRole('link',{name:/\$8\.45 available credits/i})).toBeVisible();
+        at D:\Agent_market_Ethglobal\tests\ui\m04-wallet.spec.ts:30:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m04-wallet-M04-Wallet-show-54cf1-eceipts-and-a-fixture-label\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m04-wallet-M04-Wallet-show-54cf1-eceipts-and-a-fixture-label\error-context.md
+
+  2) ..\..\tests\ui\m04-wallet.spec.ts:36:1 › M04 Wallet shows a low-balance warning and does not imply deposits are available 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected substring: "Low balance"
+    Error: strict mode violation: getByRole('alert') resolved to 2 elements:
+        1) <div role="alert" class="alert alert-warning">…</div> aka getByRole('alert').filter({ hasText: 'Low balance$0.50 is available' })
+        2) <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div> aka locator('[id="__next-route-announcer__"]')
+
+    Call log:
+      - Expect "toContainText" getByRole('alert') with timeout 5000ms
+      - waiting for getByRole('alert')
+        - locator resolved to <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div>
+        - unexpected value ""
+
+
+      38 |   await signedIn(page,low);
+      39 |   await page.goto('/wallet');
+    > 40 |   await expect(page.getByRole('alert')).toContainText('Low balance');
+         |                                         ^
+      41 |   await expect(page.getByRole('button',{name:'Add funds'})).toBeDisabled();
+      42 | });
+      43 |
+        at D:\Agent_market_Ethglobal\tests\ui\m04-wallet.spec.ts:40:41
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m04-wallet-M04-Wallet-show-23243-mply-deposits-are-available\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m04-wallet-M04-Wallet-show-23243-mply-deposits-are-available\error-context.md
+
+  3) ..\..\tests\ui\m04-wallet.spec.ts:58:1 › M04 overview reads available credits from wallet data 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('$8.45', { exact: true })
+    Expected: visible
+    Error: strict mode violation: getByText('$8.45', { exact: true }) resolved to 2 elements:
+        1) <span>$8.45</span> aka getByRole('link', { name: '$8.45 available credits' })
+        2) <strong>$8.45</strong> aka getByRole('region', { name: 'Workspace summary' }).getByText('$')
+
+    Call log:
+      - Expect "toBeVisible" getByText('$8.45', { exact: true }) with timeout 5000ms
+      - waiting for getByText('$8.45', { exact: true })
+
+
+      60 |   await page.route('**/api/overview',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({projects:[],wallet})}));
+      61 |   await page.goto('/overview');
+    > 62 |   await expect(page.getByText('$8.45',{exact:true})).toBeVisible();
+         |                                                      ^
+      63 |   await expect(page.getByText('Available credits')).toBeVisible();
+      64 | });
+      65 |
+        at D:\Agent_market_Ethglobal\tests\ui\m04-wallet.spec.ts:62:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m04-wallet-M04-overview-re-9a3ac-le-credits-from-wallet-data\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m04-wallet-M04-overview-re-9a3ac-le-credits-from-wallet-data\error-context.md
+
+  3 failed
+    ..\..\tests\ui\m04-wallet.spec.ts:21:1 › M04 Wallet shows available, reserved, consumed, verified receipts and a fixture label 
+    ..\..\tests\ui\m04-wallet.spec.ts:36:1 › M04 Wallet shows a low-balance warning and does not imply deposits are available 
+    ..\..\tests\ui\m04-wallet.spec.ts:58:1 › M04 overview reads available credits from wallet data ─
+  1 passed (7.8s)
+undefined
+D:\Agent_market_Ethglobal\apps\dashboard:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: playwright test --grep M04

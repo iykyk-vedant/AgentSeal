@@ -1,0 +1,75 @@
+
+> agentseal@0.1.0 test:ui:auth D:\Agent_market_Ethglobal
+> pnpm --filter @agentseal/dashboard test:e2e:auth
+
+
+> @agentseal/dashboard@0.1.0 test:e2e:auth D:\Agent_market_Ethglobal\apps\dashboard
+> playwright test --config playwright.auth.config.ts
+
+[WebServer] (node:19276) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:40296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] .env not found. Continuing without it.
+[WebServer] (node:13452) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] .env not found. Continuing without it.
+[WebServer] (node:25908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:25908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] .env not found. Continuing without it.
+[WebServer] (node:13544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:13544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:19052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:29348) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:8436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:19664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:38432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:37:1 › M02 auth proxy signs in, selects a verified tenant, loads real empty project data, and logs out (2.9s)
+  ok 2 ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:61:1 › M02 auth proxy refuses a tenant outside the signed-in memberships (656ms)
+  ok 3 ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:73:1 › M02 setup allows logout before choosing a tenant (803ms)
+  x  4 ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:85:1 › M04 authenticated wallet proxy forwards only the selected tenant and returns actual local wallet data (973ms)
+
+
+  1) ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:85:1 › M04 authenticated wallet proxy forwards only the selected tenant and returns actual local wallet data 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      92 |   await expect(page).toHaveURL(/\/overview$/);
+      93 |   const response=await page.request.get('/api/wallet');
+    > 94 |   expect(response.status()).toBe(200);
+         |                             ^
+      95 |   const body=await response.json();
+      96 |   expect(body.wallet.dataSource).toBe('live');
+      97 |   expect(body.wallet.availableCents).toBe(0);
+        at D:\Agent_market_Ethglobal\tests\ui-auth\m02-auth-proxy.spec.ts:94:29
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m02-auth-proxy-M04-authent-44d88-ns-actual-local-wallet-data\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m02-auth-proxy-M04-authent-44d88-ns-actual-local-wallet-data\error-context.md
+
+    Error Context: test-results\m02-auth-proxy-M04-authent-44d88-ns-actual-local-wallet-data\error-context.md
+
+  1 failed
+    ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:85:1 › M04 authenticated wallet proxy forwards only the selected tenant and returns actual local wallet data 
+  3 passed (15.5s)
+D:\Agent_market_Ethglobal\apps\dashboard:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @agentseal/dashboard@0.1.0 test:e2e:auth: `playwright test --config playwright.auth.config.ts`
+Exit status 1
+ ELIFECYCLE  Command failed with exit code 1.

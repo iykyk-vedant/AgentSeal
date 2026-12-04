@@ -1,0 +1,51 @@
+
+> agentseal@0.1.0 test:ui D:\Agent_market_Ethglobal
+> pnpm --filter @agentseal/dashboard test:e2e
+
+
+> @agentseal/dashboard@0.1.0 test:e2e D:\Agent_market_Ethglobal\apps\dashboard
+> playwright test
+
+[WebServer] (node:36348) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:10204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:26656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:26700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 14 tests using 8 workers
+
+(node:28752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  3 ..\..\tests\ui\m02-acceptance.spec.ts:38:1 › M02-T03 320px shell has no page-level horizontal overflow (2.1s)
+  ok  5 ..\..\tests\ui\m02-acceptance.spec.ts:20:1 › M02-T02 workspace dialog traps keyboard focus and restores it to the trigger (2.1s)
+  ok  6 ..\..\tests\ui\m02-acceptance.spec.ts:93:1 › M02-T06 API failure shows persistent retry and no fabricated KPIs (2.1s)
+  ok  7 ..\..\tests\ui\m02-acceptance.spec.ts:47:1 › M02-T04 shell matches six contracted viewports and saves screenshots (2.6s)
+  ok  4 ..\..\tests\ui\m02-acceptance.spec.ts:121:1 › M02-T09 organization setup submits its selected membership to the validation endpoint (3.0s)
+  ok  1 ..\..\tests\ui\m02-acceptance.spec.ts:14:1 › M02-T01 unauthenticated overview redirects to sign-in without exposing workspace data (3.3s)
+  ok  8 ..\..\tests\ui\m02-acceptance.spec.ts:101:1 › M02-T07 navigation uses real links and marks the current page (3.9s)
+  ok  9 ..\..\tests\ui\m02-acceptance.spec.ts:136:1 › M02-T10 sign-in displays API rejection without claiming authentication (2.1s)
+  ok 12 ..\..\tests\ui\m04-wallet.spec.ts:37:1 › M04 Wallet shows a low-balance warning and does not imply deposits are available (1.6s)
+  ok 11 ..\..\tests\ui\m04-wallet.spec.ts:21:1 › M04 Wallet shows available, reserved, consumed, verified receipts and a fixture label (2.2s)
+  ok 14 ..\..\tests\ui\m04-wallet.spec.ts:59:1 › M04 overview reads available credits from wallet data (1.3s)
+  ok 13 ..\..\tests\ui\m04-wallet.spec.ts:45:1 › M04 Wallet is accessible and fits all six contracted viewport sizes (2.8s)
+  ok 10 ..\..\tests\ui\m03-projects.spec.ts:11:1 › M03 Projects lists API snapshots, creates a project, and gives working local CLI instructions (3.6s)
+  ok  2 ..\..\tests\ui\m02-acceptance.spec.ts:70:1 › M02-T05 sign-in, setup, overview, and projects have no serious or critical axe violations (6.1s)
+
+  14 passed (11.4s)
