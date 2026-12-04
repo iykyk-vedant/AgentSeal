@@ -168,7 +168,10 @@ async function connect(args: string[]): Promise<void> {
   const localPath = flags.get('path');
   if (!projectId || !localPath || !/^[0-9a-f-]{36}$/i.test(projectId)) throw new Error('Usage: agentseal connect --project <project-id> --path <directory>.');
   const config = await loadConfig();
-  const absoluteRoot = resolve(localPath);
+  const baseDirectory = process.env.npm_package_name === '@agentseal/cli' && process.env.INIT_CWD
+    ? resolve(process.env.INIT_CWD)
+    : process.cwd();
+  const absoluteRoot = resolve(baseDirectory, localPath);
   const info = await stat(absoluteRoot);
   if (!info.isDirectory()) throw new Error('The selected project path must be a directory.');
   const pairing = await apiRequest<{ token: string }>(config.apiUrl, `v1/projects/${projectId}/pairings`, {

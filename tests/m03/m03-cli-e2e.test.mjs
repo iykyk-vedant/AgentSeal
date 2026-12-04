@@ -22,8 +22,9 @@ test('M03-T05/T07 real CLI logs in, connects, pushes and reports a snapshot with
     await writeFile(join(root,'.env'),'FAKE_SECRET=must-not-leave-this-machine');
     const initialHash=createHash('sha256').update(await readFile(source)).digest('hex');
     const env={...process.env,AGENTSEAL_HOME:config,AGENTSEAL_API_URL:apiOrigin()};
-    const run=(args,input='')=>new Promise((resolveResult)=>{
-      const child=spawn(process.execPath,['--import','tsx','packages/cli/src/index.ts',...args],{cwd:resolve('.'),env,stdio:['pipe','pipe','pipe']});
+    const cliEntry=resolve('packages/cli/src/index.ts');
+    const run=(args,input='',options={})=>new Promise((resolveResult)=>{
+      const child=spawn(process.execPath,['--import','tsx',cliEntry,...args],{cwd:options.cwd??resolve('.'),env:{...env,...options.env},stdio:['pipe','pipe','pipe']});
       let stdout=''; let stderr=''; let timedOut=false;
       child.stdout.setEncoding('utf8').on('data',(chunk)=>{stdout+=chunk;});
       child.stderr.setEncoding('utf8').on('data',(chunk)=>{stderr+=chunk;});
@@ -35,6 +36,10 @@ test('M03-T05/T07 real CLI logs in, connects, pushes and reports a snapshot with
     const login=await run(['login','--api-url',apiOrigin(),'--tenant-id',actor.tenantId],`${actor.email}\n${actor.password}\n`);
     assert.equal(login.status,0,login.stdout+'\n'+login.stderr);
     assert.match(login.stdout+'\n'+login.stderr,/Signed in/i);
+    const cliPkgCwd=resolve('packages/cli');
+    const connectViaPnpm=await run(['connect','--project',projectId,'--path','.'],'',{cwd:cliPkgCwd,env:{npm_package_name:'@agentseal/cli',INIT_CWD:root}});
+    assert.equal(connectViaPnpm.status,0,connectViaPnpm.stdout+'\n'+connectViaPnpm.stderr);
+    assert.match(connectViaPnpm.stdout,new RegExp(`Local directory: ${root.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}`));
     const connect=await run(['connect','--project',projectId,'--path',root]);
     assert.equal(connect.status,0,connect.stdout+'\n'+connect.stderr);
     assert.match(connect.stdout,/Project connected/i);
