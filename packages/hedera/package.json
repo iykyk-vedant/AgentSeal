@@ -3,6 +3,27 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "exports": { ".": "./dist/index.js", "./deposit": "./dist/deposit.js", "./src/deposit": "./src/deposit.ts" },
-  "scripts": { "build": "tsc -p tsconfig.json" }
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./src": "./src/index.ts",
+    "./deposit": {
+      "types": "./dist/deposit.d.ts",
+      "import": "./dist/deposit.js"
+    },
+    "./src/deposit": "./src/deposit.ts",
+    "./economics": {
+      "types": "./dist/economics.d.ts",
+      "import": "./dist/economics.js"
+    },
+    "./src/economics": "./src/economics.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@hiero-ledger/sdk": "2.91.0"
+  }
 }
