@@ -1,0 +1,8 @@
+{
+  "name": "@agentseal/hedera",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./dist/index.js", "./deposit": "./dist/deposit.js", "./src/deposit": "./src/deposit.ts" },
+  "scripts": { "build": "tsc -p tsconfig.json" }
+}
