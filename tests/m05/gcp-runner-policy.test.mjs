@@ -133,6 +133,16 @@ test('M05-T03 timeout verifier checks the private probe directory as root and ex
   assert.match(command[3], /ls -la \/opt\/agentseal\/timeout-probe >&2/, 'failed checks must print the probe directory for diagnosis');
 });
 
+test('VM task setup installs world-readable prompt.txt after extracting stage.tar.gz so Linux 0600 tar entries do not block UID 10001', async () => {
+  const source = await readFile(new URL('../../apps/api/src/tasks/gcp-runner.ts', import.meta.url), 'utf8');
+  const tarMatch = source.match(/tar\s+[^\n']*\/tmp\/agentseal-task\/stage\.tar\.gz -C \/opt\/agentseal/);
+  const promptInstallMatch = source.match(/install -o root -g root -m 0[46]44 \/tmp\/agentseal-task\/prompt\.txt \/opt\/agentseal\/prompt\.txt/);
+  assert.ok(tarMatch && tarMatch.index !== undefined, 'setupScript must extract stage.tar.gz into /opt/agentseal');
+  assert.ok(promptInstallMatch && promptInstallMatch.index !== undefined, 'setupScript must install root-owned readable /opt/agentseal/prompt.txt');
+  assert.match(tarMatch[0], /--no-same-permissions/, 'root tar extraction must not restore restrictive local modes onto the VM');
+  assert.ok(promptInstallMatch.index > tarMatch.index, 'prompt.txt must be installed with readable mode AFTER extracting stage.tar.gz');
+});
+
 test('generated remote Bash scripts pass bash -n before any VM is booted', () => {
   const agentArgs = buildAgentSandboxArgs({ opencodePath: '/usr/local/bin/opencode', workDirectory: '/opt/agentseal/workspace', homeDirectory: '/tmp/agentseal-opencode-home', model: 'opencode/deepseek-v4.1-flash-free', promptFile: '/opt/agentseal/prompt.txt' });
   const timeoutArgs = buildTimeoutProbeRunCommand('abc123def456');
