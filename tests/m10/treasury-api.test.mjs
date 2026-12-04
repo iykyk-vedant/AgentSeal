@@ -176,6 +176,11 @@ test('M10 API executes authorized quote, swap, provider-pay, capital top-up, and
     tradingClient,
     signer,
     policy,
+    providerVerifier: {
+      async verifyDelivery({ invoiceId, txHash }) {
+        return { delivered: true, resourceRef: 'test-resource-' + invoiceId, verifiedAt: new Date().toISOString(), txHash };
+      },
+    },
     now: () => 1000,
   });
 

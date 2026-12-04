@@ -10,7 +10,6 @@ import {
   decodePaymentPreference,
   encodeErc7930EvmAddress,
   executeEnsRecordUpdate,
-  formatEnsip28ConsentMessage,
   prepareEnsRecordUpdate,
   parseEnsip28AccountList,
 } from '../../packages/ens/src/index.ts';
