@@ -1,0 +1,18 @@
+
+> @agentseal/dashboard@0.1.0 test:e2e:m06 D:\Agent_market_Ethglobal\apps\dashboard
+> playwright test --config playwright.m06.config.ts
+
+[WebServer] (node:19536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:19652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:34496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 ..\..\tests\ui\m06-evidence.spec.ts:21:1 › M06 Evidence Vault distinguishes empty state and renders verified session metadata without private source (2.8s)
+
+  1 passed (8.8s)

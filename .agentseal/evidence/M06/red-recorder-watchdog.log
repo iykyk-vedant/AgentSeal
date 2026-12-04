@@ -1,0 +1,95 @@
+TAP version 13
+# Subtest: M06-T01 host recorder retains correlated process and file events with contiguous signed sequence
+ok 1 - M06-T01 host recorder retains correlated process and file events with contiguous signed sequence
+  ---
+  duration_ms: 6.028
+  type: 'test'
+  ...
+# Subtest: M06-T02 deleting the local trace does not remove encrypted evidence retained by the vault
+ok 2 - M06-T02 deleting the local trace does not remove encrypted evidence retained by the vault
+  ---
+  duration_ms: 12.4432
+  type: 'test'
+  ...
+# Subtest: M06-T03 tampering with a retained signed batch fails signature and digest verification
+ok 3 - M06-T03 tampering with a retained signed batch fails signature and digest verification
+  ---
+  duration_ms: 4.7368
+  type: 'test'
+  ...
+# Subtest: M06-T04 a missing event sequence is reported as an evidence gap
+ok 4 - M06-T04 a missing event sequence is reported as an evidence gap
+  ---
+  duration_ms: 2.0546
+  type: 'test'
+  ...
+# Subtest: M06-T05 stale heartbeat or dropped records stop the job and block release
+ok 5 - M06-T05 stale heartbeat or dropped records stop the job and block release
+  ---
+  duration_ms: 0.2165
+  type: 'test'
+  ...
+# Subtest: M06-T05 recorder watchdog invokes the supervisor stop callback once and stays fail-closed
+not ok 6 - M06-T05 recorder watchdog invokes the supervisor stop callback once and stays fail-closed
+  ---
+  duration_ms: 0.2814
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m06\\m06-recorder.test.mjs:89:1'
+  failureType: 'testCodeFailure'
+  error: 'createRecorderWatchdog is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m06\m06-recorder.test.mjs:93:20)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M06-T06 retrying the same batch persists one idempotent evidence object
+ok 7 - M06-T06 retrying the same batch persists one idempotent evidence object
+  ---
+  duration_ms: 9.2569
+  type: 'test'
+  ...
+# Subtest: M06-T07 an absent HCS adapter refuses submission and cannot fabricate consensus verification
+ok 8 - M06-T07 an absent HCS adapter refuses submission and cannot fabricate consensus verification
+  ---
+  duration_ms: 0.8071
+  type: 'test'
+  ...
+# Subtest: M06-T07 Mirror Node receipt verification requires the exact topic, sequence, time, and message
+ok 9 - M06-T07 Mirror Node receipt verification requires the exact topic, sequence, time, and message
+  ---
+  duration_ms: 970.3441
+  type: 'test'
+  ...
+# Subtest: M06-T08 pending or missing consensus and incomplete recorder coverage block release
+ok 10 - M06-T08 pending or missing consensus and incomplete recorder coverage block release
+  ---
+  duration_ms: 0.4546
+  type: 'test'
+  ...
+# Subtest: M06-T09 evidence vault denies foreign tenant access and unsafe batch paths
+ok 11 - M06-T09 evidence vault denies foreign tenant access and unsafe batch paths
+  ---
+  duration_ms: 7.9877
+  type: 'test'
+  ...
+# Subtest: M06-T10 public HCS payload contains only opaque commitment metadata, not raw paths or source
+ok 12 - M06-T10 public HCS payload contains only opaque commitment metadata, not raw paths or source
+  ---
+  duration_ms: 3.71
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 11
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1264.5013

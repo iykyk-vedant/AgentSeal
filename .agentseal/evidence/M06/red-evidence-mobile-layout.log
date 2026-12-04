@@ -1,0 +1,47 @@
+
+> @agentseal/dashboard@0.1.0 test:e2e:m06 D:\Agent_market_Ethglobal\apps\dashboard
+> playwright test --config playwright.m06.config.ts
+
+[WebServer] (node:35476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:21496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:39752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 ..\..\tests\ui\m06-evidence.spec.ts:21:1 › M06 Evidence Vault distinguishes empty state and renders verified session metadata without private source (1.4s)
+
+
+  1) ..\..\tests\ui\m06-evidence.spec.ts:21:1 › M06 Evidence Vault distinguishes empty state and renders verified session metadata without private source 
+
+    Error: mobile drawer should be closed at 320px
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0
+    Received:    242.93294143676758
+
+      52 |     if (width <= 767) {
+      53 |       expect(layout.mainLeft, `main content should start at x=0 at ${width}px`).toBe(0);
+    > 54 |       expect(layout.sidebarRight, `mobile drawer should be closed at ${width}px`).toBeLessThanOrEqual(0);
+         |                                                                                   ^
+      55 |       expect(layout.mobileMenuVisible, `mobile navigation button should be visible at ${width}px`).toBe(true);
+      56 |     }
+      57 |     await page.screenshot({ path: resolve(evidenceDir, `evidence-${width}.png`) });
+        at D:\Agent_market_Ethglobal\tests\ui\m06-evidence.spec.ts:54:83
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m06-evidence-M06-Evidence--6d6bd-data-without-private-source\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m06-evidence-M06-Evidence--6d6bd-data-without-private-source\error-context.md
+
+  1 failed
+    ..\..\tests\ui\m06-evidence.spec.ts:21:1 › M06 Evidence Vault distinguishes empty state and renders verified session metadata without private source 
+D:\Agent_market_Ethglobal\apps\dashboard:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @agentseal/dashboard@0.1.0 test:e2e:m06: `playwright test --config playwright.m06.config.ts`
+Exit status 1

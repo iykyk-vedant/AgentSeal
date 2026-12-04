@@ -1,0 +1,56 @@
+TAP version 13
+# Subtest: M06-T09 unauthenticated callers cannot list recorder evidence
+not ok 1 - M06-T09 unauthenticated callers cannot list recorder evidence
+  ---
+  duration_ms: 127.1033
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m06\\m06-evidence-api.test.mjs:5:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 401
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 401
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m06/m06-evidence-api.test.mjs:7:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: M06-T09 evidence API exposes tenant-scoped recorder status without raw event payloads
+not ok 2 - M06-T09 evidence API exposes tenant-scoped recorder status without raw event payloads
+  ---
+  duration_ms: 99.0246
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m06\\m06-evidence-api.test.mjs:10:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m06/m06-evidence-api.test.mjs:13:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1465.3641

@@ -1,0 +1,206 @@
+TAP version 13
+# Subtest: M06-T01 host recorder retains correlated process and file events with contiguous signed sequence
+not ok 1 - M06-T01 host recorder retains correlated process and file events with contiguous signed sequence
+  ---
+  duration_ms: 6.3432
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m06\\m06-recorder.test.mjs:23:1'
+  failureType: 'testCodeFailure'
+  error: 'M06 requires a trusted recorder module with the evidence contracts under test'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    requireRecorderModule (D:\Agent_market_Ethglobal\tests\m06\m06-recorder.test.mjs:13:10)
+    TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m06\m06-recorder.test.mjs:26:74)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: M06-T02 deleting the local trace does not remove encrypted evidence retained by the vault
+not ok 2 - M06-T02 deleting the local trace does not remove encrypted evidence retained by the vault
+  ---
+  duration_ms: 1.5767
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m06\\m06-recorder.test.mjs:37:1'
+  failureType: 'testCodeFailure'
+  error: 'M06 requires a trusted recorder module with the evidence contracts under test'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    requireRecorderModule (D:\Agent_market_Ethglobal\tests\m06\m06-recorder.test.mjs:13:10)
+    TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m06\m06-recorder.test.mjs:40:75)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M06-T03 tampering with a retained signed batch fails signature and digest verification
+not ok 3 - M06-T03 tampering with a retained signed batch fails signature and digest verification
+  ---
+  duration_ms: 1.0893
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m06\\m06-recorder.test.mjs:53:1'
+  failureType: 'testCodeFailure'
+  error: 'M06 requires a trusted recorder module with the evidence contracts under test'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    requireRecorderModule (D:\Agent_market_Ethglobal\tests\m06\m06-recorder.test.mjs:13:10)
+    TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m06\m06-recorder.test.mjs:56:75)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M06-T04 a missing event sequence is reported as an evidence gap
+not ok 4 - M06-T04 a missing event sequence is reported as an evidence gap
+  ---
+  duration_ms: 0.2536
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m06\\m06-recorder.test.mjs:66:1'
+  failureType: 'testCodeFailure'
+  error: 'M06 requires a trusted recorder module with the evidence contracts under test'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    requireRecorderModule (D:\Agent_market_Ethglobal\tests\m06\m06-recorder.test.mjs:13:10)
+    TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m06\m06-recorder.test.mjs:67:32)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M06-T05 stale heartbeat or dropped records stop the job and block release
+not ok 5 - M06-T05 stale heartbeat or dropped records stop the job and block release
+  ---
+  duration_ms: 0.3919
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m06\\m06-recorder.test.mjs:76:1'
+  failureType: 'testCodeFailure'
+  error: 'M06 requires a trusted recorder module with the evidence contracts under test'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    requireRecorderModule (D:\Agent_market_Ethglobal\tests\m06\m06-recorder.test.mjs:13:10)
+    TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m06\m06-recorder.test.mjs:77:38)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M06-T06 retrying the same batch persists one idempotent evidence object
+not ok 6 - M06-T06 retrying the same batch persists one idempotent evidence object
+  ---
+  duration_ms: 2.2495
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m06\\m06-recorder.test.mjs:83:1'
+  failureType: 'testCodeFailure'
+  error: 'M06 requires a trusted recorder module with the evidence contracts under test'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    requireRecorderModule (D:\Agent_market_Ethglobal\tests\m06\m06-recorder.test.mjs:13:10)
+    TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m06\m06-recorder.test.mjs:86:56)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M06-T07 an absent HCS adapter refuses submission and cannot fabricate consensus verification
+not ok 7 - M06-T07 an absent HCS adapter refuses submission and cannot fabricate consensus verification
+  ---
+  duration_ms: 0.389
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m06\\m06-recorder.test.mjs:95:1'
+  failureType: 'testCodeFailure'
+  error: 'M06 requires a trusted recorder module with the evidence contracts under test'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    requireRecorderModule (D:\Agent_market_Ethglobal\tests\m06\m06-recorder.test.mjs:13:10)
+    TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m06\m06-recorder.test.mjs:96:44)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M06-T08 pending or missing consensus and incomplete recorder coverage block release
+not ok 8 - M06-T08 pending or missing consensus and incomplete recorder coverage block release
+  ---
+  duration_ms: 0.1516
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m06\\m06-recorder.test.mjs:102:1'
+  failureType: 'testCodeFailure'
+  error: 'M06 requires a trusted recorder module with the evidence contracts under test'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    requireRecorderModule (D:\Agent_market_Ethglobal\tests\m06\m06-recorder.test.mjs:13:10)
+    TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m06\m06-recorder.test.mjs:103:34)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M06-T09 evidence vault denies foreign tenant access and unsafe batch paths
+not ok 9 - M06-T09 evidence vault denies foreign tenant access and unsafe batch paths
+  ---
+  duration_ms: 2.0022
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m06\\m06-recorder.test.mjs:109:1'
+  failureType: 'testCodeFailure'
+  error: 'M06 requires a trusted recorder module with the evidence contracts under test'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    requireRecorderModule (D:\Agent_market_Ethglobal\tests\m06\m06-recorder.test.mjs:13:10)
+    TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m06\m06-recorder.test.mjs:112:56)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M06-T10 public HCS payload contains only opaque commitment metadata, not raw paths or source
+not ok 10 - M06-T10 public HCS payload contains only opaque commitment metadata, not raw paths or source
+  ---
+  duration_ms: 1.4048
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m06\\m06-recorder.test.mjs:121:1'
+  failureType: 'testCodeFailure'
+  error: 'M06 requires a trusted recorder module with the evidence contracts under test'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    requireRecorderModule (D:\Agent_market_Ethglobal\tests\m06\m06-recorder.test.mjs:13:10)
+    TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m06\m06-recorder.test.mjs:124:76)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 0
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 237.2844
