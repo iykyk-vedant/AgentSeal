@@ -1,0 +1,24 @@
+
+> agentseal@0.1.0 typecheck C:\Users\Vedant\AppData\Local\Temp\agentseal-clean-8fe6121
+> pnpm --filter @agentseal/policy build && pnpm --filter @agentseal/recorder build && pnpm --filter @agentseal/billing build && pnpm --filter @agentseal/ens build && pnpm --filter @agentseal/hedera build && node scripts/typecheck.mjs
+
+
+> @agentseal/policy@0.1.0 build C:\Users\Vedant\AppData\Local\Temp\agentseal-clean-8fe6121\packages\policy
+> tsc -p tsconfig.json
+
+
+> @agentseal/recorder@0.1.0 build C:\Users\Vedant\AppData\Local\Temp\agentseal-clean-8fe6121\services\recorder
+> tsc -p tsconfig.json
+
+
+> @agentseal/billing@0.1.0 build C:\Users\Vedant\AppData\Local\Temp\agentseal-clean-8fe6121\packages\billing
+> tsc -p tsconfig.json
+
+
+> @agentseal/ens@0.1.0 build C:\Users\Vedant\AppData\Local\Temp\agentseal-clean-8fe6121\packages\ens
+> tsc -p tsconfig.json
+
+
+> @agentseal/hedera@0.1.0 build C:\Users\Vedant\AppData\Local\Temp\agentseal-clean-8fe6121\packages\hedera
+> tsc -p tsconfig.json
+

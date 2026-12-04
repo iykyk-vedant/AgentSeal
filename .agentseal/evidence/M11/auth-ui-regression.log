@@ -1,0 +1,32 @@
+
+> agentseal@0.1.0 test:ui:auth D:\Agent_market_Ethglobal
+> pnpm --filter @agentseal/dashboard test:e2e:auth
+
+
+> @agentseal/dashboard@0.1.0 test:e2e:auth D:\Agent_market_Ethglobal\apps\dashboard
+> playwright test --config playwright.auth.config.ts
+
+[WebServer] (node:31360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:40344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34372) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:40128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:40128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] D:\Agent_market_Ethglobal\apps\api\src\db.ts:24
+[WebServer]     throw new Error('DATABASE_HOSTADDR must be an IP address for a remote PostgreSQL connection.');
+[WebServer]           ^
+[WebServer] 
+[WebServer] 
+[WebServer] Error: DATABASE_HOSTADDR must be an IP address for a remote PostgreSQL connection.
+[WebServer]     at buildPoolConfig (D:\Agent_market_Ethglobal\apps\api\src\db.ts:24:11)
+[WebServer]     at createPool (D:\Agent_market_Ethglobal\apps\api\src\db.ts:54:19)
+[WebServer]     at <anonymous> (D:\Agent_market_Ethglobal\apps\api\src\server.ts:7:14)
+[WebServer]     at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+[WebServer]     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:647:26)
+[WebServer]     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+[WebServer] 
+[WebServer] Node.js v22.18.0

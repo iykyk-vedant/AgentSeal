@@ -1,0 +1,41 @@
+
+> agentseal@0.1.0 test:ui:auth D:\Agent_market_Ethglobal
+> pnpm --filter @agentseal/dashboard test:e2e:auth
+
+
+> @agentseal/dashboard@0.1.0 test:e2e:auth D:\Agent_market_Ethglobal\apps\dashboard
+> playwright test --config playwright.auth.config.ts
+
+[WebServer] (node:34392) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:24960) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:36600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:40728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:40728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:25364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:25364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:6480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:25560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:31928) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:16108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:27804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:37:1 › M02 auth proxy signs in, selects a verified tenant, loads real empty project data, and logs out (3.4s)
+  ok 2 ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:61:1 › M02 auth proxy refuses a tenant outside the signed-in memberships (842ms)
+  ok 3 ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:73:1 › M02 setup allows logout before choosing a tenant (1.0s)
+  ok 4 ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:85:1 › M04 authenticated wallet proxy forwards only the selected tenant and returns actual local wallet data (1.2s)
+
+  4 passed (24.1s)

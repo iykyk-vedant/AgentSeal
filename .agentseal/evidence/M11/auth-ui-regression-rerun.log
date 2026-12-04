@@ -1,0 +1,166 @@
+
+> agentseal@0.1.0 test:ui:auth D:\Agent_market_Ethglobal
+> pnpm --filter @agentseal/dashboard test:e2e:auth
+
+
+> @agentseal/dashboard@0.1.0 test:e2e:auth D:\Agent_market_Ethglobal\apps\dashboard
+> playwright test --config playwright.auth.config.ts
+
+[WebServer] (node:7976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:9840) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:24044) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:34952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:36904) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:37:1 › M02 auth proxy signs in, selects a verified tenant, loads real empty project data, and logs out (6.6s)
+(node:19332) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:61:1 › M02 auth proxy refuses a tenant outside the signed-in memberships (5.7s)
+(node:31776) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:73:1 › M02 setup allows logout before choosing a tenant (5.7s)
+(node:15680) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:85:1 › M04 authenticated wallet proxy forwards only the selected tenant and returns actual local wallet data (5.7s)
+
+
+  1) ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:37:1 › M02 auth proxy signs in, selects a verified tenant, loads real empty project data, and logs out 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/setup$/
+    Received string:  "http://127.0.0.1:3100/sign-in"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        14 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:3100/sign-in"
+
+
+      40 |   await page.getByLabel('Password').fill(password);
+      41 |   await page.getByRole('button', { name: 'Sign in' }).click();
+    > 42 |   await expect(page).toHaveURL(/\/setup$/);
+         |                      ^
+      43 |   const session = await page.context().cookies();
+      44 |   expect(session.find((cookie) => cookie.name === 'agentseal_session')?.httpOnly).toBe(true);
+      45 |   expect(session.some((cookie) => cookie.name === 'agentseal_tenant')).toBe(false);
+        at D:\Agent_market_Ethglobal\tests\ui-auth\m02-auth-proxy.spec.ts:42:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m02-auth-proxy-M02-auth-pr-0800c-y-project-data-and-logs-out\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m02-auth-proxy-M02-auth-pr-0800c-y-project-data-and-logs-out\error-context.md
+
+    Error Context: test-results\m02-auth-proxy-M02-auth-pr-0800c-y-project-data-and-logs-out\error-context.md
+
+  2) ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:61:1 › M02 auth proxy refuses a tenant outside the signed-in memberships 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/setup$/
+    Received string:  "http://127.0.0.1:3100/sign-in"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        14 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:3100/sign-in"
+
+
+      64 |   await page.getByLabel('Password').fill(password);
+      65 |   await page.getByRole('button', { name: 'Sign in' }).click();
+    > 66 |   await expect(page).toHaveURL(/\/setup$/);
+         |                      ^
+      67 |   const response = await page.request.post('/api/auth/select-tenant', { data: { tenantId: foreignOrganization } });
+      68 |   expect(response.status()).toBe(401);
+      69 |   expect((await page.context().cookies()).some((cookie) => cookie.name === 'agentseal_tenant')).toBe(false);
+        at D:\Agent_market_Ethglobal\tests\ui-auth\m02-auth-proxy.spec.ts:66:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m02-auth-proxy-M02-auth-pr-7842b-e-the-signed-in-memberships\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m02-auth-proxy-M02-auth-pr-7842b-e-the-signed-in-memberships\error-context.md
+
+    Error Context: test-results\m02-auth-proxy-M02-auth-pr-7842b-e-the-signed-in-memberships\error-context.md
+
+  3) ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:73:1 › M02 setup allows logout before choosing a tenant 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/setup$/
+    Received string:  "http://127.0.0.1:3100/sign-in"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        14 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:3100/sign-in"
+
+
+      76 |   await page.getByLabel('Password').fill(password);
+      77 |   await page.getByRole('button', { name: 'Sign in' }).click();
+    > 78 |   await expect(page).toHaveURL(/\/setup$/);
+         |                      ^
+      79 |   await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
+      80 |   await page.getByRole('button', { name: 'Sign out' }).click();
+      81 |   await expect(page).toHaveURL(/\/sign-in$/);
+        at D:\Agent_market_Ethglobal\tests\ui-auth\m02-auth-proxy.spec.ts:78:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m02-auth-proxy-M02-setup-a-7f62b-ut-before-choosing-a-tenant\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m02-auth-proxy-M02-setup-a-7f62b-ut-before-choosing-a-tenant\error-context.md
+
+    Error Context: test-results\m02-auth-proxy-M02-setup-a-7f62b-ut-before-choosing-a-tenant\error-context.md
+
+  4) ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:85:1 › M04 authenticated wallet proxy forwards only the selected tenant and returns actual local wallet data 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/setup$/
+    Received string:  "http://127.0.0.1:3100/sign-in"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        14 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:3100/sign-in"
+
+
+      88 |   await page.getByLabel('Password').fill(password);
+      89 |   await page.getByRole('button', { name: 'Sign in' }).click();
+    > 90 |   await expect(page).toHaveURL(/\/setup$/);
+         |                      ^
+      91 |   await page.getByRole('button', { name: 'Open M02 Test Organization One' }).click();
+      92 |   await expect(page).toHaveURL(/\/overview$/);
+      93 |   const response=await page.request.get('/api/wallet');
+        at D:\Agent_market_Ethglobal\tests\ui-auth\m02-auth-proxy.spec.ts:90:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m02-auth-proxy-M04-authent-44d88-ns-actual-local-wallet-data\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m02-auth-proxy-M04-authent-44d88-ns-actual-local-wallet-data\error-context.md
+
+    Error Context: test-results\m02-auth-proxy-M04-authent-44d88-ns-actual-local-wallet-data\error-context.md
+
+  4 failed
+    ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:37:1 › M02 auth proxy signs in, selects a verified tenant, loads real empty project data, and logs out 
+    ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:61:1 › M02 auth proxy refuses a tenant outside the signed-in memberships 
+    ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:73:1 › M02 setup allows logout before choosing a tenant 
+    ..\..\tests\ui-auth\m02-auth-proxy.spec.ts:85:1 › M04 authenticated wallet proxy forwards only the selected tenant and returns actual local wallet data 
+D:\Agent_market_Ethglobal\apps\dashboard:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @agentseal/dashboard@0.1.0 test:e2e:auth: `playwright test --config playwright.auth.config.ts`
+Exit status 1
+ ELIFECYCLE  Command failed with exit code 1.

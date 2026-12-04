@@ -1,0 +1,5 @@
+
+> agentseal@0.1.0 lint C:\Users\Vedant\AppData\Local\Temp\AgentSeal-M11-clean-bfe7ef5
+> node scripts/lint.mjs
+
+Secret scan passed (.).
