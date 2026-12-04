@@ -1,0 +1,1 @@
+Compute Engine inventory confirms no run-specific VM, disk, or snapshot remains; the project has no agentseal-m05 firewall rules.

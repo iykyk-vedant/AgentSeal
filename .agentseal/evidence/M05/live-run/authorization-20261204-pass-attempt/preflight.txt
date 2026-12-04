@@ -1,0 +1,11 @@
+﻿timestamp=2026-12-04T18:41:29.3121171+05:30
+project=basebugbunty
+zone=us-central1-a
+staleResources=0
+smokeProjectId=dc548047-1020-40cb-bf7b-f1bfdc17f650
+hederaTopic=0.0.11717278
+hcsAdapterReady=true
+opencodeModel=opencode/deepseek-v4.1-flash-free (HTTP 200)
+localTestDb=agentseal_m05_test
+costCapUsd=0.2639
+maxRuntimeMinutes=15

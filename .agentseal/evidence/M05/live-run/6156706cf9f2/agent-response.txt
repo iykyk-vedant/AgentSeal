@@ -1,0 +1,13 @@
+I'll start by exploring the workspace to find the implementation and tests.
+
+
+Done. In `sample.py`, `is_even` was returning `bool(value % 2)` (which was backwards — `True` for odd numbers). It now returns:
+
+```python
+def is_even(value):
+    return value % 2 == 0
+```
+
+Python's modulo makes this correct for negatives too (`-2 % 2 == 0`, `-3 % 2 == 1`), and `0 % 2 == 0`.
+
+Verification: `smoke_test.py` passes unchanged, and I checked 0, positive/negative evens, positive/negative odds, and a large integer — all returned the expected result.

@@ -1,0 +1,38 @@
+{
+  "runId": "6156706cf9f2",
+  "vmName": "agentseal-m05-6156706cf9f2",
+  "taskId": "48936d84-29db-4be2-9533-302d360fcf74",
+  "taskStatus": "COMPLETED_UNAUDITED",
+  "exitCode": 0,
+  "artifactDigest": "5f89c119e8a3927af773cfd1afd7c9ce161e83fef5ded94e2ef793db140f542d",
+  "changedFiles": [
+    "__pycache__/sample.cpython-312.pyc",
+    "sample.py"
+  ],
+  "m05T02Output": "M05-T02 PASS: protected host path and host socket are inaccessible\nindependent smoke checks passed\n",
+  "m05T03Output": "M05-T03 PASS: systemd stopped the sandbox process tree at the runtime limit\n",
+  "sessionId": "b57394b4-d9d4-4525-9d4f-0679f00b9633",
+  "coverageComplete": true,
+  "droppedEvents": 0,
+  "eventCount": 166,
+  "batch": {
+    "batchId": "b57394b4-d9d4-4525-9d4f-0679f00b9633_1_166",
+    "firstSequence": 1,
+    "lastSequence": 166,
+    "merkleRoot": "5bc5006fc22dd7eb7f2b054351f1da6b5d28cbee8d4c89089a96edbbd0828d8b",
+    "rawEvidenceDigest": "42f646c18565e977e1e91e7c5e705222acd18a367c5dfd9748dbbac55e3857de"
+  },
+  "hcsCommitment": {
+    "verificationState": "VERIFIED",
+    "network": "testnet",
+    "topicId": "0.0.11717278",
+    "sequenceNumber": 3,
+    "consensusTimestamp": "1796390293.921713104",
+    "transactionId": "0.0.11324672@1796390286.908129576",
+    "transactionResult": "SUCCESS",
+    "mirrorNodeMessageUrl": "https://testnet.mirrornode.hedera.com/api/v1/topics/0.0.11717278/messages/3",
+    "mirrorNodeTransactionUrl": "https://testnet.mirrornode.hedera.com/api/v1/transactions/0.0.11324672-1796390286-908129576",
+    "hashScanTopicUrl": "https://hashscan.io/testnet/topic/0.0.11717278?sequenceNumber=3",
+    "hashScanTxUrl": "https://hashscan.io/testnet/transaction/0.0.11324672-1796390286-908129576"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "protectedHostDummy": "/opt/agentseal/host-protected-dummy.txt",
+  "hostDockerSocket": "/run/docker.sock",
+  "hostDummyCreated": true,
+  "hostDockerSocketCreated": true,
+  "verifierExitCode": 0,
+  "output": "M05-T02 PASS: protected host path and host socket are inaccessible\nindependent smoke checks passed\n",
+  "passed": true
+}

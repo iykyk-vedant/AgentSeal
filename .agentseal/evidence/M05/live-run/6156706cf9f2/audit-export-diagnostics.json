@@ -1,0 +1,13 @@
+{
+  "byteSize": 226240,
+  "lineCount": 789,
+  "lostBefore": 0,
+  "lostAfter": 0,
+  "failure": null,
+  "ausearchExitCode": 0,
+  "auditdConfiguration": {
+    "maxLogFileMiB": 8,
+    "numLogs": 5,
+    "maxLogFileAction": "ROTATE"
+  }
+}
