@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: GCP smoke configuration is pinned to the owner-authorized project, instance, disk, OS, runtime, and spend cap
+ok 1 - GCP smoke configuration is pinned to the owner-authorized project, instance, disk, OS, runtime, and spend cap
+  ---
+  duration_ms: 1.1152
+  type: 'test'
+  ...
+# Subtest: bounded retry estimates under the remaining budget and powers off before the 15-minute VM ceiling
+ok 2 - bounded retry estimates under the remaining budget and powers off before the 15-minute VM ceiling
+  ---
+  duration_ms: 5.1723
+  type: 'test'
+  ...
+# Subtest: VM bootstrap creates host UID 10001 primary GID 10001 before systemd runs isolated jobs
+ok 3 - VM bootstrap creates host UID 10001 primary GID 10001 before systemd runs isolated jobs
+  ---
+  duration_ms: 0.2066
+  type: 'test'
+  ...
+# Subtest: agent sandbox runs under a dedicated unprivileged host UID with root mapped only inside isolated namespaces
+ok 4 - agent sandbox runs under a dedicated unprivileged host UID with root mapped only inside isolated namespaces
+  ---
+  duration_ms: 0.8833
+  type: 'test'
+  ...
+# Subtest: sandbox identity files are minimal and bind read-only system lookup configuration
+ok 5 - sandbox identity files are minimal and bind read-only system lookup configuration
+  ---
+  duration_ms: 2.8333
+  type: 'test'
+  ...
+# Subtest: M06 runner partitions audit events around already-buffered heartbeats without exceeding 1,000 per batch
+ok 6 - M06 runner partitions audit events around already-buffered heartbeats without exceeding 1,000 per batch
+  ---
+  duration_ms: 0.2813
+  type: 'test'
+  ...
+# Subtest: M05-T02 trusted verifier checks a real host dummy path and Docker socket are not reachable in bwrap
+ok 7 - M05-T02 trusted verifier checks a real host dummy path and Docker socket are not reachable in bwrap
+  ---
+  duration_ms: 0.2506
+  type: 'test'
+  ...
+# Subtest: M05-T03 timeout probe starts a child inside AppArmor+bwrap and verifies the whole process tree is stopped
+ok 8 - M05-T03 timeout probe starts a child inside AppArmor+bwrap and verifies the whole process tree is stopped
+  ---
+  duration_ms: 0.188
+  type: 'test'
+  ...
+# Subtest: M05-T03 timeout verifier checks the private probe directory as root and explains failures
+ok 9 - M05-T03 timeout verifier checks the private probe directory as root and explains failures
+  ---
+  duration_ms: 0.2273
+  type: 'test'
+  ...
+# Subtest: generated remote Bash scripts pass bash -n before any VM is booted
+ok 10 - generated remote Bash scripts pass bash -n before any VM is booted
+  ---
+  duration_ms: 487.2624
+  type: 'test'
+  ...
+# Subtest: M05-T03 timeout-verifier SSH command has enough time for Windows IAP and Plink completion
+ok 11 - M05-T03 timeout-verifier SSH command has enough time for Windows IAP and Plink completion
+  ---
+  duration_ms: 2.7006
+  type: 'test'
+  ...
+# Subtest: disposable VM cleanup explicitly stops the authorized instance before deletion
+ok 12 - disposable VM cleanup explicitly stops the authorized instance before deletion
+  ---
+  duration_ms: 0.6082
+  type: 'test'
+  ...
+# Subtest: OpenCode stdout and stderr are both retained and failures include stderr diagnostics
+ok 13 - OpenCode stdout and stderr are both retained and failures include stderr diagnostics
+  ---
+  duration_ms: 9.7713
+  type: 'test'
+  ...
+# Subtest: VM-side OpenCode provider DNS output retains every A record and excludes metadata or invalid answers
+ok 14 - VM-side OpenCode provider DNS output retains every A record and excludes metadata or invalid answers
+  ---
+  duration_ms: 1.7672
+  type: 'test'
+  ...
+# Subtest: cancellation SSH command pins the VM host key on Windows
+ok 15 - cancellation SSH command pins the VM host key on Windows
+  ---
+  duration_ms: 1.7871
+  type: 'test'
+  ...
+# Subtest: trusted verifier maps root inside namespaces while remaining UID 10001 on the host
+ok 16 - trusted verifier maps root inside namespaces while remaining UID 10001 on the host
+  ---
+  duration_ms: 0.9924
+  type: 'test'
+  ...
+# Subtest: VM staging uploads the archived snapshot, immutable prompt, and trusted verifier to their required paths
+ok 17 - VM staging uploads the archived snapshot, immutable prompt, and trusted verifier to their required paths
+  ---
+  duration_ms: 0.8429
+  type: 'test'
+  ...
+# Subtest: cloud firewall denies all egress except the OpenCode model endpoint and blocks public SSH
+ok 18 - cloud firewall denies all egress except the OpenCode model endpoint and blocks public SSH
+  ---
+  duration_ms: 0.6055
+  type: 'test'
+  ...
+# Subtest: VM host firewall keeps every provider A record reachable, permits only loopback local RPC, and denies metadata and all other egress
+ok 19 - VM host firewall keeps every provider A record reachable, permits only loopback local RPC, and denies metadata and all other egress
+  ---
+  duration_ms: 0.4566
+  type: 'test'
+  ...
+# Subtest: VM host firewall accepts the runner-generated lowercase hexadecimal chain suffix
+ok 20 - VM host firewall accepts the runner-generated lowercase hexadecimal chain suffix
+  ---
+  duration_ms: 0.1511
+  type: 'test'
+  ...
+# Subtest: staged paths reject traversal, credentials, sockets, and protected host paths
+ok 21 - staged paths reject traversal, credentials, sockets, and protected host paths
+  ---
+  duration_ms: 0.8054
+  type: 'test'
+  ...
+# Subtest: before and after file content produces a deterministic reviewable unified diff
+ok 22 - before and after file content produces a deterministic reviewable unified diff
+  ---
+  duration_ms: 0.2883
+  type: 'test'
+  ...
+# Subtest: Node bootstrap verifies the downloaded archive filename against the upstream checksum manifest
+ok 23 - Node bootstrap verifies the downloaded archive filename against the upstream checksum manifest
+  ---
+  duration_ms: 0.1288
+  type: 'test'
+  ...
+# Subtest: an empty pre-cleanup evidence directory verifies as an empty manifest
+ok 24 - an empty pre-cleanup evidence directory verifies as an empty manifest
+  ---
+  duration_ms: 4.0344
+  type: 'test'
+  ...
+# Subtest: delete response is verified by inventory when gcloud reports nonzero after deleting the resource
+ok 25 - delete response is verified by inventory when gcloud reports nonzero after deleting the resource
+  ---
+  duration_ms: 0.5491
+  type: 'test'
+  ...
+# Subtest: bootstrap readiness is confirmed from a host-visible serial signal before SSH connects
+ok 26 - bootstrap readiness is confirmed from a host-visible serial signal before SSH connects
+  ---
+  duration_ms: 0.2465
+  type: 'test'
+  ...
+# Subtest: IAP transport pins the SSH host key fingerprint emitted by the VM bootstrap
+ok 27 - IAP transport pins the SSH host key fingerprint emitted by the VM bootstrap
+  ---
+  duration_ms: 0.6962
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 775.2799

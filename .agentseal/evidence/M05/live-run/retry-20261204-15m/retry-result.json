@@ -1,0 +1,43 @@
+{
+  "runId": "790917893062",
+  "projectId": "basebugbunty",
+  "zone": "us-central1-a",
+  "authorizedVmRuntimeMaxMinutes": 15,
+  "guestPoweroffTimerSecondsAfterStartup": 780,
+  "taskRuntimeLimitMinutes": 10,
+  "actualVmRuntimeMinutes": 8,
+  "vmEstimateUsd": 0.2397,
+  "priorAttemptEstimateUsd": 0.2361,
+  "cumulativeObservedRuntimeConservativeEstimateUsd": 0.4758,
+  "authorizedTotalCapUsd": 0.5,
+  "outcome": "FAILED_BEFORE_CODING_AGENT_EXECUTION",
+  "m05": {
+    "T02": "NOT_REACHED",
+    "T01": "NOT_PASSED_AGENT_SYSTEMD_UNIT_FAILED_216_GROUP",
+    "T03": "FAILED_SYSTEMD_UNITS_COULD_NOT_RESOLVE_GROUP_10001"
+  },
+  "guestError": "Failed to determine group credentials: No such process; systemd main process exited status=216/GROUP",
+  "m06": {
+    "commitmentCount": 0,
+    "hashScanReferences": [],
+    "topicId": "0.0.11717278",
+    "auditdServiceStarted": true,
+    "lastSequence": 0,
+    "encryptedRawEvidence": "NOT_CREATED",
+    "droppedEvents": 1,
+    "batchCount": 0,
+    "mirrorNodeReferences": [],
+    "auditRulesConfiguredBeforeProbe": true,
+    "trustedAuditStreamExported": false,
+    "recorderSession": "INCOMPLETE"
+  },
+  "cleanup": {
+    "runnerCleanupErrors": "None",
+    "snapshots": "none for run",
+    "checksumsVerified": true,
+    "vm": "absent",
+    "firewallRules": "none for run",
+    "bootDisk": "absent"
+  },
+  "actualPostedGcpCharge": "Not yet available"
+}

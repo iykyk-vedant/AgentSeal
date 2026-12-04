@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: VM bootstrap creates host UID 10001 primary GID 10001 before systemd runs isolated jobs
+not ok 1 - VM bootstrap creates host UID 10001 primary GID 10001 before systemd runs isolated jobs
+  ---
+  duration_ms: 6.2125
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m05\\gcp-runner-policy.test.mjs:34:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /groupadd --system --gid 10001 agentseal/. Input:
+    
+    '#!/bin/bash\n' +
+      'set -euo pipefail\n' +
+      'exec > >(tee -a /var/log/agentseal-bootstrap.log) 2>&1\n' +
+      'systemd-run --collect --unit=agentseal-vm-deadline --on-active=780s --timer-property=AccuracySec=1s /usr/bin/systemctl poweroff\n' +
+      'apt-get update\n' +
+      'DEBIAN_FRONTEND=noninteractive apt-get install -y apparmor-profiles auditd bubblewrap ca-certificates curl iptables python3 tar xz-utils\n' +
+      'test -r /usr/share/apparmor/extra-profiles/bwrap-userns-restrict\n' +
+      'install -o root -g root -m 0644 /usr/share/apparmor/extra-profiles/bwrap-userns-restrict /etc/apparmor.d/agentseal-bwrap\n' +
+      '/usr/sbin/apparmor_parser -r /etc/apparmor.d/agentseal-bwrap\n' +
+      'node_version=v22.18.0\n' +
+      'cd /tmp\n' +
+      'curl --fail --location --retry 3 -o node.tar.xz "https://nodejs.org/dist/$node_version/node-$node_version-linux-x64.tar.xz"\n' +
+      'curl --fail --location --retry 3 -o SHASUMS256.txt "https://nodejs.org/dist/$node_version/SHASUMS256.txt"\n' +
+      'grep " node-v22.18.0-linux-x64.tar.xz$" SHASUMS256.txt | sed "s|node-v22.18.0-linux-x64.tar.xz|node.tar.xz|" | sha256sum --check --status\n' +
+      'mkdir -p /opt/node\n' +
+      'tar -xJf node.tar.xz -C /opt/node --strip-components=1\n' +
+      'ln -sf /opt/node/bin/node /usr/local/bin/node\n' +
+      'ln -sf /opt/node/bin/npm /usr/local/bin/npm\n' +
+      'npm install --global @opencode/cli@2.4.3\n' +
+      'ln -sf /opt/node/bin/opencode /usr/local/bin/opencode\n' +
+      'useradd --system --uid 10001 --create-home --home-dir /var/lib/agentseal agentseal || true\n' +
+      'mkdir -p /opt/agentseal /opt/agentseal/workspace /opt/agentseal/evidence\n' +
+      'chown -R root:root /opt/agentseal\n' +
+      'chmod 0755 /opt/agentseal\n' +
+      "printf 'ready\\n' >/run/agentseal-bootstrap-ready\n" +
+      'chmod 0444 /run/agentseal-bootstrap-ready\n' +
+      "host_fingerprint=$(ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub | awk '{print $2}')\n" +
+      `host_public_key=$(awk '{print $1" "$2}' /etc/ssh/ssh_host_ed25519_key.pub)\n` +
+      `printf 'AGENTSEAL_SSH_HOST_KEY %s %s\\n' "$host_fingerprint" "$host_public_key"\n` +
+      "printf 'AGENTSEAL_BOOTSTRAP_READY\\n'\n"
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    #!/bin/bash
+    set -euo pipefail
+    exec > >(tee -a /var/log/agentseal-bootstrap.log) 2>&1
+    systemd-run --collect --unit=agentseal-vm-deadline --on-active=780s --timer-property=AccuracySec=1s /usr/bin/systemctl poweroff
+    apt-get update
+    DEBIAN_FRONTEND=noninteractive apt-get install -y apparmor-profiles auditd bubblewrap ca-certificates curl iptables python3 tar xz-utils
+    test -r /usr/share/apparmor/extra-profiles/bwrap-userns-restrict
+    install -o root -g root -m 0644 /usr/share/apparmor/extra-profiles/bwrap-userns-restrict /etc/apparmor.d/agentseal-bwrap
+    /usr/sbin/apparmor_parser -r /etc/apparmor.d/agentseal-bwrap
+    node_version=v22.18.0
+    cd /tmp
+    curl --fail --location --retry 3 -o node.tar.xz "https://nodejs.org/dist/$node_version/node-$node_version-linux-x64.tar.xz"
+    curl --fail --location --retry 3 -o SHASUMS256.txt "https://nodejs.org/dist/$node_version/SHASUMS256.txt"
+    grep " node-v22.18.0-linux-x64.tar.xz$" SHASUMS256.txt | sed "s|node-v22.18.0-linux-x64.tar.xz|node.tar.xz|" | sha256sum --check --status
+    mkdir -p /opt/node
+    tar -xJf node.tar.xz -C /opt/node --strip-components=1
+    ln -sf /opt/node/bin/node /usr/local/bin/node
+    ln -sf /opt/node/bin/npm /usr/local/bin/npm
+    npm install --global @opencode/cli@2.4.3
+    ln -sf /opt/node/bin/opencode /usr/local/bin/opencode
+    useradd --system --uid 10001 --create-home --home-dir /var/lib/agentseal agentseal || true
+    mkdir -p /opt/agentseal /opt/agentseal/workspace /opt/agentseal/evidence
+    chown -R root:root /opt/agentseal
+    chmod 0755 /opt/agentseal
+    printf 'ready\n' >/run/agentseal-bootstrap-ready
+    chmod 0444 /run/agentseal-bootstrap-ready
+    host_fingerprint=$(ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub | awk '{print $2}')
+    host_public_key=$(awk '{print $1" "$2}' /etc/ssh/ssh_host_ed25519_key.pub)
+    printf 'AGENTSEAL_SSH_HOST_KEY %s %s\n' "$host_fingerprint" "$host_public_key"
+    printf 'AGENTSEAL_BOOTSTRAP_READY\n'
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m05\gcp-runner-policy.test.mjs:36:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 248.3583

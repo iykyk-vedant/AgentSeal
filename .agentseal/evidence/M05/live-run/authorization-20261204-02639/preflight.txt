@@ -1,0 +1,9 @@
+Authorized M05+M06 live run preflight (2026-12-04, Asia/Calcutta)
+Authorization: one run, hard cap USD 0.2639, e2-standard-2, Ubuntu 24.04, 20 GiB pd-standard, no GPU, 15-minute maximum.
+Local commit: b28a0447d63393ce12668b431e216942588136ac; working tree clean; no Git remote configured.
+GCP project: basebugbunty; billing enabled; us-central1-a UP; no existing VM, disk, snapshot, or AgentSeal-specific firewall rule found.
+Expected runner estimate: USD 0.2483 (15 minutes, 1 GiB egress allowance), within authorized cap.
+PostgreSQL test port 55432 reachable. Synthetic project id 90f50f84-3858-4d5c-a585-c86ced79b735 unused.
+Hedera adapter initialized for Testnet topic 0.0.11717278; Testnet Mirror Node returned HTTP 200 and topic not deleted. Operator account Mirror Node returned HTTP 200 and balance 99999345555 tinybars. Secrets were not printed.
+OpenCode model catalog returned HTTP 200 and listed opencode/deepseek-v4.1-flash-free.
+No VM has yet been provisioned at the time this preflight record was written.

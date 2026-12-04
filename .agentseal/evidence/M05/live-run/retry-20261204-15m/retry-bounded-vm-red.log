@@ -1,0 +1,29 @@
+TAP version 13
+# Subtest: bounded retry estimates under the remaining budget and powers off before the 15-minute VM ceiling
+not ok 1 - bounded retry estimates under the remaining budget and powers off before the 15-minute VM ceiling
+  ---
+  duration_ms: 6.9682
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m05\\gcp-runner-policy.test.mjs:22:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m05\gcp-runner-policy.test.mjs:25:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 296.3001

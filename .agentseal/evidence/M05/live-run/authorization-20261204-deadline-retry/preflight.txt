@@ -1,0 +1,8 @@
+Authorized cap USD 0.2639; one 15-minute VM run; e2-standard-2; Ubuntu 24.04; 20 GiB pd-standard; no GPU or service account.
+Local gates: test=0 lint=0 typecheck=0 build=0; targeted RED 3 failures and GREEN 3 passes.
+Zone: UP
+Local DB TCP 55432: True
+Hedera topic: 0.0.11717278 deleted=False
+OpenCode free model listed: True
+GCP billing enabled; no AgentSeal VM/disk/snapshot/firewall from inventory query.
+Conservative cost model: 15 minutes compute+IPv4+20 GiB pd-standard+1 GiB egress = $0.2483; under $0.2639 cap.

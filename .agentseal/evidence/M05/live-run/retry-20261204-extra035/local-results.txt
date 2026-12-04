@@ -1,0 +1,7 @@
+Post-fix local results (2026-12-04)
+Focused M05 runner policy suite: exit 0, 24 passed, 0 failed.
+Workspace pnpm test: exit 0, 116 passed, 0 failed, 2 opt-in live-only skipped (118 total).
+pnpm lint (includes secret scan): exit 0.
+pnpm typecheck: exit 0.
+pnpm build: exit 0.
+The live GCP harness itself: exit 1; see live-test-harness.log and run evidence f1614abacad7. This is a failed live gate, not a pass.

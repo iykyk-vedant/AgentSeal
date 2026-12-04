@@ -1,0 +1,6 @@
+Final GCP cleanup inventory (2026-12-04)
+VM name match: none
+Disk name match: none
+Snapshot name match: none
+AgentSeal M05 firewall rules: none
+Existing project default firewall rules were not modified.

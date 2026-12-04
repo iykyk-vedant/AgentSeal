@@ -1,0 +1,13 @@
+{
+  "byteSize": 0,
+  "lineCount": 0,
+  "lostBefore": 0,
+  "lostAfter": 0,
+  "failure": "Linux Audit evidence is empty (ausearch exit 1).",
+  "ausearchExitCode": 1,
+  "auditdConfiguration": {
+    "maxLogFileMiB": 8,
+    "numLogs": 5,
+    "maxLogFileAction": "ROTATE"
+  }
+}

@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: M05-T01 live dashboard prompt completes a real GCP OpenCode run with changed file and independent verification
+not ok 1 - M05-T01 live dashboard prompt completes a real GCP OpenCode run with changed file and independent verification
+  ---
+  duration_ms: 513754.5085
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m05\\live-gcp-dashboard.test.mjs:16:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":"M05-T03 timeout/process-tree probe failed: \r\nRecommendation: To check for possible causes of SSH connectivity issues and get\r\nrecommendations, rerun the ssh command with the --troubleshoot option.\r\n\r\ngcloud compute ssh agentseal-m05-790917893062 --project=basebugbunty --zone=us-central1-a --troubleshoot\r\n\r\nOr, to investigate an IAP tunneling issue:\r\n\r\ngcloud compute ssh agentseal-m05-790917893062 --project=basebugbunty --zone=us-central1-a --troubleshoot --tunnel-through-iap\r\n\r\nERROR: (gcloud.compute.ssh) [C:\\Users\\Vedant\\AppData\\Local\\Google\\Cloud SDK\\google-cloud-sdk\\bin\\sdk\\plink.exe] exited with return code [1].\r\n","exitCode":1}
+    + actual - expected
+    
+    + 'FAILED'
+    - 'COMPLETED_UNAUDITED'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'COMPLETED_UNAUDITED'
+  actual: 'FAILED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m05/live-gcp-dashboard.test.mjs:75:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 516128.2236

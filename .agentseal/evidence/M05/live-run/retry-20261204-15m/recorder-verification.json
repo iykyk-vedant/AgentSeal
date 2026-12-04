@@ -1,0 +1,15 @@
+{
+  "taskProjectId": "00000000-0000-4000-8000-000000000006",
+  "session": {
+    "id": "3b7112df-cf64-443d-ab22-b0081bebfc78",
+    "status": "INCOMPLETE",
+    "last_sequence": "0",
+    "dropped_event_count": "1",
+    "coverage_complete": false
+  },
+  "batchCount": 0,
+  "commitmentCount": 0,
+  "encryptedRawEvidenceEnvelopeCount": 0,
+  "mirrorNodeReferences": [],
+  "hashScanReferences": []
+}

@@ -1,0 +1,14 @@
+{
+  "unit": "agentseal-m05-timeout-7f64220e4600",
+  "runtimeLimitSeconds": 5,
+  "sandboxed": true,
+  "appArmorProfile": "bwrap",
+  "hostUid": 10001,
+  "runExitCode": 1,
+  "runStdout": "",
+  "runStderr": "Running as unit: agentseal-m05-timeout-7f64220e4600.service\nFinished with result: timeout\nMain processes terminated with: code=killed/status=TERM\nService runtime: 5.050s\nCPU time consumed: 26ms\nMemory peak: 896.0K\nMemory swap peak: 0B\n\r\nRecommendation: To check for possible causes of SSH connectivity issues and get\r\nrecommendations, rerun the ssh command with the --troubleshoot option.\r\n\r\ngcloud compute ssh agentseal-m05-7f64220e4600 --project=basebugbunty --zone=us-central1-a --troubleshoot\r\n\r\nOr, to investigate an IAP tunneling issue:\r\n\r\ngcloud compute ssh agentseal-m05-7f64220e4600 --project=basebugbunty --zone=us-central1-a --troubleshoot --tunnel-through-iap\r\n\r\nERROR: (gcloud.compute.ssh) [C:\\Users\\Vedant\\AppData\\Local\\Google\\Cloud SDK\\google-cloud-sdk\\bin\\sdk\\plink.exe] exited with return code [1].\r\n",
+  "verificationExitCode": 1,
+  "verificationOutput": "M05-T03 PASS: systemd stopped the sandbox process tree at the runtime limit\n",
+  "verificationError": "",
+  "passed": false
+}

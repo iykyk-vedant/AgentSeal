@@ -1,0 +1,9 @@
+Running as unit: agentseal-m05-task.service
+/usr/bin/bash: -c: line 1: syntax error near unexpected token `;'
+/usr/bin/bash: -c: line 1: `set -eu; server_password=$(/usr/bin/head -c 32 /dev/urandom | /usr/bin/base64 -w0); OPENCODE_PASSWORD="$server_password" /usr/local/bin/opencode serve --hostname 127.0.0.1 --port 49375 >/tmp/opencode-server.log 2>&1 &; server_pid=$!; trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true' EXIT; ready=0; for attempt in $(seq 1 40); do if /usr/bin/curl --fail --silent --user "opencode:$server_password" http://127.0.0.1:49375/api/info >/dev/null; then ready=1; break; fi; sleep 0.25; done; if [ "$ready" -ne 1 ]; then /usr/bin/sed -E "s/(server password ).*/\1[redacted]/" /tmp/opencode-server.log >&2; exit 1; fi; set +e; OPENCODE_PASSWORD="$server_password" /usr/local/bin/opencode --server http://127.0.0.1:49375 run --format json --auto --model 'opencode/deepseek-v4.1-flash-free' "$(cat /tmp/agentseal-prompt.txt)"; run_code=$?; set -e; kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true; trap - EXIT; /usr/bin/sed -E "s/(server password ).*/\1[redacted]/" /tmp/opencode-server.log >&2; exit "$run_code"'
+Finished with result: exit-code
+Main processes terminated with: code=exited/status=2
+Service runtime: 59ms
+CPU time consumed: 36ms
+Memory peak: 1.7M
+Memory swap peak: 0B

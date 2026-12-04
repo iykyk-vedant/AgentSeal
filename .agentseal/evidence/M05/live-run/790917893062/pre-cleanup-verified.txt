@@ -1,0 +1,1 @@
+Execution and verification evidence was locally exported and SHA-256 checked before VM cleanup.

@@ -1,0 +1,8 @@
+Running as unit: agentseal-m05-task.service; invocation ID: abd39314853c49399428d86455b6c9b4
+server listening on http://127.0.0.1:49375
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 20.726s
+CPU time consumed: 8.326s
+Memory peak: 1.5M
+Memory swap peak: 0B

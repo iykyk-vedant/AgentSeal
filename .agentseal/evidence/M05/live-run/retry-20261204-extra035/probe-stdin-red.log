@@ -1,0 +1,37 @@
+TAP version 13
+# Subtest: M05-T02 trusted verifier checks a real host dummy path and Docker socket are not reachable in bwrap
+not ok 1 - M05-T02 trusted verifier checks a real host dummy path and Docker socket are not reachable in bwrap
+  ---
+  duration_ms: 5.8485
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m05\\gcp-runner-policy.test.mjs:99:1'
+  failureType: 'testCodeFailure'
+  error: 'background host-socket probe must not leave SSH stdin open'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    set -euo pipefail
+    install -d -o root -g root -m 0700 /opt/agentseal/host-probes
+    printf '%s\n' 'AgentSeal protected host sentinel' >/opt/agentseal/host-protected-dummy.txt
+    chown root:root /opt/agentseal/host-protected-dummy.txt && chmod 0600 /opt/agentseal/host-protected-dummy.txt
+    test ! -e /run/docker.sock && test ! -e /run/agentseal-m05-docker-socket.pid
+    nohup /usr/bin/python3 -c 'import socket,time; s=socket.socket(socket.AF_UNIX); s.bind("/run/docker.sock"); s.listen(1); time.sleep(1800)' >/dev/null 2>&1 & echo $! >/run/agentseal-m05-docker-socket.pid
+    for i in $(seq 1 50); do test -S /run/docker.sock && break; sleep 0.1; done; test -S /run/docker.sock
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m05\gcp-runner-policy.test.mjs:106:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 254.3241

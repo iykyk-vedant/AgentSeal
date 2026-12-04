@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: M05-T03 timeout-verifier SSH command has enough time for Windows IAP and Plink completion
+not ok 1 - M05-T03 timeout-verifier SSH command has enough time for Windows IAP and Plink completion
+  ---
+  duration_ms: 8.6685
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m05\\gcp-runner-policy.test.mjs:160:1'
+  failureType: 'testCodeFailure'
+  error: 'the timeout verifier must have an explicit SSH response deadline'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m05\gcp-runner-policy.test.mjs:163:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 249.1

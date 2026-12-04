@@ -1,0 +1,1 @@
+Linux Audit evidence is empty (ausearch exit 1).
