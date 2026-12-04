@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import { randomBytes, randomUUID } from 'node:crypto';
+import test from 'node:test';
+import { createApp } from '../../apps/api/src/app.ts';
+import { app, createTask, fixture, pool, waitForRun } from '../m05/helpers.mjs';
+const ingestToken = randomBytes(32).toString('base64url');
+const auditApp = createApp({ pool, auditIngestToken: ingestToken, auditObserver: { review: async (input) => { assert.equal(input.patchDigest.length, 64); assert.match(input.untrustedContent, /Fixture report/); return { findings: [] }; } } });
+const auditAppWithoutObserver = createApp({ pool, auditIngestToken: ingestToken });
+await auditApp.ready();
+await auditAppWithoutObserver.ready();
+test('M07-T07 stale report or patch digest cannot approve the current frozen artifact', async () => {
+  const actor = await fixture({ snapshot: true, role: 'owner' });
+  const task = (await createTask(actor)).json().task;
+  const runResponse = await app.inject({ method: 'POST', url: `/v1/tasks/${task.id}/run`, headers: actor.headers });
+  assert.equal(runResponse.statusCode, 202, runResponse.body);
+  const run = await waitForRun(task.id);
+  assert.equal(run.status, 'COMPLETED_UNAUDITED');
+  const result = run.result;
+  const evidenceSessionId = randomUUID();
+  const batchId = 'fixture-batch-1';
+  await pool.query(`INSERT INTO agentseal.evidence_sessions(id,tenant_id,task_id,public_key_pem,status,last_sequence,last_batch_digest,dropped_event_count,coverage_complete) VALUES($1,$2,$3,$4,'SEALED',1,$5,0,true)`, [evidenceSessionId,actor.tenantId,task.id,'-----BEGIN PUBLIC KEY-----\n'+ 'A'.repeat(100) +'\n-----END PUBLIC KEY-----','b'.repeat(64)]);
+  await pool.query(`INSERT INTO agentseal.evidence_batches(tenant_id,session_id,batch_id,first_sequence,last_sequence,event_count,merkle_root,batch_digest,previous_batch_digest) VALUES($1,$2,$3,1,1,1,$4,$5,$6)`, [actor.tenantId,evidenceSessionId,batchId,'c'.repeat(64),'b'.repeat(64),'0'.repeat(64)]);
+  await pool.query(`INSERT INTO agentseal.evidence_commitments(id,tenant_id,session_id,batch_id,verification_state,topic_id,topic_sequence,consensus_timestamp,transaction_id,verified_at) VALUES($1,$2,$3,$4,'VERIFIED','0.0.42',1,'1764000000.000000001','fixture@1764000000.000000000',now())`, [randomUUID(),actor.tenantId,evidenceSessionId,batchId]);
+  const reportInput = {
+    tenantId: actor.tenantId, patchDigest: result.artifactDigest, evidenceSessionId, policyVersion: 'M07-local-fixture-v1', score: 100,
+    mandatoryChecks: [{ id: 'independent-tests', state: 'PASS', evidenceIds: ['test-1'] }], findings: [], summary: 'Fixture report, not a live observer result.',
+  };
+  const unavailable = await auditAppWithoutObserver.inject({ method: 'POST', url: `/v1/internal/tasks/${task.id}/audits`, headers: { authorization: `Bearer ${ingestToken}` }, payload: reportInput });
+  assert.equal(unavailable.statusCode, 201, unavailable.body);
+  assert.equal(unavailable.json().audit.status, 'BLOCKED');
+  const blockedReport = await pool.query('SELECT mandatory_checks FROM agentseal.audit_reports WHERE id=$1', [unavailable.json().audit.id]);
+  assert.equal(blockedReport.rows[0].mandatory_checks.find((check) => check.id === 'observer-model').state, 'UNKNOWN');
+  const audit = await auditApp.inject({ method: 'POST', url: `/v1/internal/tasks/${task.id}/audits`, headers: { authorization: `Bearer ${ingestToken}` }, payload: reportInput });
+  assert.equal(audit.statusCode, 201, audit.body);
+  await pool.query("UPDATE agentseal.tasks SET state='REVIEW_REQUIRED' WHERE id=$1 AND tenant_id=$2", [task.id, actor.tenantId]);
+  const stale = await app.inject({ method: 'POST', url: `/v1/tasks/${task.id}/approve`, headers: actor.headers, payload: { reportDigest: '0'.repeat(64), patchDigest: '1'.repeat(64), acknowledged: true } });
+  assert.equal(stale.statusCode, 409, stale.body);
+  assert.equal(stale.json().error.code, 'audit_digest_mismatch');
+  const exact = await app.inject({ method: 'POST', url: `/v1/tasks/${task.id}/approve`, headers: actor.headers, payload: { reportDigest: audit.json().audit.report_digest, patchDigest: result.artifactDigest, acknowledged: true } });
+  assert.equal(exact.statusCode, 200, exact.body);
+  assert.equal(exact.json().task.state, 'APPROVED');
+  const release = await app.inject({ method: 'GET', url: `/v1/tasks/${task.id}/release`, headers: actor.headers });
+  assert.equal(release.statusCode, 200, release.body);
+  assert.equal(release.json().release.taskId, task.id);
+  assert.equal(release.json().release.reportDigest, audit.json().audit.report_digest);
+  assert.equal(release.json().changes.length, 1);
+  const blocked = await createTask(actor, 'Must wait for exact pull acknowledgement.');
+  assert.equal(blocked.statusCode, 409, blocked.body);
+  assert.equal(blocked.json().error.code, 'pull_ack_required');
+  const originalRelease = release.json().release;
+  await pool.query("UPDATE agentseal.task_runs SET result=jsonb_set(result,'{signedRelease,signature}','\"tampered\"'::jsonb) WHERE task_id=$1", [task.id]);
+  const tamperedAck = await app.inject({ method: 'POST', url: `/v1/tasks/${task.id}/pull-ack`, headers: actor.headers, payload: { releaseDigest: originalRelease.releaseDigest } });
+  assert.equal(tamperedAck.statusCode, 409, tamperedAck.body);
+  assert.equal(tamperedAck.json().error.code, 'release_integrity_failure');
+  await pool.query("UPDATE agentseal.task_runs SET result=jsonb_set(result,'{signedRelease}',$2::jsonb) WHERE task_id=$1", [task.id, JSON.stringify(originalRelease)]);
+  const acknowledgement = await app.inject({ method: 'POST', url: `/v1/tasks/${task.id}/pull-ack`, headers: actor.headers, payload: { releaseDigest: release.json().release.releaseDigest } });
+  assert.equal(acknowledgement.statusCode, 201, acknowledgement.body);
+  assert.equal(acknowledgement.json().acknowledged, true);
+  const duplicate = await app.inject({ method: 'POST', url: `/v1/tasks/${task.id}/pull-ack`, headers: actor.headers, payload: { releaseDigest: release.json().release.releaseDigest } });
+  assert.equal(duplicate.statusCode, 200, duplicate.body);
+  assert.equal(duplicate.json().duplicate, true);
+  const nextTask = await createTask(actor, 'May proceed after acknowledgement.');
+  assert.equal(nextTask.statusCode, 201, nextTask.body);
+});
+
+test.after(async () => { await auditApp.close(); await auditAppWithoutObserver.close(); });
+test.after(async () => { await auditApp.close(); });
