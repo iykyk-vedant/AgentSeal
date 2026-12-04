@@ -1,0 +1,128 @@
+
+> agentseal@0.1.0 test D:\Agent_market_Ethglobal
+> node scripts/run-tests.mjs
+
+TAP version 13
+# Subtest: M00-T04 secret scanner rejects a synthetic credential fixture
+ok 1 - M00-T04 secret scanner rejects a synthetic credential fixture
+  ---
+  duration_ms: 170.5792
+  type: 'test'
+  ...
+# Subtest: M00-T05 CI installs the pinned pnpm before setup-node resolves its cache
+ok 2 - M00-T05 CI installs the pinned pnpm before setup-node resolves its cache
+  ---
+  duration_ms: 6.1515
+  type: 'test'
+  ...
+# Subtest: M01 database configuration requires TLS for remote Postgres and retains Neon hostname verification
+ok 3 - M01 database configuration requires TLS for remote Postgres and retains Neon hostname verification
+  ---
+  duration_ms: 101.5883
+  type: 'test'
+  ...
+# Subtest: M01 authentication rejects missing and unknown bearer sessions
+ok 4 - M01 authentication rejects missing and unknown bearer sessions
+  ---
+  duration_ms: 53.1057
+  type: 'test'
+  ...
+# Subtest: M01 authentication issues an opaque session for a valid password and revokes it on logout
+ok 5 - M01 authentication issues an opaque session for a valid password and revokes it on logout
+  ---
+  duration_ms: 222.8137
+  type: 'test'
+  ...
+# Subtest: M01-T01 tenant A cannot read or write tenant B projects and tasks
+ok 6 - M01-T01 tenant A cannot read or write tenant B projects and tasks
+  ---
+  duration_ms: 213.9497
+  type: 'test'
+  ...
+# Subtest: M01-T02 developer without reviewer membership cannot approve
+ok 7 - M01-T02 developer without reviewer membership cannot approve
+  ---
+  duration_ms: 169.4111
+  type: 'test'
+  ...
+# Subtest: M01-T03 RUNNING to APPROVED transition is rejected
+ok 8 - M01-T03 RUNNING to APPROVED transition is rejected
+  ---
+  duration_ms: 205.6999
+  type: 'test'
+  ...
+# Subtest: M01-T04 repeated idempotency key and request returns the same task ID
+ok 9 - M01-T04 repeated idempotency key and request returns the same task ID
+  ---
+  duration_ms: 196.8086
+  type: 'test'
+  ...
+# Subtest: M01-T05 rejects invalid prompts and preserves a valid original prompt
+ok 10 - M01-T05 rejects invalid prompts and preserves a valid original prompt
+  ---
+  duration_ms: 279.8307
+  type: 'test'
+  ...
+# Subtest: M01-T06 concurrent expected-state transitions admit exactly one winner
+ok 11 - M01-T06 concurrent expected-state transitions admit exactly one winner
+  ---
+  duration_ms: 206.8003
+  type: 'test'
+  ...
+# Subtest: M01-T07 explicit reviewer grant augments developer membership and permits review
+ok 12 - M01-T07 explicit reviewer grant augments developer membership and permits review
+  ---
+  duration_ms: 227.1006
+  type: 'test'
+  ...
+# Subtest: M02 clean checkout accepts unchanged migrations with Windows CRLF checkout
+ok 13 - M02 clean checkout accepts unchanged migrations with Windows CRLF checkout
+  ---
+  duration_ms: 87.8486
+  type: 'test'
+  ...
+# Subtest: M02-T08 project overview lists only authenticated tenant projects
+ok 14 - M02-T08 project overview lists only authenticated tenant projects
+  ---
+  duration_ms: 158.7619
+  type: 'test'
+  ...
+# Subtest: M02-T11 a signed-in user can revoke their session before selecting a tenant
+ok 15 - M02-T11 a signed-in user can revoke their session before selecting a tenant
+  ---
+  duration_ms: 180.9082
+  type: 'test'
+  ...
+# Subtest: M03-T01 pairing codes are short-lived and single-use
+not ok 16 - M03-T01 pairing codes are short-lived and single-use
+  ---
+  duration_ms: 169.8426
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m03\\m03-t01-pairing.test.mjs:5:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":{"code":"not_found","message":"The requested resource was not found.","requestId":"ef84a129-39b3-4ef6-8da9-e24dd53f5e5d"}}
+    
+    404 !== 201
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 201
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m03/m03-t01-pairing.test.mjs:12:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 15
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2211.6968
+ ELIFECYCLE  Test failed. See above for more details.

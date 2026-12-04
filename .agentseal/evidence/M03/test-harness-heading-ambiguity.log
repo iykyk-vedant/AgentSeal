@@ -1,0 +1,84 @@
+
+> agentseal@0.1.0 test:ui D:\Agent_market_Ethglobal
+> pnpm --filter @agentseal/dashboard test:e2e
+
+
+> @agentseal/dashboard@0.1.0 test:e2e D:\Agent_market_Ethglobal\apps\dashboard
+> playwright test
+
+[WebServer] (node:18172) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:25320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:26976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 8 workers
+
+(node:19984) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39252) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32592) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14096) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:40092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  5 ..\..\tests\ui\m02-acceptance.spec.ts:38:1 › M02-T03 320px shell has no page-level horizontal overflow (2.3s)
+  ok  3 ..\..\tests\ui\m02-acceptance.spec.ts:93:1 › M02-T06 API failure shows persistent retry and no fabricated KPIs (2.4s)
+  ok  7 ..\..\tests\ui\m02-acceptance.spec.ts:20:1 › M02-T02 workspace dialog traps keyboard focus and restores it to the trigger (2.5s)
+  ok  2 ..\..\tests\ui\m02-acceptance.spec.ts:47:1 › M02-T04 shell matches six contracted viewports and saves screenshots (2.9s)
+  ok  6 ..\..\tests\ui\m02-acceptance.spec.ts:121:1 › M02-T09 organization setup submits its selected membership to the validation endpoint (3.1s)
+  ok  1 ..\..\tests\ui\m02-acceptance.spec.ts:14:1 › M02-T01 unauthenticated overview redirects to sign-in without exposing workspace data (3.5s)
+  ok  9 ..\..\tests\ui\m02-acceptance.spec.ts:136:1 › M02-T10 sign-in displays API rejection without claiming authentication (1.5s)
+  x  10 ..\..\tests\ui\m03-projects.spec.ts:11:1 › M03 Projects lists API snapshots, creates a project, and gives working local CLI instructions (1.5s)
+  ok  8 ..\..\tests\ui\m02-acceptance.spec.ts:101:1 › M02-T07 navigation uses real links and marks the current page (4.3s)
+  ok  4 ..\..\tests\ui\m02-acceptance.spec.ts:70:1 › M02-T05 sign-in, setup, overview, and projects have no serious or critical axe violations (5.2s)
+
+
+  1) ..\..\tests\ui\m03-projects.spec.ts:11:1 › M03 Projects lists API snapshots, creates a project, and gives working local CLI instructions 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Projects' })
+    Expected: visible
+    Error: strict mode violation: getByRole('heading', { name: 'Projects' }) resolved to 2 elements:
+        1) <h1>Projects</h1> aka getByRole('heading', { name: 'Projects', exact: true })
+        2) <h2>Organization projects</h2> aka getByRole('heading', { name: 'Organization projects' })
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Projects' }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Projects' })
+
+
+      18 |   });
+      19 |   await page.goto('/projects');
+    > 20 |   await expect(page.getByRole('heading',{name:'Projects'})).toBeVisible();
+         |                                                             ^
+      21 |   await expect(page.getByRole('row',{name:/Existing service/})).toContainText('aaaaaaaa');
+      22 |   await expect(page.getByRole('button',{name:'Create project'})).toBeVisible();
+      23 |   for(const [width,height] of [[1440,900],[1280,800],[1024,768],[768,1024],[390,844],[320,640]]){
+        at D:\Agent_market_Ethglobal\tests\ui\m03-projects.spec.ts:20:61
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m03-projects-M03-Projects--51867-king-local-CLI-instructions\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m03-projects-M03-Projects--51867-king-local-CLI-instructions\error-context.md
+
+  1 failed
+    ..\..\tests\ui\m03-projects.spec.ts:11:1 › M03 Projects lists API snapshots, creates a project, and gives working local CLI instructions 
+  9 passed (10.4s)
+D:\Agent_market_Ethglobal\apps\dashboard:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @agentseal/dashboard@0.1.0 test:e2e: `playwright test`
+Exit status 1
+ ELIFECYCLE  Command failed with exit code 1.

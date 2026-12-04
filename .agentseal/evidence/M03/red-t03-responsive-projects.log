@@ -1,0 +1,42 @@
+[WebServer] (node:32156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:18500) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:9392) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:21836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:6492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 ..\..\tests\ui\m03-projects.spec.ts:11:1 › M03 Projects lists API snapshots, creates a project, and gives working local CLI instructions (772ms)
+
+
+  1) ..\..\tests\ui\m03-projects.spec.ts:11:1 › M03 Projects lists API snapshots, creates a project, and gives working local CLI instructions 
+
+    Error: Projects overflow at 768px: {".content-frame":{"client":704,"scroll":704,"rect":{"x":64,"y":0,"width":704,"height":1024,"top":0,"right":768,"bottom":1024,"left":64}},".main-content":{"client":704,"scroll":704,"rect":{"x":64,"y":56,"width":704,"height":337.296875,"top":56,"right":768,"bottom":393.296875,"left":64}},".projects-table-panel":{"client":654,"scroll":654,"rect":{"x":88,"y":185.796875,"width":656,"height":183.5,"top":185.796875,"right":744,"bottom":369.296875,"left":88}},".projects-table-scroll":{"client":654,"scroll":820,"rect":{"x":89,"y":265.796875,"width":654,"height":102.5,"top":265.796875,"right":743,"bottom":368.296875,"left":89}},".projects-table":{"client":820,"scroll":820,"rect":{"x":89,"y":266.796875,"width":820,"height":101.5,"top":266.796875,"right":909,"bottom":368.296875,"left":89}}}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 768
+    Received:    821
+
+      25 |     const widths=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+      26 |     const geometry=await page.evaluate(()=>Object.fromEntries(['.content-frame','.main-content','.projects-table-panel','.projects-table-scroll','.projects-table'].map((selector)=>{const node=document.querySelector<HTMLElement>(selector);return [selector,node?{client:node.clientWidth,scroll:node.scrollWidth,rect:node.getBoundingClientRect().toJSON()}:null];})));
+    > 27 |     expect(widths.scroll,`Projects overflow at ${width}px: ${JSON.stringify(geometry)}`).toBeLessThanOrEqual(widths.client);
+         |                                                                                          ^
+      28 |     await page.screenshot({path:testInfo.outputPath(`M03-projects-${width}x${height}.png`),fullPage:true});
+      29 |   }
+      30 |   const axe=await new AxeBuilder({page}).analyze();
+        at D:\Agent_market_Ethglobal\tests\ui\m03-projects.spec.ts:27:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m03-projects-M03-Projects--51867-king-local-CLI-instructions\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m03-projects-M03-Projects--51867-king-local-CLI-instructions\error-context.md
+
+  1 failed
+    ..\..\tests\ui\m03-projects.spec.ts:11:1 › M03 Projects lists API snapshots, creates a project, and gives working local CLI instructions 

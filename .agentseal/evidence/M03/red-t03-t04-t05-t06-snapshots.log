@@ -1,0 +1,102 @@
+TAP version 13
+# Subtest: M03-T03 API rejects traversal paths in a snapshot manifest
+not ok 1 - M03-T03 API rejects traversal paths in a snapshot manifest
+  ---
+  duration_ms: 82.2991
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m03\\m03-snapshot-api.test.mjs:14:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":{"code":"not_found","message":"The requested resource was not found.","requestId":"709fe805-3ba9-4d4e-a1df-815ecc500dc3"}}
+    
+    404 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m03/m03-snapshot-api.test.mjs:17:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: M03-T04 API rejects a snapshot whose digest does not match its manifest
+not ok 2 - M03-T04 API rejects a snapshot whose digest does not match its manifest
+  ---
+  duration_ms: 14.9113
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m03\\m03-snapshot-api.test.mjs:20:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":{"code":"not_found","message":"The requested resource was not found.","requestId":"d4006374-cf55-4475-9609-e4259c95181f"}}
+    
+    404 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m03/m03-snapshot-api.test.mjs:27:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M03-T05 uploads and downloads an immutable snapshot with verified manifest and bytes
+not ok 3 - M03-T05 uploads and downloads an immutable snapshot with verified manifest and bytes
+  ---
+  duration_ms: 26.9449
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m03\\m03-snapshot-api.test.mjs:31:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":{"code":"not_found","message":"The requested resource was not found.","requestId":"72906ad7-f233-42ab-ad99-27c417eee7b8"}}
+    
+    404 !== 201
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 201
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m03/m03-snapshot-api.test.mjs:40:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M03-T06 project-scoped token cannot read another tenant project snapshot
+not ok 4 - M03-T06 project-scoped token cannot read another tenant project snapshot
+  ---
+  duration_ms: 19.2733
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m03\\m03-snapshot-api.test.mjs:54:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":{"code":"not_found","message":"The requested resource was not found.","requestId":"980ac167-18f1-451a-a948-8377ef26607d"}}
+    
+    404 !== 401
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 401
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m03/m03-snapshot-api.test.mjs:58:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 851.1853

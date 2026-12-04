@@ -1,0 +1,158 @@
+
+> agentseal@0.1.0 test D:\Agent_market_Ethglobal
+> node scripts/run-tests.mjs
+
+TAP version 13
+# Subtest: M00-T04 secret scanner rejects a synthetic credential fixture
+ok 1 - M00-T04 secret scanner rejects a synthetic credential fixture
+  ---
+  duration_ms: 174.3389
+  type: 'test'
+  ...
+# Subtest: M00-T05 CI installs the pinned pnpm before setup-node resolves its cache
+ok 2 - M00-T05 CI installs the pinned pnpm before setup-node resolves its cache
+  ---
+  duration_ms: 12.7512
+  type: 'test'
+  ...
+# Subtest: M01 database configuration requires TLS for remote Postgres and retains Neon hostname verification
+ok 3 - M01 database configuration requires TLS for remote Postgres and retains Neon hostname verification
+  ---
+  duration_ms: 93.1787
+  type: 'test'
+  ...
+# Subtest: M01 authentication rejects missing and unknown bearer sessions
+ok 4 - M01 authentication rejects missing and unknown bearer sessions
+  ---
+  duration_ms: 54.4572
+  type: 'test'
+  ...
+# Subtest: M01 authentication issues an opaque session for a valid password and revokes it on logout
+ok 5 - M01 authentication issues an opaque session for a valid password and revokes it on logout
+  ---
+  duration_ms: 275.6215
+  type: 'test'
+  ...
+# Subtest: M01-T01 tenant A cannot read or write tenant B projects and tasks
+ok 6 - M01-T01 tenant A cannot read or write tenant B projects and tasks
+  ---
+  duration_ms: 254.3388
+  type: 'test'
+  ...
+# Subtest: M01-T02 developer without reviewer membership cannot approve
+ok 7 - M01-T02 developer without reviewer membership cannot approve
+  ---
+  duration_ms: 189.7616
+  type: 'test'
+  ...
+# Subtest: M01-T03 RUNNING to APPROVED transition is rejected
+ok 8 - M01-T03 RUNNING to APPROVED transition is rejected
+  ---
+  duration_ms: 175.2088
+  type: 'test'
+  ...
+# Subtest: M01-T04 repeated idempotency key and request returns the same task ID
+ok 9 - M01-T04 repeated idempotency key and request returns the same task ID
+  ---
+  duration_ms: 208.426
+  type: 'test'
+  ...
+# Subtest: M01-T05 rejects invalid prompts and preserves a valid original prompt
+ok 10 - M01-T05 rejects invalid prompts and preserves a valid original prompt
+  ---
+  duration_ms: 282.9542
+  type: 'test'
+  ...
+# Subtest: M01-T06 concurrent expected-state transitions admit exactly one winner
+ok 11 - M01-T06 concurrent expected-state transitions admit exactly one winner
+  ---
+  duration_ms: 214.838
+  type: 'test'
+  ...
+# Subtest: M01-T07 explicit reviewer grant augments developer membership and permits review
+ok 12 - M01-T07 explicit reviewer grant augments developer membership and permits review
+  ---
+  duration_ms: 216.9661
+  type: 'test'
+  ...
+# Subtest: M02 clean checkout accepts unchanged migrations with Windows CRLF checkout
+ok 13 - M02 clean checkout accepts unchanged migrations with Windows CRLF checkout
+  ---
+  duration_ms: 124.2942
+  type: 'test'
+  ...
+# Subtest: M02-T08 project overview lists only authenticated tenant projects
+ok 14 - M02-T08 project overview lists only authenticated tenant projects
+  ---
+  duration_ms: 188.123
+  type: 'test'
+  ...
+# Subtest: M02-T11 a signed-in user can revoke their session before selecting a tenant
+ok 15 - M02-T11 a signed-in user can revoke their session before selecting a tenant
+  ---
+  duration_ms: 147.4035
+  type: 'test'
+  ...
+# Subtest: M03-T05/T07 real CLI logs in, connects, pushes and reports a snapshot without changing local files
+ok 16 - M03-T05/T07 real CLI logs in, connects, pushes and reports a snapshot without changing local files
+  ---
+  duration_ms: 1429.934
+  type: 'test'
+  ...
+# Subtest: M03-T03 API rejects traversal paths in a snapshot manifest
+ok 17 - M03-T03 API rejects traversal paths in a snapshot manifest
+  ---
+  duration_ms: 245.9343
+  type: 'test'
+  ...
+# Subtest: M03-T04 API rejects a snapshot whose digest does not match its manifest
+ok 18 - M03-T04 API rejects a snapshot whose digest does not match its manifest
+  ---
+  duration_ms: 93.1149
+  type: 'test'
+  ...
+# Subtest: M03-T05 uploads and downloads an immutable snapshot with verified manifest and bytes
+ok 19 - M03-T05 uploads and downloads an immutable snapshot with verified manifest and bytes
+  ---
+  duration_ms: 142.4901
+  type: 'test'
+  ...
+# Subtest: M03-T06 project-scoped token cannot read another tenant project snapshot
+ok 20 - M03-T06 project-scoped token cannot read another tenant project snapshot
+  ---
+  duration_ms: 238.9156
+  type: 'test'
+  ...
+# Subtest: M03-T01 pairing codes are short-lived and single-use
+ok 21 - M03-T01 pairing codes are short-lived and single-use
+  ---
+  duration_ms: 167.8859
+  type: 'test'
+  ...
+# Subtest: M03-T02 snapshot manifest lists included files and excludes secret contents explicitly
+ok 22 - M03-T02 snapshot manifest lists included files and excludes secret contents explicitly
+  ---
+  duration_ms: 114.7599
+  type: 'test'
+  ...
+# Subtest: M03-T03 snapshot refuses a symlink that escapes the selected project root
+ok 23 - M03-T03 snapshot refuses a symlink that escapes the selected project root
+  ---
+  duration_ms: 22.4936
+  type: 'test'
+  ...
+# Subtest: M03-T05 snapshot bytes are encrypted at rest and authenticated on read
+ok 24 - M03-T05 snapshot bytes are encrypted at rest and authenticated on read
+  ---
+  duration_ms: 97.3571
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3851.8939

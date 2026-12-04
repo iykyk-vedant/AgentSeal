@@ -1,0 +1,42 @@
+
+> agentseal@0.1.0 test:ui:auth C:\Users\Vedant\AppData\Local\Temp\agentseal-m03-verify-7d740bd
+> pnpm --filter @agentseal/dashboard test:e2e:auth
+
+
+> @agentseal/dashboard@0.1.0 test:e2e:auth C:\Users\Vedant\AppData\Local\Temp\agentseal-m03-verify-7d740bd\apps\dashboard
+> playwright test --config playwright.auth.config.ts
+
+[WebServer] (node:27468) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] .env not found. Continuing without it.
+[WebServer] (node:36620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] .env not found. Continuing without it.
+[WebServer] (node:26324) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:26324) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:37860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:5272) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:37096) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+AssertionError: M02 auth fixtures only use the isolated loopback agentseal_m01_test database
+
+   at m02-auth-proxy.spec.ts:9
+
+   7 | const connectionString = process.env.TEST_DATABASE_URL ?? 'postgresql://postgres@127.0.0.1:55432/agentseal_m01_test';
+   8 | const parsedConnection = new URL(connectionString);
+>  9 | assert.ok(['localhost', '127.0.0.1', '[::1]', '::1'].includes(parsedConnection.hostname) && parsedConnection.pathname === '/agentseal_m01_test', 'M02 auth fixtures only use the isolated loopback agentseal_m01_test database');
+     |        ^
+  10 | const pool = new Pool({ connectionString });
+  11 | const userId = randomUUID();
+  12 | const organizationOne = randomUUID();
+    at Object.<anonymous> (C:\Users\Vedant\AppData\Local\Temp\agentseal-m03-verify-7d740bd\tests\ui-auth\m02-auth-proxy.spec.ts:9:8)
+Error: No tests found
+
+C:\Users\Vedant\AppData\Local\Temp\agentseal-m03-verify-7d740bd\apps\dashboard:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @agentseal/dashboard@0.1.0 test:e2e:auth: `playwright test --config playwright.auth.config.ts`
+Exit status 1
+ ELIFECYCLE  Command failed with exit code 1.

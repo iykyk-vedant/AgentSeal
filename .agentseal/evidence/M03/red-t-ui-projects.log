@@ -1,0 +1,47 @@
+[WebServer] (node:37532) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:15608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:24528) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:6348) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:32264) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 ..\..\tests\ui\m03-projects.spec.ts:11:1 › M03 Projects lists API snapshots, creates a project, and gives working local CLI instructions (6.0s)
+
+
+  1) ..\..\tests\ui\m03-projects.spec.ts:11:1 › M03 Projects lists API snapshots, creates a project, and gives working local CLI instructions 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('row', { name: /Existing service/ })
+    Expected substring: "aaaaaaaa"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('row', { name: /Existing service/ }) with timeout 5000ms
+      - waiting for getByRole('row', { name: /Existing service/ })
+
+
+      19 |   await page.goto('/projects');
+      20 |   await expect(page.getByRole('heading',{name:'Projects'})).toBeVisible();
+    > 21 |   await expect(page.getByRole('row',{name:/Existing service/})).toContainText('aaaaaaaa');
+         |                                                                 ^
+      22 |   await expect(page.getByRole('button',{name:'Create project'})).toBeVisible();
+      23 |   for(const [width,height] of [[1440,900],[1280,800],[1024,768],[768,1024],[390,844],[320,640]]){
+      24 |     await page.setViewportSize({width,height});
+        at D:\Agent_market_Ethglobal\tests\ui\m03-projects.spec.ts:21:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m03-projects-M03-Projects--51867-king-local-CLI-instructions\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m03-projects-M03-Projects--51867-king-local-CLI-instructions\error-context.md
+
+  1 failed
+    ..\..\tests\ui\m03-projects.spec.ts:11:1 › M03 Projects lists API snapshots, creates a project, and gives working local CLI instructions 

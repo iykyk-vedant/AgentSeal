@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: M03-T03 API rejects traversal paths in a snapshot manifest
+not ok 1 - M03-T03 API rejects traversal paths in a snapshot manifest
+  ---
+  duration_ms: 52.6632
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m03\\m03-snapshot-api.test.mjs:13:1'
+  failureType: 'testCodeFailure'
+  error: 'column "role" of relation "memberships" does not exist'
+  code: '42703'
+  name: 'error'
+  stack: |-
+    D:\Agent_market_Ethglobal\node_modules\.pnpm\pg-pool@3.14.0_pg@8.23.1\node_modules\pg-pool\index.js:45:11
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async fixture (file:///D:/Agent_market_Ethglobal/tests/m03/helpers.mjs:36:3)
+    async TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m03/m03-snapshot-api.test.mjs:14:15)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: M03-T04 API rejects a snapshot whose digest does not match its manifest
+not ok 2 - M03-T04 API rejects a snapshot whose digest does not match its manifest
+  ---
+  duration_ms: 35.5645
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m03\\m03-snapshot-api.test.mjs:19:1'
+  failureType: 'testCodeFailure'
+  error: 'column "role" of relation "memberships" does not exist'
+  code: '42703'
+  name: 'error'
+  stack: |-
+    D:\Agent_market_Ethglobal\node_modules\.pnpm\pg-pool@3.14.0_pg@8.23.1\node_modules\pg-pool\index.js:45:11
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async fixture (file:///D:/Agent_market_Ethglobal/tests/m03/helpers.mjs:36:3)
+    async TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m03/m03-snapshot-api.test.mjs:20:15)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M03-T05 uploads and downloads an immutable snapshot with verified manifest and bytes
+not ok 3 - M03-T05 uploads and downloads an immutable snapshot with verified manifest and bytes
+  ---
+  duration_ms: 31.6145
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m03\\m03-snapshot-api.test.mjs:30:1'
+  failureType: 'testCodeFailure'
+  error: 'column "role" of relation "memberships" does not exist'
+  code: '42703'
+  name: 'error'
+  stack: |-
+    D:\Agent_market_Ethglobal\node_modules\.pnpm\pg-pool@3.14.0_pg@8.23.1\node_modules\pg-pool\index.js:45:11
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async fixture (file:///D:/Agent_market_Ethglobal/tests/m03/helpers.mjs:36:3)
+    async TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m03/m03-snapshot-api.test.mjs:31:15)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M03-T06 project-scoped token cannot read another tenant project snapshot
+not ok 4 - M03-T06 project-scoped token cannot read another tenant project snapshot
+  ---
+  duration_ms: 28.3212
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m03\\m03-snapshot-api.test.mjs:53:1'
+  failureType: 'testCodeFailure'
+  error: 'column "role" of relation "memberships" does not exist'
+  code: '42703'
+  name: 'error'
+  stack: |-
+    D:\Agent_market_Ethglobal\node_modules\.pnpm\pg-pool@3.14.0_pg@8.23.1\node_modules\pg-pool\index.js:45:11
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async fixture (file:///D:/Agent_market_Ethglobal/tests/m03/helpers.mjs:36:3)
+    async TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m03/m03-snapshot-api.test.mjs:54:15)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 920.579

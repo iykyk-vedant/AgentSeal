@@ -1,0 +1,47 @@
+
+> agentseal@0.1.0 test:ui D:\Agent_market_Ethglobal
+> pnpm --filter @agentseal/dashboard test:e2e
+
+
+> @agentseal/dashboard@0.1.0 test:e2e D:\Agent_market_Ethglobal\apps\dashboard
+> playwright test
+
+[WebServer] (node:37648) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:41700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:17148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:16144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 8 workers
+
+(node:7524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3592) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21892) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:40976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 ..\..\tests\ui\m02-acceptance.spec.ts:38:1 › M02-T03 320px shell has no page-level horizontal overflow (2.1s)
+  ok  4 ..\..\tests\ui\m02-acceptance.spec.ts:93:1 › M02-T06 API failure shows persistent retry and no fabricated KPIs (2.2s)
+  ok  5 ..\..\tests\ui\m02-acceptance.spec.ts:20:1 › M02-T02 workspace dialog traps keyboard focus and restores it to the trigger (2.3s)
+  ok  1 ..\..\tests\ui\m02-acceptance.spec.ts:47:1 › M02-T04 shell matches six contracted viewports and saves screenshots (2.8s)
+  ok  7 ..\..\tests\ui\m02-acceptance.spec.ts:121:1 › M02-T09 organization setup submits its selected membership to the validation endpoint (2.8s)
+  ok  2 ..\..\tests\ui\m02-acceptance.spec.ts:14:1 › M02-T01 unauthenticated overview redirects to sign-in without exposing workspace data (3.4s)
+  ok  9 ..\..\tests\ui\m02-acceptance.spec.ts:136:1 › M02-T10 sign-in displays API rejection without claiming authentication (1.2s)
+  ok  8 ..\..\tests\ui\m02-acceptance.spec.ts:101:1 › M02-T07 navigation uses real links and marks the current page (3.5s)
+  ok 10 ..\..\tests\ui\m03-projects.spec.ts:11:1 › M03 Projects lists API snapshots, creates a project, and gives working local CLI instructions (2.6s)
+  ok  3 ..\..\tests\ui\m02-acceptance.spec.ts:70:1 › M02-T05 sign-in, setup, overview, and projects have no serious or critical axe violations (4.9s)
+
+  10 passed (10.3s)

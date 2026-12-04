@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: M03-T01 pairing codes are short-lived and single-use
+ok 1 - M03-T01 pairing codes are short-lived and single-use
+  ---
+  duration_ms: 151.2092
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1373.5751

@@ -1,0 +1,33 @@
+TAP version 13
+# Subtest: M03-T01 pairing codes are short-lived and single-use
+not ok 1 - M03-T01 pairing codes are short-lived and single-use
+  ---
+  duration_ms: 109.0962
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m03\\m03-t01-pairing.test.mjs:5:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"error":{"code":"not_found","message":"The requested resource was not found.","requestId":"7a8edbc7-70d3-43ae-a894-6218d830760c"}}
+    
+    404 !== 201
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 201
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m03/m03-t01-pairing.test.mjs:12:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1234.9478

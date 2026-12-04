@@ -1,0 +1,2 @@
+Dedicated test DB before cleanup: tenants=92,projects=69,snapshots=8
+database_exists_after=0

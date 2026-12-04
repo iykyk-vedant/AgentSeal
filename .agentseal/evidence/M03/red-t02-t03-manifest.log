@@ -1,0 +1,56 @@
+TAP version 13
+# Subtest: M03-T02 snapshot manifest lists included files and excludes secret contents explicitly
+not ok 1 - M03-T02 snapshot manifest lists included files and excludes secret contents explicitly
+  ---
+  duration_ms: 7.3748
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m03\\m03-t02-manifest.test.mjs:8:1'
+  failureType: 'testCodeFailure'
+  error: 'snapshot builder is not implemented'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    buildSnapshot (D:\Agent_market_Ethglobal\packages\cli\src\snapshot.ts:8:9)
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m03/m03-t02-manifest.test.mjs:15:28)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: M03-T03 snapshot refuses a symlink that escapes the selected project root
+not ok 2 - M03-T03 snapshot refuses a symlink that escapes the selected project root
+  ---
+  duration_ms: 8.5401
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m03\\m03-t03-symlink.test.mjs:8:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /symlink.*outside|escapes.*project/i. Input:
+    
+    'Error: snapshot builder is not implemented'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'snapshot builder is not implemented'
+  stack: |-
+    buildSnapshot (D:\Agent_market_Ethglobal\packages\cli\src\snapshot.ts:8:9)
+    file:///D:/Agent_market_Ethglobal/tests/m03/m03-t03-symlink.test.mjs:17:32
+    waitForActual (node:assert:551:21)
+    Function.rejects (node:assert:686:31)
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m03/m03-t03-symlink.test.mjs:17:18)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m03/m03-t03-symlink.test.mjs:17:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 301.6519

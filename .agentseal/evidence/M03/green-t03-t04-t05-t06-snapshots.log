@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: M03-T03 API rejects traversal paths in a snapshot manifest
+ok 1 - M03-T03 API rejects traversal paths in a snapshot manifest
+  ---
+  duration_ms: 113.6601
+  type: 'test'
+  ...
+# Subtest: M03-T04 API rejects a snapshot whose digest does not match its manifest
+ok 2 - M03-T04 API rejects a snapshot whose digest does not match its manifest
+  ---
+  duration_ms: 18.3651
+  type: 'test'
+  ...
+# Subtest: M03-T05 uploads and downloads an immutable snapshot with verified manifest and bytes
+ok 3 - M03-T05 uploads and downloads an immutable snapshot with verified manifest and bytes
+  ---
+  duration_ms: 47.6885
+  type: 'test'
+  ...
+# Subtest: M03-T06 project-scoped token cannot read another tenant project snapshot
+ok 4 - M03-T06 project-scoped token cannot read another tenant project snapshot
+  ---
+  duration_ms: 84.39
+  type: 'test'
+  ...
+# Subtest: M03-T05 snapshot bytes are encrypted at rest and authenticated on read
+ok 5 - M03-T05 snapshot bytes are encrypted at rest and authenticated on read
+  ---
+  duration_ms: 11.9709
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1020.4276
