@@ -1,0 +1,27 @@
+
+> agentseal@0.1.0 build D:\Agent_market_Ethglobal
+> node scripts/build.mjs
+
+
+> @agentseal/billing@0.1.0 build D:\Agent_market_Ethglobal\packages\billing
+> tsc -p tsconfig.json
+
+
+> @agentseal/recorder@0.1.0 build D:\Agent_market_Ethglobal\services\recorder
+> tsc -p tsconfig.json
+
+
+> @agentseal/cli@0.1.0 build D:\Agent_market_Ethglobal\packages\cli
+> tsc -p tsconfig.json
+
+
+> @agentseal/policy@0.1.0 build D:\Agent_market_Ethglobal\packages\policy
+> tsc -p tsconfig.json
+
+error TS5083: Cannot read file 'D:/Agent_market_Ethglobal/tsconfig.base.json'.
+src/index.ts(64,30): error TS2550: Property 'replaceAll' does not exist on type 'string'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2021' or later.
+D:\Agent_market_Ethglobal\packages\policy:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @agentseal/policy@0.1.0 build: `tsc -p tsconfig.json`
+Exit status 2
+ WARN   Local package.json exists, but node_modules missing, did you mean to install?
+ ELIFECYCLE  Command failed with exit code 2.

@@ -1,0 +1,4 @@
+M07 six-viewport UI regression RED
+Command: pnpm exec playwright test --config playwright.config.ts tests/ui/m07-audit-center.spec.ts
+Observed exit code: 1.
+The first new axe pass failed at 768px: collapsed tablet navigation hid accessible names for the brand/nav links and sign-out control (button-name and link-name). After naming those controls, the same regression passed. No user or secret data was involved.

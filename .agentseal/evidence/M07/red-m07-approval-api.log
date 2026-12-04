@@ -1,0 +1,33 @@
+TAP version 13
+# Subtest: M07-T05 approval is denied until an evidence-complete audit report is ready
+not ok 1 - M07-T05 approval is denied until an evidence-complete audit report is ready
+  ---
+  duration_ms: 244.4374
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m07\\m07-approval-api.test.mjs:4:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"task":{"id":"a1973250-f830-476e-844d-68a245c20fe3","tenantId":"1a1c7b33-210e-422f-800b-a343568c894c","projectId":"cb84be4a-2774-4581-a379-698e0cbaa9fc","state":"APPROVED","version":1,"updatedAt":"2026-12-03T15:51:16.242Z"}}
+    
+    200 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m07/m07-approval-api.test.mjs:9:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1102.8927

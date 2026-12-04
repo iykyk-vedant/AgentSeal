@@ -1,0 +1,7 @@
+
+> agentseal@0.1.0 typecheck D:\Agent_market_Ethglobal
+> node scripts/typecheck.mjs
+
+error TS5083: Cannot read file 'D:/Agent_market_Ethglobal/tsconfig.base.json'.
+packages/policy/src/index.ts(64,30): error TS2550: Property 'replaceAll' does not exist on type 'string'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2021' or later.
+ ELIFECYCLE  Command failed with exit code 2.

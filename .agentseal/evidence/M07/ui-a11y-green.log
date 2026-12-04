@@ -1,0 +1,17 @@
+[WebServer] (node:4124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:30836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:20396) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 2 workers
+
+(node:36100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11764) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 ..\..\tests\ui\m07-audit-center.spec.ts:43:1 › M07 Approvals excludes blocked 100-point reports and sends exact digests (1.0s)
+  ok 1 ..\..\tests\ui\m07-audit-center.spec.ts:23:1 › M07 Audit Center keeps ready and blocked reports usable at six widths with keyboard and axe (4.1s)
+
+  2 passed (8.3s)
