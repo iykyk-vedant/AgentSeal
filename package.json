@@ -10,6 +10,7 @@
   "scripts": {
     "lint": "node scripts/lint.mjs",
     "typecheck": "pnpm --filter @agentseal/policy build && pnpm --filter @agentseal/recorder build && pnpm --filter @agentseal/billing build && pnpm --filter @agentseal/ens build && pnpm --filter @agentseal/hedera build && node scripts/typecheck.mjs",
+    "db:test:prepare": "node scripts/prepare-test-databases.mjs",
     "test": "pnpm --filter @agentseal/policy build && pnpm --filter @agentseal/recorder build && pnpm --filter @agentseal/billing build && node scripts/run-tests.mjs",
     "test:ui": "pnpm --filter @agentseal/dashboard test:e2e",
     "test:ui:auth": "pnpm --filter @agentseal/dashboard test:e2e:auth",

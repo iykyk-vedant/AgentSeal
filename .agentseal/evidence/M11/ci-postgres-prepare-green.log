@@ -1,0 +1,5 @@
+
+> agentseal@0.1.0 db:test:prepare D:\Agent_market_Ethglobal
+> node scripts/prepare-test-databases.mjs
+
+Prepared 3 isolated AgentSeal test databases.

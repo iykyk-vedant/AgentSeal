@@ -1,0 +1,5 @@
+GitHub Actions run: https://github.com/iykyk-vedant/AgentSeal/actions/runs/47390076226
+Commit: cde963dd6a578468d2ea3220931fabd1e92f5062
+Observed failed step: pnpm test (exit 1).
+Observed failing M01 test setup: connect ECONNREFUSED 127.0.0.1:55432, from tests/m01/helpers.mjs while applying migrations. Related integration test hooks also failed against the absent loopback PostgreSQL server.
+Workflow inspection showed no PostgreSQL service or test database preparation step. This diagnostic summary transcribes the observed failure; it contains no environment values or credentials.
