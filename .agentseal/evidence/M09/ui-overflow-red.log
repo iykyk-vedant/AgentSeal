@@ -1,0 +1,4 @@
+M09 exact-record UI RED
+Command: pnpm exec playwright test --config playwright.config.ts tests/ui/m09-observer-discovery.spec.ts
+Observed exit code: 1 at 320px.
+The first responsive pass found the newly added explicit ENSIP requirement list overflowed the viewport. The reason list now wraps at narrow widths, and the exact-record table uses a contained horizontal scroller. The unchanged six-width test passes.

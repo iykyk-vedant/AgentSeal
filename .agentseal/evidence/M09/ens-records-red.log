@@ -1,0 +1,4 @@
+M09 record-level RED
+Command: node --import tsx --test tests/m09/ens-records.test.mjs
+Observed exit code: 1.
+The new regression found that the resolver marked legacy AgentSeal records verified even when draft-standard ENSIP records and ENSIP-28 account association proof were absent. The resolver now reports exact records and returns unverified.

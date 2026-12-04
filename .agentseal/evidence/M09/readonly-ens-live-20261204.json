@@ -1,0 +1,71 @@
+{
+  "chainId": 11155111,
+  "verified": false,
+  "normalizedName": "agentseal.eth",
+  "address": "0xF4746D97667cD6bBB08d80FB389b604BaFcaEFC5",
+  "endpoint": "https://api.agentseal.example/",
+  "payment": {
+    "chain": "hedera-testnet",
+    "asset": "HBAR"
+  },
+  "records": [
+    {
+      "key": "addr (coinType 60)",
+      "value": "0xF4746D97667cD6bBB08d80FB389b604BaFcaEFC5",
+      "standard": "ENSIP-9"
+    },
+    {
+      "key": "agent-context",
+      "value": null,
+      "standard": "ENSIP-26"
+    },
+    {
+      "key": "agent-endpoint[web]",
+      "value": null,
+      "standard": "ENSIP-26"
+    },
+    {
+      "key": "payment-preference",
+      "value": null,
+      "standard": "ENSIP-31"
+    },
+    {
+      "key": "accounts[11155111]",
+      "value": null,
+      "standard": "ENSIP-28"
+    },
+    {
+      "key": "accounts[11155111][0xf4746d97667cd6bbb08d80fb389b604bafcaefc5]",
+      "value": null,
+      "standard": "ENSIP-28"
+    },
+    {
+      "key": "com.agentseal.endpoint",
+      "value": "https://api.agentseal.example",
+      "standard": "AgentSeal legacy"
+    },
+    {
+      "key": "com.agentseal.payment.chain",
+      "value": "hedera-testnet",
+      "standard": "AgentSeal legacy"
+    },
+    {
+      "key": "com.agentseal.payment.asset",
+      "value": "HBAR",
+      "standard": "AgentSeal legacy"
+    },
+    {
+      "key": "agent-registration[<registry-erc7930>][<agentId>]",
+      "value": null,
+      "standard": "ENSIP-25 (registry/id required)"
+    }
+  ],
+  "reasons": [
+    "missing_agent_context",
+    "missing_agent_endpoint_web",
+    "missing_payment_preference",
+    "missing_account_association_proof",
+    "ensip25_registry_inputs_missing"
+  ],
+  "resolvedAt": "2026-12-04T15:09:59.596Z"
+}

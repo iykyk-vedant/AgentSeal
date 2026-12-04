@@ -1,0 +1,4 @@
+M09 record-level GREEN
+Command: node --import tsx --test tests/m09/ens-records.test.mjs tests/m09/ens-api.test.mjs
+Observed exit code: 0; 2 passed, 0 failed.
+Green covers exact standard and legacy key/value output, missing record reasons, and no upgrade from legacy values to verified ENSIP identity.
