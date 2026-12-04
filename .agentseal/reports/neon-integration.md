@@ -1,7 +1,7 @@
 # Local Neon integration
 
 **Date:** 2026-12-03 (Asia/Kolkata)  
-**Status:** Connected and schema verified locally. No remote Git push.
+**Status:** Connected and schema verified locally. No remote Git push was made during the initial Neon integration verification; see later owner-reported repository history/deployment updates below and in M11.
 
 ## What was configured
 
@@ -32,3 +32,7 @@ The development fixture intentionally refuses remote hosts. A dedicated one-time
 A cryptographically random password is encrypted with Windows DPAPI in ignored `apps/api/.env.owner-password`, bound to the current Windows user. The initial password was pasted into chat; it was rotated immediately, existing sessions were revoked, and the new password was verified with a successful login/logout. The current password is absent from chat, Git, and evidence. From the repository root, `evidence/NEON/copy-owner-password.ps1` copies it to the clipboard for local sign-in; clear the clipboard after pasting. Remove the encrypted file after saving the password in a password manager.
 
 Future schema changes must use the migration-owner environment, for example from `apps/api`: `node --env-file=.env.migrations --import tsx src/migrate-cli.ts`. The runtime `.env` role intentionally lacks DDL and migration-metadata privileges.
+
+## Owner-reported migration update — 2026-12-04
+
+The owner reports that migrations `006_audit_chain.sql`, `007_evidence_commitments.sql`, and `008_audit_reports.sql` were applied, and that migration rows `001`–`008` were verified in `agentseal.schema_migrations`. The owner also reports that `agentseal_runtime` has read access to `task_runs`, `evidence_sessions`, `evidence_commitments`, and `audit_reports`. These updates were not independently queried in this session; no Neon connection or `.env*` content was accessed. The earlier verification in this report covers migrations `001`–`005` only.
