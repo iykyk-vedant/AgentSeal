@@ -1,0 +1,3 @@
+export const M05_LIVE_TASK_RUNTIME_MINUTES = 11;
+export const M05_LIVE_VM_RUNTIME_MINUTES = 15;
+export const M05_LIVE_COST_CAP_USD = 0.2639;
