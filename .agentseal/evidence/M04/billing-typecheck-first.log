@@ -1,0 +1,4 @@
+
+> @agentseal/billing@0.1.0 build D:\Agent_market_Ethglobal\packages\billing
+> tsc -p tsconfig.json
+

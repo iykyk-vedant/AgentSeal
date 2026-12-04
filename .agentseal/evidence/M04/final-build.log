@@ -1,0 +1,56 @@
+
+> agentseal@0.1.0 build D:\Agent_market_Ethglobal
+> node scripts/build.mjs
+
+
+> @agentseal/billing@0.1.0 build D:\Agent_market_Ethglobal\packages\billing
+> tsc -p tsconfig.json
+
+
+> @agentseal/cli@0.1.0 build D:\Agent_market_Ethglobal\packages\cli
+> tsc -p tsconfig.json
+
+
+> @agentseal/api@0.1.0 build D:\Agent_market_Ethglobal\apps\api
+> tsc -p tsconfig.json
+
+
+> @agentseal/dashboard@0.1.0 build D:\Agent_market_Ethglobal\apps\dashboard
+> next build
+
+▲ Next.js 16.5.0 (Turbopack)
+✓ Running next.config.ts took 42ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 451ms
+  Running TypeScript ...
+  Finished TypeScript in 2.2s ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/15) ...
+  Generating static pages using 15 workers (3/15) 
+  Generating static pages using 15 workers (7/15) 
+  Generating static pages using 15 workers (11/15) 
+✓ Generating static pages using 15 workers (15/15) in 515ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/auth/login
+├ ƒ /api/auth/logout
+├ ƒ /api/auth/select-tenant
+├ ƒ /api/overview
+├ ƒ /api/projects
+├ ƒ /api/session/me
+├ ƒ /api/wallet
+├ ○ /overview
+├ ○ /projects
+├ ○ /setup
+├ ○ /sign-in
+└ ○ /wallet
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+AgentSeal workspace, API, and dashboard builds passed.
