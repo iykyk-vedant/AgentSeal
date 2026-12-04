@@ -1,0 +1,21 @@
+{
+  "name": "@agentseal/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "agentseal": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "agentseal": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@agentseal/policy": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3"
+  }
+}
