@@ -11,6 +11,7 @@ export interface VerifiedDeposit {
   asset: string;
   transactionId: string;
   recipient: string;
+  payerAccount: string;
   amountCents: number;
   verifiedAt: string | Date;
 }
@@ -22,6 +23,7 @@ function eventId(): string { return randomUUID(); }
 export async function recordVerifiedDeposit(tenantId: string, receipt: VerifiedDeposit, pool: Pool): Promise<{ deposit: Record<string, unknown>; duplicate: boolean }> {
   if (!receipt || typeof receipt.network !== 'string' || typeof receipt.asset !== 'string'
       || typeof receipt.transactionId !== 'string' || typeof receipt.recipient !== 'string'
+      || typeof receipt.payerAccount !== 'string' || !/^(?:\d+\.){2}\d+$/.test(receipt.payerAccount)
       || !isSafePositiveInteger(receipt.amountCents) || receipt.amountCents > 100_000_000
       || (typeof receipt.verifiedAt !== 'string' && !(receipt.verifiedAt instanceof Date))) {
     throw new BillingError(502,'invalid_deposit_receipt','The payment verifier returned an invalid receipt.');
@@ -30,20 +32,20 @@ export async function recordVerifiedDeposit(tenantId: string, receipt: VerifiedD
   try {
     await client.query('BEGIN');
     await client.query('SELECT id FROM agentseal.tenants WHERE id=$1 FOR UPDATE',[tenantId]);
-    const existing=await client.query('SELECT id,tenant_id,network,asset,transaction_id,recipient,amount_cents,verified_at FROM agentseal.credit_deposits WHERE network=$1 AND transaction_id=$2',[receipt.network,receipt.transactionId]);
+    const existing=await client.query('SELECT id,tenant_id,network,asset,transaction_id,recipient,payer_account_id,amount_cents,verified_at FROM agentseal.credit_deposits WHERE network=$1 AND transaction_id=$2',[receipt.network,receipt.transactionId]);
     if(existing.rows.length){
       const row=existing.rows[0] as Record<string,unknown>;
-      if(row.tenant_id!==tenantId || row.asset!==receipt.asset || row.recipient!==receipt.recipient || numberValue(row.amount_cents)!==receipt.amountCents){
+      if(row.tenant_id!==tenantId || row.asset!==receipt.asset || row.recipient!==receipt.recipient || row.payer_account_id!==receipt.payerAccount || numberValue(row.amount_cents)!==receipt.amountCents){
         throw new BillingError(409,'receipt_already_credited','This verified payment receipt has already been credited or does not match its original verification.');
       }
       await client.query('COMMIT');
-      return {deposit:{id:row.id,network:row.network,asset:row.asset,transactionId:row.transaction_id,amountCents:numberValue(row.amount_cents),verifiedAt:row.verified_at},duplicate:true};
+      return {deposit:{id:row.id,network:row.network,asset:row.asset,transactionId:row.transaction_id,recipient:row.recipient,payerAccount:row.payer_account_id,amountCents:numberValue(row.amount_cents),verifiedAt:row.verified_at},duplicate:true};
     }
     const id=eventId();
     const inserted=await client.query(
-      `INSERT INTO agentseal.credit_deposits(id,tenant_id,network,asset,transaction_id,recipient,amount_cents,verified_at)
-       VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id,network,asset,transaction_id,amount_cents,verified_at`,
-      [id,tenantId,receipt.network,receipt.asset,receipt.transactionId,receipt.recipient,receipt.amountCents,receipt.verifiedAt],
+      `INSERT INTO agentseal.credit_deposits(id,tenant_id,network,asset,transaction_id,recipient,payer_account_id,amount_cents,verified_at)
+       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id,network,asset,transaction_id,recipient,payer_account_id,amount_cents,verified_at`,
+      [id,tenantId,receipt.network,receipt.asset,receipt.transactionId,receipt.recipient,receipt.payerAccount,receipt.amountCents,receipt.verifiedAt],
     );
     await client.query(
       `INSERT INTO agentseal.credit_ledger_entries(id,tenant_id,entry_type,amount_cents,deposit_id)
@@ -52,16 +54,16 @@ export async function recordVerifiedDeposit(tenantId: string, receipt: VerifiedD
     await client.query(
       `INSERT INTO agentseal.audit_events(id,tenant_id,entity_type,entity_id,event_type,payload)
        VALUES($1,$2,'deposit',$3,'billing.deposit_verified',$4::jsonb)`,
-      [eventId(),tenantId,id,JSON.stringify({network:receipt.network,asset:receipt.asset,amountCents:receipt.amountCents})],
+      [eventId(),tenantId,id,JSON.stringify({network:receipt.network,asset:receipt.asset,payerAccount:receipt.payerAccount,amountCents:receipt.amountCents})],
     );
     await client.query(
       `INSERT INTO agentseal.outbox_events(id,tenant_id,aggregate_type,aggregate_id,event_type,payload)
        VALUES($1,$2,'wallet',$3,'billing.deposit_verified',$4::jsonb)`,
-      [eventId(),tenantId,id,JSON.stringify({depositId:id,amountCents:receipt.amountCents})],
+      [eventId(),tenantId,id,JSON.stringify({depositId:id,payerAccount:receipt.payerAccount,amountCents:receipt.amountCents})],
     );
     await client.query('COMMIT');
     const row=inserted.rows[0] as Record<string,unknown>;
-    return {deposit:{id:row.id,network:row.network,asset:row.asset,transactionId:row.transaction_id,amountCents:numberValue(row.amount_cents),verifiedAt:row.verified_at},duplicate:false};
+    return {deposit:{id:row.id,network:row.network,asset:row.asset,transactionId:row.transaction_id,recipient:row.recipient,payerAccount:row.payer_account_id,amountCents:numberValue(row.amount_cents),verifiedAt:row.verified_at},duplicate:false};
   } catch(error) {
     await client.query('ROLLBACK');
     throw error;
@@ -141,7 +143,7 @@ export async function getWalletSummary(tenantId:string,pool:Pool): Promise<Recor
       COALESCE(sum(amount_cents) FILTER(WHERE entry_type='USAGE_CHARGE' AND created_at>=now()-interval '30 days'),0) AS consumed_30d
       FROM agentseal.credit_ledger_entries WHERE tenant_id=$1`,[tenantId]),
     pool.query("SELECT COALESCE(sum(reserved_cents),0) AS reserved FROM agentseal.credit_reservations WHERE tenant_id=$1 AND status='ACTIVE'",[tenantId]),
-    pool.query(`SELECT e.id,e.entry_type,e.amount_cents,e.created_at,d.network,d.asset,d.transaction_id,r.task_id,r.outcome
+    pool.query(`SELECT e.id,e.entry_type,e.amount_cents,e.created_at,d.network,d.asset,d.transaction_id,d.payer_account_id,r.task_id,r.outcome
       FROM agentseal.credit_ledger_entries e
       LEFT JOIN agentseal.credit_deposits d ON d.id=e.deposit_id
       LEFT JOIN agentseal.credit_reservations r ON r.id=e.reservation_id
@@ -163,7 +165,7 @@ export async function getWalletSummary(tenantId:string,pool:Pool): Promise<Recor
     lowBalanceThresholdCents:DEFAULT_BILLING_POLICY.lowBalanceThresholdCents,
     dailyLimitCents:DEFAULT_BILLING_POLICY.dailyLimitCents,
     estimate:{...estimateReservation(),activeRateCentsPerHour:DEFAULT_BILLING_POLICY.activeRateCentsPerHour,auditAndShutdownCents:DEFAULT_BILLING_POLICY.standardAuditCents+DEFAULT_BILLING_POLICY.shutdownCents},
-    receipts:usage.rows.map((row:Record<string,unknown>)=>({id:row.id,type:row.entry_type==='DEPOSIT'?'deposit':'usage',amountCents:numberValue(row.amount_cents),createdAt:row.created_at,...(row.network?{network:row.network,asset:row.asset,transactionId:row.transaction_id}:{}),...(row.task_id?{taskId:row.task_id,outcome:row.outcome}:{})})),
+    receipts:usage.rows.map((row:Record<string,unknown>)=>({id:row.id,type:row.entry_type==='DEPOSIT'?'deposit':'usage',amountCents:numberValue(row.amount_cents),createdAt:row.created_at,...(row.network?{network:row.network,asset:row.asset,transactionId:row.transaction_id,payerAccount:row.payer_account_id}:{}),...(row.task_id?{taskId:row.task_id,outcome:row.outcome}:{})})),
   };
 }
 

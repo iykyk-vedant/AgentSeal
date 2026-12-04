@@ -44,6 +44,7 @@ export function registerVerifiedTestReceipt(transactionId, amountCents, override
     asset: 'USDC',
     transactionId,
     recipient: '0.0.123456',
+    payerAccount: '0.0.789',
     amountCents,
     verifiedAt: new Date().toISOString(),
     ...overrides,

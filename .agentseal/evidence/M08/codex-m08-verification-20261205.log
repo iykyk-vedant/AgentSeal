@@ -1,0 +1,13 @@
+Local M08 verification — 2026-12-05
+
+Commands and observed results:
+- pnpm lint: exit 0; secret scan passed.
+- pnpm typecheck: exit 0.
+- pnpm build: exit 0; API and dashboard production builds passed, including /admin/economics.
+- pnpm test: exit 0; 153 tests, 151 passed, 0 failed, 2 live-only skipped.
+- Focused M08/M04 tests: exit 0; 15 passed, 0 failed.
+- M08 economics Playwright: exit 0; 2 passed, including responsive 320–1440px and axe checks.
+- pnpm --filter @agentseal/hedera build: exit 0.
+- pnpm --filter @agentseal/api build: exit 0.
+
+No GCP VM, remote push, paid provider request, or on-chain transaction was made. M08 remains PARTIAL; no external payment/resource delivery/HCS financial transaction was verified. The server has no configured native signer. Live purchase requires durable pre-broadcast idempotency before activation.

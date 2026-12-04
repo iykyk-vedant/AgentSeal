@@ -22,6 +22,13 @@ test('M04-T01 duplicate verified receipt credits a customer exactly once', async
   assert.equal(denied.statusCode,403,denied.body);
 });
 
+test('M08 verified deposit ledger records the receipt payer for external-payment audit', async () => {
+  const actor=await fixture();
+  const response=await deposit(actor,'m08-payer-audit',375);
+  assert.equal(response.statusCode,201,response.body);
+  assert.equal(response.json().deposit.payerAccount,'0.0.789');
+});
+
 test('M04-T01 live deposit endpoint fails closed when no provider verifier is configured', async () => {
   const { pool }=await import('./helpers.mjs');
   const { createApp }=await import('../../apps/api/src/app.ts');

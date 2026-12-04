@@ -21,6 +21,10 @@ pnpm --filter @agentseal/api db:fixture
 
 The fixture refuses remote hosts and other database names. It prints no password. The fixture password is hashed with scrypt before storage.
 
+## Hedera deposits
+
+Receipt verification stays unavailable unless the Hedera network, HTS token, tenant receiving accounts, and approved external payer accounts are configured. `AGENTSEAL_HEDERA_EXTERNAL_PAYERS` is a JSON object keyed by tenant ID, with an array of customer account IDs for each tenant. The verifier rejects payer accounts outside that tenant's list and requires the HTS debit source to match the transaction payer. Account IDs are public identifiers, not keys.
+
 ## Authentication and authorization
 
 - `POST /v1/auth/login` accepts `{ "email": "...", "password": "..." }` and returns one opaque 12-hour bearer session. Only its SHA-256 hash is stored.

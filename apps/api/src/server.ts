@@ -33,18 +33,23 @@ if (releaseSigningKeyRaw) {
 const network = process.env.AGENTSEAL_HEDERA_NETWORK;
 const tokenId = process.env.AGENTSEAL_HEDERA_TOKEN_ID;
 const recipientsRaw = process.env.AGENTSEAL_HEDERA_TENANT_RECIPIENTS;
+const externalPayersRaw = process.env.AGENTSEAL_HEDERA_EXTERNAL_PAYERS;
 let depositVerifier;
-if (network || tokenId || recipientsRaw) {
-  if ((network !== 'testnet' && network !== 'mainnet') || !tokenId || !recipientsRaw) throw new Error('Hedera deposit verification requires explicit network, token ID, and tenant recipient map.');
+if (network && tokenId && recipientsRaw && externalPayersRaw) {
+  if (network !== 'testnet' && network !== 'mainnet') throw new Error('Hedera deposit verification requires an explicit supported network.');
   let recipients: Record<string, string>;
+  let externalPayers: Record<string, string[]>;
   try { recipients = JSON.parse(recipientsRaw) as Record<string, string>; }
   catch { throw new Error('The Hedera tenant recipient map must be valid JSON.'); }
+  try { externalPayers = JSON.parse(externalPayersRaw) as Record<string, string[]>; }
+  catch { throw new Error('The Hedera external payer map must be valid JSON.'); }
   depositVerifier = createHederaDepositVerifier({
     network,
     mirrorNodeBaseUrl: network === 'testnet' ? 'https://testnet.mirrornode.hedera.com' : 'https://mainnet-public.mirrornode.hedera.com',
     tokenId,
     tokenDecimals: Number(process.env.AGENTSEAL_HEDERA_TOKEN_DECIMALS ?? 6),
     recipientsByTenant: recipients,
+    externalPayersByTenant: externalPayers,
   });
 }
 const ensChainId = process.env.AGENTSEAL_ENS_CHAIN_ID ? Number(process.env.AGENTSEAL_ENS_CHAIN_ID) : undefined;
@@ -65,7 +70,9 @@ const gcpRunnerEnabled = process.env.AGENTSEAL_GCP_RUNNER_ENABLED === 'true';
 if (gcpRunnerEnabled && (!evidenceVault || !recorderIngestToken || !hcsRuntime)) throw new Error('The GCP runner requires encrypted recorder retention, an internal ingest token, and a verified HCS publisher.');
 const smokeProjectIds = (process.env.AGENTSEAL_GCP_SMOKE_PROJECT_IDS ?? '').split(',').map((value) => value.trim()).filter(Boolean);
 const taskRunner = gcpRunnerEnabled ? createGcpTaskRunner({ evidenceDirectory: resolve(process.env.AGENTSEAL_GCP_EVIDENCE_DIR ?? './.agentseal/evidence/M05/live-run'), smokeProjectIds, verifierPath: resolve(process.env.AGENTSEAL_GCP_VERIFIER_PATH ?? './.agentseal/evidence/M05/trusted-smoke-test.py'), recorderReady: true, ...(evidenceVault ? { recorderVault: evidenceVault } : {}) }) : undefined;
-const app = createApp({ pool, ...(snapshotStorage ? { snapshotStorage } : {}), ...(evidenceVault ? { evidenceVault } : {}), ...(releaseSigningKey ? { releaseSigningKey } : {}), ...(depositVerifier ? { depositVerifier } : {}), ...(taskRunner ? { taskRunner } : {}), ...(ensResolver ? { ensResolver } : {}), ...(recorderIngestToken ? { recorderIngestToken } : {}), auditIngestToken, autoAudit: true, ...(auditObserver ? { auditObserver } : {}), ...(hcsRuntime ? { hcsAdapter: hcsRuntime.adapter, hcsTopicId: process.env.HEDERA_EVIDENCE_TOPIC_ID! } : {}) });
+const economicsNetwork = process.env.HEDERA_NETWORK === 'mainnet' ? 'mainnet' : 'testnet';
+const economicsOperatorTenantIds = (process.env.AGENTSEAL_ECONOMICS_OPERATOR_TENANT_IDS ?? '').split(',').map((value) => value.trim()).filter(Boolean);
+const app = createApp({ pool, ...(snapshotStorage ? { snapshotStorage } : {}), ...(evidenceVault ? { evidenceVault } : {}), ...(releaseSigningKey ? { releaseSigningKey } : {}), ...(depositVerifier ? { depositVerifier } : {}), ...(taskRunner ? { taskRunner } : {}), ...(ensResolver ? { ensResolver } : {}), ...(recorderIngestToken ? { recorderIngestToken } : {}), auditIngestToken, autoAudit: true, ...(auditObserver ? { auditObserver } : {}), ...(hcsRuntime ? { hcsAdapter: hcsRuntime.adapter, hcsTopicId: process.env.HEDERA_EVIDENCE_TOPIC_ID! } : {}), economics: { network: economicsNetwork, ...(economicsOperatorTenantIds.length ? { operatorTenantIds: economicsOperatorTenantIds } : {}) } });
 if (hcsRuntime) app.addHook('onClose', async () => hcsRuntime.close());
 
 try {
