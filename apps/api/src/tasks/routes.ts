@@ -5,7 +5,7 @@ import type { Pool } from 'pg';
 import { authenticate } from '../auth/service.js';
 import { ApiError, notFound } from '../errors.js';
 import type { TaskState } from './service.js';
-import { reserveTaskCredits } from '@agentseal/billing/service';
+import { reserveTaskCredits, settleTaskReservation } from '@agentseal/billing/service';
 import { createRelease, verifyRelease, type SignedRelease } from '@agentseal/policy';
 import type { SnapshotStorage } from '../projects/snapshot-storage.js';
 
@@ -157,6 +157,57 @@ export function registerTaskRoutes(app: FastifyInstance, pool: Pool, snapshotSto
       return reply.code(200).send({ task: { id: row.id, tenantId: row.tenant_id, projectId: row.project_id, state: row.state, version: row.version, updatedAt: row.updated_at }, reportDigest: report.report_digest, patchDigest: report.patch_digest });
     } catch (error) { await client.query('ROLLBACK').catch(() => undefined); throw error; }
     finally { client.release(); }
+  });
+
+  app.post('/v1/tasks/:taskId/reject', async (request, reply) => {
+    const principal = await authenticate(request, pool);
+    if (!principal.roles.some((role) => role === 'reviewer' || role === 'owner')) throw new ApiError(403, 'reviewer_required', 'Reviewer membership is required to reject a task.');
+    const { taskId } = z.object({ taskId: idSchema }).parse(request.params);
+    const bodyInput = request.body && typeof request.body === 'object'
+      ? z.object({ reason: z.string().trim().min(1).max(1000).optional() }).strict().parse(request.body)
+      : {};
+    const client = await pool.connect();
+    let row: { id: string; tenant_id: string; project_id: string; state: TaskState; version: number; updated_at: Date } | undefined;
+    try {
+      await client.query('BEGIN');
+      const task = await client.query('SELECT id,state,project_id,version FROM agentseal.tasks WHERE id=$1 AND tenant_id=$2 FOR UPDATE', [taskId, principal.tenantId]);
+      if (!task.rowCount) throw notFound();
+      const previousState = task.rows[0].state as TaskState;
+      if (previousState !== 'REVIEW_REQUIRED' && previousState !== 'FROZEN') {
+        throw new ApiError(409, 'invalid_transition', 'Only a frozen or reviewable task can be rejected.');
+      }
+      const updated = await client.query(
+        `UPDATE agentseal.tasks SET state='REJECTED',version=version+1,updated_at=now() WHERE id=$1 AND tenant_id=$2 AND state=$3 RETURNING id,tenant_id,project_id,state,version,updated_at`,
+        [taskId, principal.tenantId, previousState],
+      );
+      if (!updated.rowCount) throw new ApiError(409, 'state_conflict', 'The task changed before rejection was recorded.');
+      row = updated.rows[0] as { id: string; tenant_id: string; project_id: string; state: TaskState; version: number; updated_at: Date };
+      const decision = JSON.stringify({ from: previousState, to: 'REJECTED', version: row.version, ...(bodyInput.reason ? { reason: bodyInput.reason } : {}) });
+      await client.query(`INSERT INTO agentseal.audit_events(id,tenant_id,actor_user_id,entity_type,entity_id,event_type,payload) VALUES($1,$2,$3,'task',$4,'task.rejected',$5::jsonb)`, [eventId(), principal.tenantId, principal.userId, taskId, decision]);
+      await client.query(`INSERT INTO agentseal.outbox_events(id,tenant_id,aggregate_type,aggregate_id,event_type,payload) VALUES($1,$2,'task',$3,'task.rejected',$4::jsonb)`, [eventId(), principal.tenantId, taskId, decision]);
+      await client.query('COMMIT');
+    } catch (error) { await client.query('ROLLBACK').catch(() => undefined); throw error; }
+    finally { client.release(); }
+
+    const activeReservation = await pool.query(
+      `SELECT r.status, t.runtime_limit_minutes, GREATEST(0, LEAST(t.runtime_limit_minutes, CEIL(EXTRACT(EPOCH FROM (now() - COALESCE(tr.started_at, t.created_at))) / 60)::int)) AS elapsed_minutes
+         FROM agentseal.credit_reservations r
+         JOIN agentseal.tasks t ON t.id=r.task_id AND t.tenant_id=r.tenant_id
+         LEFT JOIN agentseal.task_runs tr ON tr.task_id=r.task_id AND tr.tenant_id=r.tenant_id
+        WHERE r.task_id=$1 AND r.tenant_id=$2`,
+      [taskId, principal.tenantId],
+    );
+    if (activeReservation.rowCount && activeReservation.rows[0].status === 'ACTIVE') {
+      await settleTaskReservation({
+        tenantId: principal.tenantId,
+        taskId,
+        actualActiveMinutes: Number(activeReservation.rows[0].elapsed_minutes ?? 0),
+        auditPerformed: false,
+        executionStarted: true,
+        outcome: 'CANCELLED',
+      }, pool);
+    }
+    return reply.code(200).send({ task: { id: row!.id, tenantId: row!.tenant_id, projectId: row!.project_id, state: row!.state, version: row!.version, updatedAt: row!.updated_at } });
   });
 
   app.get('/v1/tasks/:taskId/release', async (request) => {

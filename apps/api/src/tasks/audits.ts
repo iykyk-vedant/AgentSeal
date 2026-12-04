@@ -4,6 +4,8 @@ import type { FastifyInstance } from 'fastify';
 import type { Pool } from 'pg';
 import { authenticate } from '../auth/service.js';
 import { ApiError, notFound } from '../errors.js';
+import type { SnapshotStorage } from '../projects/snapshot-storage.js';
+import type { RunnerPatchChange } from './patch.js';
 import type { ReadOnlyObserverAdapter } from './observer-adapter.js';
 
 const uuid = z.string().uuid();
@@ -27,7 +29,7 @@ function requireInternal(request: { headers: Record<string, unknown> }, token?: 
   const authorization = request.headers.authorization;
   if (!token || authorization !== `Bearer ${token}`) throw new ApiError(401, 'unauthorized', 'A trusted audit service token is required.');
 }
-export function registerAuditRoutes(app: FastifyInstance, pool: Pool, token?: string, observer?: ReadOnlyObserverAdapter): void {
+export function registerAuditRoutes(app: FastifyInstance, pool: Pool, token?: string, observer?: ReadOnlyObserverAdapter, snapshotStorage?: SnapshotStorage): void {
   app.get('/v1/audits', async (request) => {
     const principal = await authenticate(request, pool);
     if (!principal.roles.some((role) => role === 'owner' || role === 'reviewer' || role === 'auditor')) throw new ApiError(403, 'review_role_required', 'Only reviewers, auditors, and owners can view audit reports.');
@@ -48,10 +50,11 @@ export function registerAuditRoutes(app: FastifyInstance, pool: Pool, token?: st
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
-      const run = await client.query(`SELECT t.tenant_id,t.state,r.result FROM agentseal.tasks t JOIN agentseal.task_runs r ON r.task_id=t.id AND r.tenant_id=t.tenant_id WHERE t.id=$1 AND t.tenant_id=$2 FOR UPDATE OF t`, [taskId,input.tenantId]);
+      const run = await client.query(`SELECT t.tenant_id,t.state,t.prompt,r.result FROM agentseal.tasks t JOIN agentseal.task_runs r ON r.task_id=t.id AND r.tenant_id=t.tenant_id WHERE t.id=$1 AND t.tenant_id=$2 FOR UPDATE OF t`, [taskId,input.tenantId]);
       if (!run.rowCount) throw notFound();
-      if (!['FROZEN','REVIEW_REQUIRED'].includes(run.rows[0].state)) throw new ApiError(409,'task_not_frozen','Only a frozen task can be audited.');
-      const result = run.rows[0].result as { artifactDigest?: string } | null;
+      const taskRow = run.rows[0] as { tenant_id: string; state: string; prompt?: string; result: Record<string, unknown> | null };
+      if (!['FROZEN','REVIEW_REQUIRED'].includes(taskRow.state)) throw new ApiError(409,'task_not_frozen','Only a frozen task can be audited.');
+      const result = taskRow.result as { artifactDigest?: string; patchArtifact?: { id?: string; location?: string; ciphertextSha256?: string }; verification?: { command?: string; exitCode?: number; output?: string } } | null;
       if (!result || result.artifactDigest !== input.patchDigest) throw new ApiError(409,'patch_digest_mismatch','The audit report does not match the frozen task artifact.');
       const evidence = await client.query(`SELECT s.status,s.coverage_complete,s.dropped_event_count,
       (SELECT count(*) FROM agentseal.evidence_batches b WHERE b.tenant_id=s.tenant_id AND b.session_id=s.id) AS batch_count,
@@ -68,10 +71,37 @@ export function registerAuditRoutes(app: FastifyInstance, pool: Pool, token?: st
       } else {
         try {
           const evidenceIds = [...new Set(input.mandatoryChecks.flatMap((check) => check.evidenceIds).concat(input.findings.flatMap((finding) => finding.evidenceIds)))];
+          let frozenDiff: Array<{ path: string; action: 'WRITE' | 'DELETE'; previousSha256: string | null; nextSha256: string | null; preview: string }> | undefined;
+          if (snapshotStorage && result.patchArtifact?.id && result.patchArtifact.location && result.patchArtifact.ciphertextSha256) {
+            const storedPatch = await snapshotStorage.read(result.patchArtifact.id, result.patchArtifact.location);
+            if (storedPatch.ciphertextSha256 !== result.patchArtifact.ciphertextSha256) {
+              throw new Error('Encrypted runner patch artifact integrity check failed.');
+            }
+            const changes = JSON.parse(storedPatch.plaintext.toString('utf8')) as RunnerPatchChange[];
+            let remainingChars = 64_000;
+            frozenDiff = changes.slice(0, 50).map((change) => {
+              if (!change.contentBase64) return { path: change.path, action: 'DELETE', previousSha256: change.currentDigest ?? null, nextSha256: null, preview: '[DELETED]' };
+              const bytes = Buffer.from(change.contentBase64, 'base64');
+              const slice = bytes.toString('utf8').slice(0, Math.max(0, Math.min(8_000, remainingChars)));
+              remainingChars = Math.max(0, remainingChars - slice.length);
+              return { path: change.path, action: 'WRITE', previousSha256: change.currentDigest ?? null, nextSha256: createHash('sha256').update(bytes).digest('hex'), preview: slice };
+            });
+          }
+          const verification = result.verification
+            ? { command: result.verification.command ?? '', exitCode: result.verification.exitCode ?? 1, output: String(result.verification.output ?? '').slice(-16_000) }
+            : undefined;
+          const observerPayload = {
+            summary: input.summary,
+            mandatoryChecks: input.mandatoryChecks,
+            findings: input.findings,
+            ...(taskRow.prompt ? { taskPrompt: String(taskRow.prompt).slice(0, 4_000) } : {}),
+            ...(verification ? { independentVerification: verification } : {}),
+            ...(frozenDiff?.length ? { frozenDiff } : {}),
+          };
           const assessment = await observer.review({
             patchDigest: input.patchDigest,
             evidenceIds,
-            untrustedContent: JSON.stringify({ summary: input.summary, mandatoryChecks: input.mandatoryChecks, findings: input.findings }),
+            untrustedContent: JSON.stringify(observerPayload).slice(0, 120_000),
           });
           observerFindings = [...observerFindings, ...assessment.findings.map((finding, index) => ({ ...finding, id: `observer-${index + 1}` }))];
           mandatoryChecks = [...mandatoryChecks, { id: 'observer-model', state: 'PASS' as const, evidenceIds }];
@@ -88,6 +118,18 @@ export function registerAuditRoutes(app: FastifyInstance, pool: Pool, token?: st
       ON CONFLICT(tenant_id,task_id,report_digest) DO NOTHING RETURNING id,report_digest,status,created_at`,
       [randomUUID(),input.tenantId,taskId,input.patchDigest,reportDigest,input.policyVersion,input.score,evidenceComplete,commitmentState,JSON.stringify(mandatoryChecks),JSON.stringify(observerFindings),JSON.stringify(report),status]);
       const stored = inserted.rows[0] ?? (await client.query('SELECT id,report_digest,status,created_at FROM agentseal.audit_reports WHERE tenant_id=$1 AND task_id=$2 AND report_digest=$3',[input.tenantId,taskId,reportDigest])).rows[0];
+      if (taskRow.state === 'FROZEN') {
+        const transitioned = await client.query(
+          `UPDATE agentseal.tasks SET state='REVIEW_REQUIRED', version=version+1, updated_at=now()
+             WHERE id=$1 AND tenant_id=$2 AND state='FROZEN' RETURNING version`,
+          [taskId, input.tenantId],
+        );
+        if (transitioned.rowCount) {
+          const decision = JSON.stringify({ from: 'FROZEN', to: 'REVIEW_REQUIRED', reportDigest, version: transitioned.rows[0].version });
+          await client.query(`INSERT INTO agentseal.audit_events(id,tenant_id,actor_user_id,entity_type,entity_id,event_type,payload) VALUES($1,$2,NULL,'task',$3,'task.state_changed',$4::jsonb)`, [randomUUID(), input.tenantId, taskId, decision]);
+          await client.query(`INSERT INTO agentseal.outbox_events(id,tenant_id,aggregate_type,aggregate_id,event_type,payload) VALUES($1,$2,'task',$3,'task.state_changed',$4::jsonb)`, [randomUUID(), input.tenantId, taskId, decision]);
+        }
+      }
       await client.query('COMMIT');
       return reply.code(inserted.rowCount ? 201 : 200).send({ audit: stored });
     } catch (error) { await client.query('ROLLBACK').catch(() => undefined); throw error; }

@@ -642,6 +642,7 @@ tbody tr:last-child td { border-bottom: 0; }
 .audit-details dd { margin: 0; }
 .audit-approval { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; padding: 13px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-muted); }
 .audit-approval p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.audit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex: 0 0 auto; }
 .audit-approval .button { min-height: 42px; display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; }
 .audit-approval .button:disabled { cursor: not-allowed; opacity: .55; }
 .audit-created { display: flex; align-items: center; gap: 6px; margin: 14px 0 0; color: var(--subtle); font-size: 11px; }
@@ -653,5 +654,6 @@ tbody tr:last-child td { border-bottom: 0; }
   .audit-page > .page-heading { align-items: flex-start; flex-direction: column; }
   .audit-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .audit-approval { align-items: flex-start; flex-direction: column; }
+  .audit-actions { width: 100%; flex-direction: column; }
   .audit-approval .button { width: 100%; justify-content: center; }
 }

@@ -58,3 +58,18 @@ test('M07 Approvals excludes blocked 100-point reports and sends exact digests',
   await expect(page.getByRole('button', { name: 'Approved' })).toBeVisible();
   expect(submitted).toEqual({ reportDigest: ready.reportDigest, patchDigest: ready.patchDigest, acknowledged: true });
 });
+
+test('M07 Audit Center and Approvals allow rejecting reviewable or blocked tasks', async ({ page }) => {
+  await signedIn(page);
+  let rejectedTaskId = '';
+  await page.route('**/api/tasks/*/reject', async (route) => {
+    const parts = new URL(route.request().url()).pathname.split('/');
+    rejectedTaskId = parts[parts.length - 2] ?? '';
+    await route.fulfill({ status: 200, json: { task: { id: rejectedTaskId, state: 'REJECTED' } } });
+  });
+  await page.goto('/audits');
+  const rejectButtons = page.getByRole('button', { name: 'Reject changes' });
+  await expect(rejectButtons).toHaveCount(2);
+  await rejectButtons.nth(1).click();
+  expect(rejectedTaskId).toBe(blocked.taskId);
+});

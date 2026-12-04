@@ -1,5 +1,5 @@
 import { createApp } from './app.js';
-import { createPrivateKey } from 'node:crypto';
+import { createPrivateKey, randomBytes } from 'node:crypto';
 import { createPool } from './db.js';
 import { createEncryptedSnapshotStorage } from './projects/snapshot-storage.js';
 import { createHederaDepositVerifier } from '@agentseal/hedera';
@@ -59,12 +59,13 @@ const hcsEnvironmentKeys = ['HEDERA_NETWORK','HEDERA_OPERATOR_ACCOUNT_ID','HEDER
 const hcsConfigured = hcsEnvironmentKeys.some((name) => Boolean(process.env[name]));
 const hcsRuntime = hcsConfigured ? createHieroHcsAdapterFromEnvironment() : undefined;
 const recorderIngestToken = process.env.AGENTSEAL_RECORDER_INGEST_TOKEN;
+const auditIngestToken = process.env.AGENTSEAL_AUDIT_INGEST_TOKEN ?? randomBytes(32).toString('base64url');
 const auditObserver = createObserverAdapterFromEnvironment();
 const gcpRunnerEnabled = process.env.AGENTSEAL_GCP_RUNNER_ENABLED === 'true';
 if (gcpRunnerEnabled && (!evidenceVault || !recorderIngestToken || !hcsRuntime)) throw new Error('The GCP runner requires encrypted recorder retention, an internal ingest token, and a verified HCS publisher.');
 const smokeProjectIds = (process.env.AGENTSEAL_GCP_SMOKE_PROJECT_IDS ?? '').split(',').map((value) => value.trim()).filter(Boolean);
 const taskRunner = gcpRunnerEnabled ? createGcpTaskRunner({ evidenceDirectory: resolve(process.env.AGENTSEAL_GCP_EVIDENCE_DIR ?? './.agentseal/evidence/M05/live-run'), smokeProjectIds, verifierPath: resolve(process.env.AGENTSEAL_GCP_VERIFIER_PATH ?? './.agentseal/evidence/M05/trusted-smoke-test.py'), recorderReady: true, ...(evidenceVault ? { recorderVault: evidenceVault } : {}) }) : undefined;
-const app = createApp({ pool, ...(snapshotStorage ? { snapshotStorage } : {}), ...(evidenceVault ? { evidenceVault } : {}), ...(releaseSigningKey ? { releaseSigningKey } : {}), ...(depositVerifier ? { depositVerifier } : {}), ...(taskRunner ? { taskRunner } : {}), ...(ensResolver ? { ensResolver } : {}), ...(recorderIngestToken ? { recorderIngestToken } : {}), ...(auditObserver ? { auditObserver } : {}), ...(hcsRuntime ? { hcsAdapter: hcsRuntime.adapter, hcsTopicId: process.env.HEDERA_EVIDENCE_TOPIC_ID! } : {}) });
+const app = createApp({ pool, ...(snapshotStorage ? { snapshotStorage } : {}), ...(evidenceVault ? { evidenceVault } : {}), ...(releaseSigningKey ? { releaseSigningKey } : {}), ...(depositVerifier ? { depositVerifier } : {}), ...(taskRunner ? { taskRunner } : {}), ...(ensResolver ? { ensResolver } : {}), ...(recorderIngestToken ? { recorderIngestToken } : {}), auditIngestToken, autoAudit: true, ...(auditObserver ? { auditObserver } : {}), ...(hcsRuntime ? { hcsAdapter: hcsRuntime.adapter, hcsTopicId: process.env.HEDERA_EVIDENCE_TOPIC_ID! } : {}) });
 if (hcsRuntime) app.addHook('onClose', async () => hcsRuntime.close());
 
 try {

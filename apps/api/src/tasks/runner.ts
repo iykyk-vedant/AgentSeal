@@ -28,7 +28,9 @@ export type TaskRunner = {
 const uuid = z.string().uuid();
 const digest = (text: string) => createHash('sha256').update(text).digest('hex');
 
-export function registerRunnerRoutes(app: FastifyInstance, pool: Pool, runner?: TaskRunner, allowUnrecordedExecution = false, snapshotStorage?: SnapshotStorage, recorderLifecycle?: RecorderLifecycle): void {
+export type OnTaskFrozen = (input: { taskId: string; tenantId: string; runId: string; result: RunnerResult }) => Promise<void>;
+
+export function registerRunnerRoutes(app: FastifyInstance, pool: Pool, runner?: TaskRunner, allowUnrecordedExecution = false, snapshotStorage?: SnapshotStorage, recorderLifecycle?: RecorderLifecycle, onFrozen?: OnTaskFrozen): void {
   const activeControllers = new Map<string, AbortController>();
   app.get('/v1/runner/status', async () => runner ? runner.status() : { available: false, recorderReady: false, mode: 'unavailable', agent: { name: 'OpenCode', version: 'unknown' }, reason: 'The cloud supervisor is not configured.' });
 
@@ -123,6 +125,12 @@ export function registerRunnerRoutes(app: FastifyInstance, pool: Pool, runner?: 
           await tx.query("INSERT INTO agentseal.task_run_events(run_id,sequence,event_type,payload) SELECT $1,COALESCE(MAX(sequence),0)+1,'status',$2::jsonb FROM agentseal.task_run_events WHERE run_id=$1", [runId, JSON.stringify({ status: finalStatus })]);
           await tx.query('COMMIT');
         } catch (error) { await tx.query('ROLLBACK'); throw error; } finally { tx.release(); }
+        if (valid && onFrozen) {
+          try { await onFrozen({ taskId, tenantId: task!.tenant_id, runId, result }); }
+          catch (auditError) {
+            await emit('error', { message: auditError instanceof Error ? auditError.message : 'Automated audit could not be completed.' }).catch(() => undefined);
+          }
+        }
       } catch (error) {
         clearTimeout(timeout);
         const reason = abort.signal.aborted ? 'Task runtime limit exceeded.' : error instanceof Error ? error.message : 'Task runner failed.';

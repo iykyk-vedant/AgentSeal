@@ -14,7 +14,7 @@ export interface TransitionTaskInput {
 const transitions: Record<TaskState, readonly TaskState[]> = {
   QUEUED: ['RUNNING', 'CANCELLED'],
   RUNNING: ['FROZEN', 'REVIEW_REQUIRED', 'FAILED', 'CANCELLED'],
-  FROZEN: [],
+  FROZEN: ['REVIEW_REQUIRED', 'REJECTED', 'FAILED', 'CANCELLED'],
   REVIEW_REQUIRED: ['APPROVED', 'REJECTED', 'CANCELLED'],
   APPROVED: [],
   REJECTED: [],
