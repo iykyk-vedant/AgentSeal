@@ -1,0 +1,100 @@
+
+> agentseal@0.1.0 test:ui D:\Agent_market_Ethglobal
+> pnpm --filter @agentseal/dashboard test:e2e
+
+
+> @agentseal/dashboard@0.1.0 test:e2e D:\Agent_market_Ethglobal\apps\dashboard
+> playwright test
+
+[WebServer] (node:30128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:26480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:35684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:10224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 19 tests using 8 workers
+
+(node:17704) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38844) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38192) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 ..\..\tests\ui\m02-acceptance.spec.ts:93:1 › M02-T06 API failure shows persistent retry and no fabricated KPIs (10.4s)
+  ok  1 ..\..\tests\ui\m02-acceptance.spec.ts:38:1 › M02-T03 320px shell has no page-level horizontal overflow (10.4s)
+  ok  3 ..\..\tests\ui\m02-acceptance.spec.ts:20:1 › M02-T02 workspace dialog traps keyboard focus and restores it to the trigger (10.5s)
+  x   2 ..\..\tests\ui\m02-acceptance.spec.ts:14:1 › M02-T01 unauthenticated overview redirects to sign-in without exposing workspace data (10.4s)
+  ok  4 ..\..\tests\ui\m02-acceptance.spec.ts:47:1 › M02-T04 shell matches six contracted viewports and saves screenshots (11.3s)
+  ok  7 ..\..\tests\ui\m02-acceptance.spec.ts:121:1 › M02-T09 organization setup submits its selected membership to the validation endpoint (11.4s)
+(node:1936) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 13 ..\..\tests\ui\m04-wallet.spec.ts:59:1 › M04 overview reads available credits from wallet data (1.3s)
+  ok 11 ..\..\tests\ui\m04-wallet.spec.ts:21:1 › M04 Wallet shows available, reserved, consumed, verified receipts and a fixture label (2.8s)
+  ok  8 ..\..\tests\ui\m02-acceptance.spec.ts:101:1 › M02-T07 navigation uses real links and marks the current page (14.1s)
+  ok  9 ..\..\tests\ui\m02-acceptance.spec.ts:136:1 › M02-T10 sign-in displays API rejection without claiming authentication (3.7s)
+  ok 18 ..\..\tests\ui\m04-wallet.spec.ts:37:1 › M04 Wallet shows a low-balance warning and does not imply deposits are available (851ms)
+  ok 10 ..\..\tests\ui\m03-projects.spec.ts:11:1 › M03 Projects lists API snapshots, creates a project, and gives working local CLI instructions (5.3s)
+  ok 12 ..\..\tests\ui\m04-wallet.spec.ts:45:1 › M04 Wallet is accessible and fits all six contracted viewport sizes (5.0s)
+  ok  5 ..\..\tests\ui\m02-acceptance.spec.ts:70:1 › M02-T05 sign-in, setup, overview, and projects have no serious or critical axe violations (17.4s)
+[WebServer] (node:34020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+  ok 19 ..\..\tests\ui\m06-evidence.spec.ts:21:1 › M06 Evidence Vault distinguishes empty state and renders verified session metadata without private source (3.6s)
+  ok 15 ..\..\tests\ui\m05-workspace.spec.ts:39:1 › M05-T07 task submission stays disabled when the wallet is empty (6.3s)
+  ok 14 ..\..\tests\ui\m05-workspace.spec.ts:24:1 › M05-T07 task submission stays disabled without an approved project snapshot (6.7s)
+  ok 16 ..\..\tests\ui\m05-workspace.spec.ts:51:1 › M05-T07 task submission stays disabled when no runner is available (5.7s)
+[WebServer] (node:19244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33632) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+  ok 17 ..\..\tests\ui\m05-workspace.spec.ts:65:1 › M05 workspace stays usable without horizontal overflow at six required viewports (9.3s)
+
+
+  1) ..\..\tests\ui\m02-acceptance.spec.ts:14:1 › M02-T01 unauthenticated overview redirects to sign-in without exposing workspace data 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/sign-in(?:\?.*)?$/
+    Received string:  "http://127.0.0.1:3100/overview"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        13 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:3100/overview"
+
+
+      14 | test('M02-T01 unauthenticated overview redirects to sign-in without exposing workspace data', async ({ page }) => {
+      15 |   await page.goto('/overview');
+    > 16 |   await expect(page).toHaveURL(/\/sign-in(?:\?.*)?$/);
+         |                      ^
+      17 |   await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
+      18 | });
+      19 |
+        at D:\Agent_market_Ethglobal\tests\ui\m02-acceptance.spec.ts:16:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\m02-acceptance-M02-T01-una-bc2ae-out-exposing-workspace-data\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\m02-acceptance-M02-T01-una-bc2ae-out-exposing-workspace-data\error-context.md
+
+  1 failed
+    ..\..\tests\ui\m02-acceptance.spec.ts:14:1 › M02-T01 unauthenticated overview redirects to sign-in without exposing workspace data 
+  18 passed (33.6s)
+D:\Agent_market_Ethglobal\apps\dashboard:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @agentseal/dashboard@0.1.0 test:e2e: `playwright test`
+Exit status 1
+ ELIFECYCLE  Command failed with exit code 1.

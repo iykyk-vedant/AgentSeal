@@ -1,0 +1,8 @@
+
+> agentseal@0.1.0 typecheck C:\Users\Vedant\AppData\Local\Temp\agentseal-clean-dc23fdd
+> node scripts/typecheck.mjs
+
+apps/api/src/ens/routes.ts(2,32): error TS2307: Cannot find module '@agentseal/ens' or its corresponding type declarations.
+apps/api/src/server.ts(5,45): error TS2307: Cannot find module '@agentseal/hedera' or its corresponding type declarations.
+apps/api/src/server.ts(6,43): error TS2307: Cannot find module '@agentseal/ens' or its corresponding type declarations.
+ ELIFECYCLE  Command failed with exit code 2.

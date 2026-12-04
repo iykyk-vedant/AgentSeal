@@ -1,0 +1,23 @@
+[WebServer] (node:41688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:32020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:25388) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 4 workers
+
+(node:38744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:35628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:35440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 ..\..\tests\ui\m04-wallet.spec.ts:66:1 › M04 overview reads available credits from wallet data (2.0s)
+  ok 4 ..\..\tests\ui\m04-wallet.spec.ts:40:1 › M04 Wallet shows low-balance warning and limits deposits to receipt verification (2.2s)
+  ok 3 ..\..\tests\ui\m04-wallet.spec.ts:21:1 › M04 Wallet shows available, reserved, consumed, verified receipts and a fixture label (2.3s)
+  ok 1 ..\..\tests\ui\m04-wallet.spec.ts:52:1 › M04 Wallet is accessible and fits all six contracted viewport sizes (4.1s)
+
+  4 passed (11.9s)

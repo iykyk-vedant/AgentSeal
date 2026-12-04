@@ -1,0 +1,62 @@
+TAP version 13
+# Subtest: M11-T03 browser runners isolate Next build output from a concurrently running local dashboard
+not ok 1 - M11-T03 browser runners isolate Next build output from a concurrently running local dashboard
+  ---
+  duration_ms: 4.8479
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m11\\playwright-isolation.test.mjs:4:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /PORT:\s*['"]3103['"]/. Input:
+    
+    "import { defineConfig } from '@playwright/test';\n" +
+      '\n' +
+      "process.env.DATABASE_URL ??= process.env.TEST_DATABASE_URL ?? 'postgresql://postgres@127.0.0.1:55432/agentseal_m01_test';\n" +
+      '\n' +
+      'export default defineConfig({\n' +
+      "  testDir: '../../tests/ui-auth',\n" +
+      "  testMatch: '**/*.spec.ts',\n" +
+      '  workers: 1,\n' +
+      "  reporter: [['list']],\n" +
+      "  use: { baseURL: 'http://127.0.0.1:3104', screenshot: 'only-on-failure' },\n" +
+      '  webServer: [\n' +
+      "    { command: 'pnpm --filter @agentseal/api dev', url: 'http://127.0.0.1:3103/health', reuseExistingServer: false, timeout: 120_000, env: { DATABASE_URL: process.env.TEST_DATABASE_URL ?? 'postgresql://postgres@127.0.0.1:55432/agentseal_m01_test', DATABASE_HOSTADDR: '' } },\n" +
+      "    { command: 'pnpm dev --hostname 127.0.0.1 --port 3104', url: 'http://127.0.0.1:3104', reuseExistingServer: false, timeout: 120_000, env: { AGENTSEAL_NEXT_DIST_DIR: '.next-e2e-auth', AGENTSEAL_API_ORIGIN: 'http://127.0.0.1:3103' } },\n" +
+      '  ],\n' +
+      '});\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    import { defineConfig } from '@playwright/test';
+    
+    process.env.DATABASE_URL ??= process.env.TEST_DATABASE_URL ?? 'postgresql://postgres@127.0.0.1:55432/agentseal_m01_test';
+    
+    export default defineConfig({
+      testDir: '../../tests/ui-auth',
+      testMatch: '**/*.spec.ts',
+      workers: 1,
+      reporter: [['list']],
+      use: { baseURL: 'http://127.0.0.1:3104', screenshot: 'only-on-failure' },
+      webServer: [
+        { command: 'pnpm --filter @agentseal/api dev', url: 'http://127.0.0.1:3103/health', reuseExistingServer: false, timeout: 120_000, env: { DATABASE_URL: process.env.TEST_DATABASE_URL ?? 'postgresql://postgres@127.0.0.1:55432/agentseal_m01_test', DATABASE_HOSTADDR: '' } },
+        { command: 'pnpm dev --hostname 127.0.0.1 --port 3104', url: 'http://127.0.0.1:3104', reuseExistingServer: false, timeout: 120_000, env: { AGENTSEAL_NEXT_DIST_DIR: '.next-e2e-auth', AGENTSEAL_API_ORIGIN: 'http://127.0.0.1:3103' } },
+      ],
+    });
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/Agent_market_Ethglobal/tests/m11/playwright-isolation.test.mjs:15:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 324.0453

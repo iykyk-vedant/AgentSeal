@@ -1,0 +1,1096 @@
+
+> agentseal@0.1.0 test C:\Users\Vedant\AppData\Local\Temp\agentseal-clean-5d7ce5c
+> pnpm --filter @agentseal/billing build && node scripts/run-tests.mjs
+
+
+> @agentseal/billing@0.1.0 build C:\Users\Vedant\AppData\Local\Temp\agentseal-clean-5d7ce5c\packages\billing
+> tsc -p tsconfig.json
+
+TAP version 13
+# Subtest: M00-T04 secret scanner rejects a synthetic credential fixture
+ok 1 - M00-T04 secret scanner rejects a synthetic credential fixture
+  ---
+  duration_ms: 243.3888
+  type: 'test'
+  ...
+# Subtest: M00-T04 Neon smoke evidence keeps its deliberately fake password out of static assignment patterns
+ok 2 - M00-T04 Neon smoke evidence keeps its deliberately fake password out of static assignment patterns
+  ---
+  duration_ms: 147.3254
+  type: 'test'
+  ...
+# Subtest: secret scan skips generated isolated Next output
+ok 3 - secret scan skips generated isolated Next output
+  ---
+  duration_ms: 294.5584
+  type: 'test'
+  ...
+# Subtest: M00-T05 CI installs the pinned pnpm before setup-node resolves its cache
+ok 4 - M00-T05 CI installs the pinned pnpm before setup-node resolves its cache
+  ---
+  duration_ms: 8.8073
+  type: 'test'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\recorder\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\evidence\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320203800:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320203800:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320203800:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320203800:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/recorder/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t00-authentication.test.mjs
+not ok 3 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t00-authentication.test.mjs
+  ---
+  duration_ms: 1872.3352
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t00-authentication.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\policy\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\tasks\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320203861:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320203861:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320203861:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320203861:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/policy/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t01-tenant-isolation.test.mjs
+not ok 4 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t01-tenant-isolation.test.mjs
+  ---
+  duration_ms: 1639.6225
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t01-tenant-isolation.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\policy\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\tasks\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320203887:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320203887:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320203887:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320203887:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/policy/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t02-review-role.test.mjs
+not ok 5 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t02-review-role.test.mjs
+  ---
+  duration_ms: 1661.0823
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t02-review-role.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\policy\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\tasks\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320203887:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320203887:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320203887:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320203887:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/policy/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t03-transition-guard.test.mjs
+not ok 6 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t03-transition-guard.test.mjs
+  ---
+  duration_ms: 1761.9846
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t03-transition-guard.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\recorder\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\evidence\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320203903:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320203903:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320203903:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320203903:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/recorder/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t04-idempotency.test.mjs
+not ok 7 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t04-idempotency.test.mjs
+  ---
+  duration_ms: 1492.582
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t04-idempotency.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\recorder\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\evidence\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204007:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204007:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204007:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204007:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/recorder/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t05-prompt-integrity.test.mjs
+not ok 8 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t05-prompt-integrity.test.mjs
+  ---
+  duration_ms: 1665.805
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t05-prompt-integrity.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\recorder\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\evidence\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204042:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204042:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204042:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204042:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/recorder/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t06-concurrent-cas.test.mjs
+not ok 9 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t06-concurrent-cas.test.mjs
+  ---
+  duration_ms: 1253.1061
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t06-concurrent-cas.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\recorder\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\evidence\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204072:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204072:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204072:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204072:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/recorder/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t07-multiple-membership-roles.test.mjs
+not ok 10 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t07-multiple-membership-roles.test.mjs
+  ---
+  duration_ms: 1983.4484
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m01\\m01-t07-multiple-membership-roles.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: M02 clean checkout accepts unchanged migrations with Windows CRLF checkout
+ok 13 - M02 clean checkout accepts unchanged migrations with Windows CRLF checkout
+  ---
+  duration_ms: 132.5131
+  type: 'test'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\policy\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\tasks\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204041:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204041:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204041:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204041:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/policy/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m02\\m02-t08-project-list.test.mjs
+not ok 12 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m02\\m02-t08-project-list.test.mjs
+  ---
+  duration_ms: 1225.524
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m02\\m02-t08-project-list.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\policy\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\tasks\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204111:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204111:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204111:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204111:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/policy/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m02\\m02-t11-logout-before-tenant.test.mjs
+not ok 13 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m02\\m02-t11-logout-before-tenant.test.mjs
+  ---
+  duration_ms: 1459.2679
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m02\\m02-t11-logout-before-tenant.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: M03 API dev, migration and fixture commands load the ignored local .env file
+ok 16 - M03 API dev, migration and fixture commands load the ignored local .env file
+  ---
+  duration_ms: 5.4206
+  type: 'test'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\policy\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\tasks\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204270:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204270:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204270:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204270:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/policy/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m03\\m03-cli-e2e.test.mjs
+not ok 15 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m03\\m03-cli-e2e.test.mjs
+  ---
+  duration_ms: 2025.165
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m03\\m03-cli-e2e.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\policy\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\tasks\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204873:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204873:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204873:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320204873:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/policy/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m03\\m03-snapshot-api.test.mjs
+not ok 16 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m03\\m03-snapshot-api.test.mjs
+  ---
+  duration_ms: 1693.8972
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m03\\m03-snapshot-api.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\policy\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\tasks\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205647:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205647:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205647:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205647:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/policy/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m03\\m03-t01-pairing.test.mjs
+not ok 17 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m03\\m03-t01-pairing.test.mjs
+  ---
+  duration_ms: 1835.0949
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m03\\m03-t01-pairing.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: M03-T02 snapshot manifest lists included files and excludes secret contents explicitly
+ok 20 - M03-T02 snapshot manifest lists included files and excludes secret contents explicitly
+  ---
+  duration_ms: 214.3304
+  type: 'test'
+  ...
+# Subtest: M03-T03 snapshot refuses a symlink that escapes the selected project root
+ok 21 - M03-T03 snapshot refuses a symlink that escapes the selected project root
+  ---
+  duration_ms: 158.3177
+  type: 'test'
+  ...
+# Subtest: M03-T05 snapshot bytes are encrypted at rest and authenticated on read
+ok 22 - M03-T05 snapshot bytes are encrypted at rest and authenticated on read
+  ---
+  duration_ms: 150.9804
+  type: 'test'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\policy\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\tasks\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205593:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205593:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205593:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205593:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/policy/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m04\\m04-t01-deposits.test.mjs
+not ok 21 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m04\\m04-t01-deposits.test.mjs
+  ---
+  duration_ms: 1441.3209
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m04\\m04-t01-deposits.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\policy\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\tasks\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205581:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205581:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205581:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205581:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/policy/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m04\\m04-t02-t03-admission.test.mjs
+not ok 22 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m04\\m04-t02-t03-admission.test.mjs
+  ---
+  duration_ms: 1377.7044
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m04\\m04-t02-t03-admission.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\policy\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\tasks\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205809:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205809:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205809:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205809:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/policy/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m04\\m04-t04-t08-settlement.test.mjs
+not ok 23 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m04\\m04-t04-t08-settlement.test.mjs
+  ---
+  duration_ms: 1562.2501
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m04\\m04-t04-t08-settlement.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: M04 billing workspace build emits declarations for every exported TypeScript entrypoint
+ok 26 - M04 billing workspace build emits declarations for every exported TypeScript entrypoint
+  ---
+  duration_ms: 2.8075
+  type: 'test'
+  ...
+# Subtest: GCP smoke configuration is pinned to the owner-authorized project, instance, disk, OS, runtime, and spend cap
+ok 27 - GCP smoke configuration is pinned to the owner-authorized project, instance, disk, OS, runtime, and spend cap
+  ---
+  duration_ms: 8.485
+  type: 'test'
+  ...
+# Subtest: agent sandbox uses a nonroot PID namespace, writable staged workspace only, no host sockets or host credentials
+ok 28 - agent sandbox uses a nonroot PID namespace, writable staged workspace only, no host sockets or host credentials
+  ---
+  duration_ms: 1.0081
+  type: 'test'
+  ...
+# Subtest: trusted verifier avoids user namespaces while running as a restricted nonroot identity
+ok 29 - trusted verifier avoids user namespaces while running as a restricted nonroot identity
+  ---
+  duration_ms: 16.3512
+  type: 'test'
+  ...
+# Subtest: VM staging uploads the archived snapshot, immutable prompt, and trusted verifier to their required paths
+ok 30 - VM staging uploads the archived snapshot, immutable prompt, and trusted verifier to their required paths
+  ---
+  duration_ms: 11.0246
+  type: 'test'
+  ...
+# Subtest: cloud firewall denies all egress except the OpenCode model endpoint and blocks public SSH
+ok 31 - cloud firewall denies all egress except the OpenCode model endpoint and blocks public SSH
+  ---
+  duration_ms: 6.181
+  type: 'test'
+  ...
+# Subtest: staged paths reject traversal, credentials, sockets, and protected host paths
+ok 32 - staged paths reject traversal, credentials, sockets, and protected host paths
+  ---
+  duration_ms: 5.1987
+  type: 'test'
+  ...
+# Subtest: before and after file content produces a deterministic reviewable unified diff
+ok 33 - before and after file content produces a deterministic reviewable unified diff
+  ---
+  duration_ms: 2.2339
+  type: 'test'
+  ...
+# Subtest: Node bootstrap verifies the downloaded archive filename against the upstream checksum manifest
+ok 34 - Node bootstrap verifies the downloaded archive filename against the upstream checksum manifest
+  ---
+  duration_ms: 0.9411
+  type: 'test'
+  ...
+# Subtest: an empty pre-cleanup evidence directory verifies as an empty manifest
+ok 35 - an empty pre-cleanup evidence directory verifies as an empty manifest
+  ---
+  duration_ms: 16.274
+  type: 'test'
+  ...
+# Subtest: delete response is verified by inventory when gcloud reports nonzero after deleting the resource
+ok 36 - delete response is verified by inventory when gcloud reports nonzero after deleting the resource
+  ---
+  duration_ms: 1.0331
+  type: 'test'
+  ...
+# Subtest: bootstrap readiness is confirmed from a host-visible serial signal before SSH connects
+ok 37 - bootstrap readiness is confirmed from a host-visible serial signal before SSH connects
+  ---
+  duration_ms: 0.2794
+  type: 'test'
+  ...
+# Subtest: IAP transport pins the SSH host key fingerprint emitted by the VM bootstrap
+ok 38 - IAP transport pins the SSH host key fingerprint emitted by the VM bootstrap
+  ---
+  duration_ms: 1.3392
+  type: 'test'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\policy\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\tasks\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205908:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205908:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205908:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205908:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/policy/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m05\\live-gcp-dashboard.test.mjs
+not ok 26 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m05\\live-gcp-dashboard.test.mjs
+  ---
+  duration_ms: 1734.2393
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m05\\live-gcp-dashboard.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\policy\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\tasks\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205882:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205882:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205882:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320205882:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/policy/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m05\\m05-t01-t08-task-runner.test.mjs
+not ok 27 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m05\\m05-t01-t08-task-runner.test.mjs
+  ---
+  duration_ms: 1341.8976
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m05\\m05-t01-t08-task-runner.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: M06-T01 Linux Audit parser recognizes scoped exec, file deletion, rename, and network events only
+ok 41 - M06-T01 Linux Audit parser recognizes scoped exec, file deletion, rename, and network events only
+  ---
+  duration_ms: 8.9806
+  type: 'test'
+  ...
+# Subtest: M06-T01 Linux Audit install and cleanup commands target only the job-specific recorder rules
+ok 42 - M06-T01 Linux Audit install and cleanup commands target only the job-specific recorder rules
+  ---
+  duration_ms: 2.5352
+  type: 'test'
+  ...
+# Subtest: M06-T05 partial Linux Audit setup removes only rules installed by this recorder
+ok 43 - M06-T05 partial Linux Audit setup removes only rules installed by this recorder
+  ---
+  duration_ms: 1.2604
+  type: 'test'
+  ...
+# Subtest: M06-T07 authorized HCS submission is confirmed by the selected network Mirror Node
+ok 44 - M06-T07 authorized HCS submission is confirmed by the selected network Mirror Node # SKIP
+  ---
+  duration_ms: 0.8857
+  type: 'test'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\policy\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\tasks\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320206300:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320206300:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320206300:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320206300:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/policy/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m06\\m06-evidence-api.test.mjs
+not ok 30 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m06\\m06-evidence-api.test.mjs
+  ---
+  duration_ms: 1395.1131
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m06\\m06-evidence-api.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: M06-T01 host recorder retains correlated process and file events with contiguous signed sequence
+ok 46 - M06-T01 host recorder retains correlated process and file events with contiguous signed sequence
+  ---
+  duration_ms: 31.6426
+  type: 'test'
+  ...
+# Subtest: M06-T02 deleting the local trace does not remove encrypted evidence retained by the vault
+ok 47 - M06-T02 deleting the local trace does not remove encrypted evidence retained by the vault
+  ---
+  duration_ms: 28.6813
+  type: 'test'
+  ...
+# Subtest: M06-T03 tampering with a retained signed batch fails signature and digest verification
+ok 48 - M06-T03 tampering with a retained signed batch fails signature and digest verification
+  ---
+  duration_ms: 92.5361
+  type: 'test'
+  ...
+# Subtest: M06-T04 a missing event sequence is reported as an evidence gap
+ok 49 - M06-T04 a missing event sequence is reported as an evidence gap
+  ---
+  duration_ms: 23.9291
+  type: 'test'
+  ...
+# Subtest: M06-T05 stale heartbeat or dropped records stop the job and block release
+ok 50 - M06-T05 stale heartbeat or dropped records stop the job and block release
+  ---
+  duration_ms: 0.8111
+  type: 'test'
+  ...
+# Subtest: M06-T05 recorder watchdog invokes the supervisor stop callback once and stays fail-closed
+ok 51 - M06-T05 recorder watchdog invokes the supervisor stop callback once and stays fail-closed
+  ---
+  duration_ms: 1.2611
+  type: 'test'
+  ...
+# Subtest: M06-T06 retrying the same batch persists one idempotent evidence object
+ok 52 - M06-T06 retrying the same batch persists one idempotent evidence object
+  ---
+  duration_ms: 130.3768
+  type: 'test'
+  ...
+# Subtest: M06-T07 an absent HCS adapter refuses submission and cannot fabricate consensus verification
+ok 53 - M06-T07 an absent HCS adapter refuses submission and cannot fabricate consensus verification
+  ---
+  duration_ms: 3.2569
+  type: 'test'
+  ...
+# Subtest: M06-T07 Mirror Node receipt verification requires the exact topic, sequence, time, and message
+ok 54 - M06-T07 Mirror Node receipt verification requires the exact topic, sequence, time, and message
+  ---
+  duration_ms: 2917.6967
+  type: 'test'
+  ...
+# Subtest: M06-T08 pending or missing consensus and incomplete recorder coverage block release
+ok 55 - M06-T08 pending or missing consensus and incomplete recorder coverage block release
+  ---
+  duration_ms: 0.57
+  type: 'test'
+  ...
+# Subtest: M06-T09 evidence vault denies foreign tenant access and unsafe batch paths
+ok 56 - M06-T09 evidence vault denies foreign tenant access and unsafe batch paths
+  ---
+  duration_ms: 13.1245
+  type: 'test'
+  ...
+# Subtest: M06-T10 public HCS payload contains only opaque commitment metadata, not raw paths or source
+ok 57 - M06-T10 public HCS payload contains only opaque commitment metadata, not raw paths or source
+  ---
+  duration_ms: 7.9582
+  type: 'test'
+  ...
+# Subtest: M06 recorder workspace build exports generated TypeScript declarations for API consumers
+not ok 58 - M06 recorder workspace build exports generated TypeScript declarations for API consumers
+  ---
+  duration_ms: 12.1729
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m06\\recorder-package.test.mjs:7:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted rejection: recorder build must emit its declared TypeScript types
+    Actual message: "ENOENT: no such file or directory, access 'C:\Users\Vedant\AppData\Local\Temp\agentseal-clean-5d7ce5c\services\recorder\dist\index.d.ts'"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: "ENOENT: no such file or directory, access 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\services\\recorder\\dist\\index.d.ts'"
+  stack: |-
+    async access (node:internal/fs/promises:606:10)
+    async waitForActual (node:assert:565:5)
+    async Function.doesNotReject (node:assert:706:33)
+    async TestContext.<anonymous> (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/tests/m06/recorder-package.test.mjs:10:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  operator: 'doesNotReject'
+  stack: |-
+    async TestContext.<anonymous> (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/tests/m06/recorder-package.test.mjs:10:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\policy\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\tasks\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320206745:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320206745:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320206745:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320206745:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/policy/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m07\\m07-approval-api.test.mjs
+not ok 33 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m07\\m07-approval-api.test.mjs
+  ---
+  duration_ms: 1223.2695
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m07\\m07-approval-api.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\policy\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\tasks\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320206873:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320206873:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320206873:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320206873:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/policy/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m07\\m07-audit-list-api.test.mjs
+not ok 34 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m07\\m07-audit-list-api.test.mjs
+  ---
+  duration_ms: 1401.2608
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m07\\m07-audit-list-api.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\policy\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\tasks\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320206931:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320206931:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320206931:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320206931:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/policy/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m07\\m07-audit-release-api.test.mjs
+not ok 35 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m07\\m07-audit-release-api.test.mjs
+  ---
+  duration_ms: 1396.0124
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m07\\m07-audit-release-api.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: M07-T03 hard policy violations override a high score and block release
+ok 62 - M07-T03 hard policy violations override a high score and block release
+  ---
+  duration_ms: 2.1836
+  type: 'test'
+  ...
+# Subtest: M07-T05 a perfect audit still requires an authorized human decision
+ok 63 - M07-T05 a perfect audit still requires an authorized human decision
+  ---
+  duration_ms: 0.4538
+  type: 'test'
+  ...
+# Subtest: M07-T06 unknown checks or incomplete recorder coverage block approval
+ok 64 - M07-T06 unknown checks or incomplete recorder coverage block approval
+  ---
+  duration_ms: 0.353
+  type: 'test'
+  ...
+# Subtest: M07-T07 signed release binds exact report, base, patch, policy, and tenant
+ok 65 - M07-T07 signed release binds exact report, base, patch, policy, and tenant
+  ---
+  duration_ms: 28.4504
+  type: 'test'
+  ...
+# Subtest: M07-T08/T09 pull rejects unapproved release, traversal, symlinks, and conflicts without changes
+ok 66 - M07-T08/T09 pull rejects unapproved release, traversal, symlinks, and conflicts without changes
+  ---
+  duration_ms: 6.2456
+  type: 'test'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\packages\\cli\\node_modules\\@agentseal\\policy\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\packages\\cli\\src\\safe-pull.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320207017:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320207017:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320207017:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320207017:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/packages/cli/node_modules/@agentseal/policy/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m07\\m07-safe-pull.test.mjs
+not ok 37 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m07\\m07-safe-pull.test.mjs
+  ---
+  duration_ms: 1183.4851
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m07\\m07-safe-pull.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: M07 patch artifact binds modified, added and deleted file content to the final tree digest
+ok 68 - M07 patch artifact binds modified, added and deleted file content to the final tree digest
+  ---
+  duration_ms: 30.211
+  type: 'test'
+  ...
+# Subtest: M07 patch artifact rejects duplicate, traversal, stale-base and unbound file data
+ok 69 - M07 patch artifact rejects duplicate, traversal, stale-base and unbound file data
+  ---
+  duration_ms: 2.7307
+  type: 'test'
+  ...
+# Subtest: M08-T01 verified stablecoin receipt credits only exact configured tenant recipient and network
+ok 70 - M08-T01 verified stablecoin receipt credits only exact configured tenant recipient and network
+  ---
+  duration_ms: 55.3494
+  type: 'test'
+  ...
+# Subtest: M08-T01 wrong network, token, recipient, failed transaction, and invalid amount fail closed
+ok 71 - M08-T01 wrong network, token, recipient, failed transaction, and invalid amount fail closed
+  ---
+  duration_ms: 6.4536
+  type: 'test'
+  ...
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\node_modules\\@agentseal\\policy\\dist\\index.js' imported from C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\apps\\api\\src\\tasks\\routes.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:983:11)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at resolveBase (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320207159:2:3744)
+#     at resolveDirectory (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320207159:2:4243)
+#     at resolveTsPaths (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320207159:2:4984)
+#     at resolve (file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/esm/index.mjs?1796320207159:2:5361)
+#     at nextResolve (node:internal/modules/esm/hooks:748:28)
+#     at Hooks.resolve (node:internal/modules/esm/hooks:240:30) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/Vedant/AppData/Local/Temp/agentseal-clean-5d7ce5c/apps/api/node_modules/@agentseal/policy/dist/index.js'
+# }
+# Node.js v22.18.0
+# Subtest: C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m09\\ens-api.test.mjs
+not ok 40 - C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m09\\ens-api.test.mjs
+  ---
+  duration_ms: 1227.4133
+  type: 'test'
+  location: 'C:\\Users\\Vedant\\AppData\\Local\\Temp\\agentseal-clean-5d7ce5c\\tests\\m09\\ens-api.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: M09-T03/T06 valid service identity verifies dynamic owner address, HTTPS endpoint, and payment records
+ok 73 - M09-T03/T06 valid service identity verifies dynamic owner address, HTTPS endpoint, and payment records
+  ---
+  duration_ms: 3.1398
+  type: 'test'
+  ...
+# Subtest: M09-T05 mismatched signer, invalid endpoint, and missing payment preference stay unverified
+ok 74 - M09-T05 mismatched signer, invalid endpoint, and missing payment preference stay unverified
+  ---
+  duration_ms: 0.4597
+  type: 'test'
+  ...
+# Subtest: M09 resolver refuses unsupported chain and unsafe RPC URL
+ok 75 - M09 resolver refuses unsupported chain and unsafe RPC URL
+  ---
+  duration_ms: 0.6088
+  type: 'test'
+  ...
+# Subtest: M10-T01 operating authorization rejects unknown network, token, recipient, and overspend
+ok 76 - M10-T01 operating authorization rejects unknown network, token, recipient, and overspend
+  ---
+  duration_ms: 2.2044
+  type: 'test'
+  ...
+# Subtest: M10-T02 expired quote and excess slippage fail before broadcast
+ok 77 - M10-T02 expired quote and excess slippage fail before broadcast
+  ---
+  duration_ms: 0.5803
+  type: 'test'
+  ...
+# Subtest: M10-T03 duplicate payment IDs are denied and fallback capital stays outside earned revenue
+ok 78 - M10-T03 duplicate payment IDs are denied and fallback capital stays outside earned revenue
+  ---
+  duration_ms: 1.7025
+  type: 'test'
+  ...
+# Subtest: M11-T05 blank optional DATABASE_HOSTADDR preserves the URL loopback host
+ok 79 - M11-T05 blank optional DATABASE_HOSTADDR preserves the URL loopback host
+  ---
+  duration_ms: 2.2362
+  type: 'test'
+  ...
+# Subtest: M11-T03 browser runners isolate Next build output from a concurrently running local dashboard
+ok 80 - M11-T03 browser runners isolate Next build output from a concurrently running local dashboard
+  ---
+  duration_ms: 7.486
+  type: 'test'
+  ...
+1..80
+# tests 80
+# suites 0
+# pass 54
+# fail 25
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 8181.2527
+ ELIFECYCLE  Test failed. See above for more details.

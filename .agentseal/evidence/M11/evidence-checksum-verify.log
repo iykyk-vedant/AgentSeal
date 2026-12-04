@@ -1,0 +1,7 @@
+PowerShell action: regenerated top-level SHA256SUMS and independently recomputed each listed digest
+Verification commit: 8fe6121
+.agentseal/evidence/M05/SHA256SUMS: 224 files matched
+.agentseal/evidence/M06/SHA256SUMS: 30 files matched
+.agentseal/evidence/M07/SHA256SUMS: 42 files matched
+.agentseal/evidence/M11/SHA256SUMS: 106 files matched, including this verification record (manifest excluded)
+Exit code: 0

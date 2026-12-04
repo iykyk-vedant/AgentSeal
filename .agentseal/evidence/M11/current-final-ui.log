@@ -1,0 +1,65 @@
+
+> agentseal@0.1.0 test:ui D:\Agent_market_Ethglobal
+> pnpm --filter @agentseal/dashboard test:e2e
+
+
+> @agentseal/dashboard@0.1.0 test:e2e D:\Agent_market_Ethglobal\apps\dashboard
+> playwright test
+
+[WebServer] (node:25364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:30888) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 24 tests using 8 workers
+
+(node:18520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30960) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  4 ..\..\tests\ui\m02-acceptance.spec.ts:38:1 › M02-T03 320px shell has no page-level horizontal overflow (3.5s)
+  ok  7 ..\..\tests\ui\m02-acceptance.spec.ts:93:1 › M02-T06 API failure shows persistent retry and no fabricated KPIs (3.5s)
+  ok  2 ..\..\tests\ui\m02-acceptance.spec.ts:20:1 › M02-T02 workspace dialog traps keyboard focus and restores it to the trigger (3.9s)
+  ok  3 ..\..\tests\ui\m02-acceptance.spec.ts:47:1 › M02-T04 shell matches six contracted viewports and saves screenshots (4.6s)
+  ok  8 ..\..\tests\ui\m02-acceptance.spec.ts:121:1 › M02-T09 organization setup submits its selected membership to the validation endpoint (5.1s)
+  ok  1 ..\..\tests\ui\m02-acceptance.spec.ts:14:1 › M02-T01 unauthenticated overview redirects to sign-in without exposing workspace data (5.4s)
+  ok  5 ..\..\tests\ui\m02-acceptance.spec.ts:101:1 › M02-T07 navigation uses real links and marks the current page (6.5s)
+  ok  9 ..\..\tests\ui\m02-acceptance.spec.ts:136:1 › M02-T10 sign-in displays API rejection without claiming authentication (3.2s)
+  ok 12 ..\..\tests\ui\m04-wallet.spec.ts:40:1 › M04 Wallet shows low-balance warning and limits deposits to receipt verification (2.6s)
+  ok 11 ..\..\tests\ui\m04-wallet.spec.ts:21:1 › M04 Wallet shows available, reserved, consumed, verified receipts and a fixture label (3.3s)
+  ok 14 ..\..\tests\ui\m04-wallet.spec.ts:66:1 › M04 overview reads available credits from wallet data (1.8s)
+[WebServer] (node:24824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+  ok 10 ..\..\tests\ui\m03-projects.spec.ts:11:1 › M03 Projects lists API snapshots, creates a project, and gives working local CLI instructions (5.6s)
+  ok 13 ..\..\tests\ui\m04-wallet.spec.ts:52:1 › M04 Wallet is accessible and fits all six contracted viewport sizes (4.4s)
+  ok  6 ..\..\tests\ui\m02-acceptance.spec.ts:70:1 › M02-T05 sign-in, setup, overview, and projects have no serious or critical axe violations (10.1s)
+  ok 17 ..\..\tests\ui\m05-workspace.spec.ts:51:1 › M05-T07 task submission stays disabled when no runner is available (4.8s)
+  ok 16 ..\..\tests\ui\m05-workspace.spec.ts:39:1 › M05-T07 task submission stays disabled when the wallet is empty (5.1s)
+  ok 15 ..\..\tests\ui\m05-workspace.spec.ts:24:1 › M05-T07 task submission stays disabled without an approved project snapshot (5.3s)
+  ok 19 ..\..\tests\ui\m06-evidence.spec.ts:21:1 › M06 Evidence Vault distinguishes empty state and renders verified session metadata without private source (4.7s)
+  ok 21 ..\..\tests\ui\m07-audit-center.spec.ts:43:1 › M07 Approvals excludes blocked 100-point reports and sends exact digests (2.6s)
+  ok 23 ..\..\tests\ui\m08-wallet-deposit.spec.ts:50:1 › M08 failed receipt verification reports no credit and remains retryable (1.9s)
+[WebServer] (node:38272) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+  ok 18 ..\..\tests\ui\m05-workspace.spec.ts:65:1 › M05 workspace stays usable without horizontal overflow at six required viewports (10.3s)
+  ok 20 ..\..\tests\ui\m07-audit-center.spec.ts:23:1 › M07 Audit Center keeps ready and blocked reports usable at six widths with keyboard and axe (9.3s)
+  ok 22 ..\..\tests\ui\m08-wallet-deposit.spec.ts:27:1 › M08 owner can submit a Testnet receipt for read-only verification without starting a transaction (9.3s)
+  ok 24 ..\..\tests\ui\m09-observer-discovery.spec.ts:6:1 › M09 observer discovery shows exact missing ENSIP keys and preserves legacy values as unverified (8.7s)
+
+  24 passed (28.8s)
