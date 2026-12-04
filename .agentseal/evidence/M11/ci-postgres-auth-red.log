@@ -1,0 +1,5 @@
+GitHub Actions run: https://github.com/iykyk-vedant/AgentSeal/actions/runs/47392367745
+Commit: d55f5b6b42254c21509357a48f255e940aeeafc9
+Observed failed step: pnpm test. PostgreSQL service initialization and pnpm db:test:prepare completed successfully.
+M01 integration hooks then failed with: SASL: SCRAM-SERVER-FIRST-MESSAGE: client password must be a string.
+Cause: loopback test helper connection strings omit a password, while the PostgreSQL service requires SCRAM password authentication. This summary contains no .env values or credentials.
