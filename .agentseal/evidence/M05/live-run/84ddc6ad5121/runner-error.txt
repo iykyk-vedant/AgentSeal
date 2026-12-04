@@ -1,0 +1,1 @@
+The VM did not emit its bootstrap-ready serial signal within four minutes.

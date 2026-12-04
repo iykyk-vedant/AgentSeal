@@ -1,0 +1,8 @@
+Running as unit: agentseal-m05-task.service
+server listening on http://127.0.0.1:49375
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 20.090s
+CPU time consumed: 8.003s
+Memory peak: 1.7M
+Memory swap peak: 0B

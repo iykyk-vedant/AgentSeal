@@ -1,0 +1,14 @@
+{
+  "changedFiles": [
+    "sample.py"
+  ],
+  "before": {
+    "sample.py": "eacf69c73a4b7bab39cb0ca02348d8ae16d2856080756da28edfa6da8c80ee66",
+    "smoke_test.py": "03481a56daf9beb1a49e467a3e3ccd654ea68771567825a9745662410dc8a94c"
+  },
+  "after": {
+    "sample.py": "99b7629f79986d5e61929a57fc5c850818ff28140ea09186de0040b5237862c0",
+    "smoke_test.py": "03481a56daf9beb1a49e467a3e3ccd654ea68771567825a9745662410dc8a94c"
+  },
+  "artifactDigest": "eb3bcf62840ff2340c6559359261f8deeef8ab67b00406c852593f9860aa69ba"
+}

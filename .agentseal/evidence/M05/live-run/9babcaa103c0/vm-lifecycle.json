@@ -1,0 +1,21 @@
+{
+  "projectId": "basebugbunty",
+  "zone": "us-central1-a",
+  "name": "agentseal-m05-9babcaa103c0",
+  "machineType": "e2-standard-2",
+  "vcpu": 2,
+  "memoryGiB": 8,
+  "diskSizeGiB": 20,
+  "diskType": "pd-standard",
+  "imageFamily": "ubuntu-2404-lts-amd64",
+  "serviceAccountAttached": false,
+  "gpu": false,
+  "createdAt": "2026-12-03T12:57:51.450Z",
+  "stoppedAt": "2026-12-03T13:01:29.770Z",
+  "runtimeMinutes": 4,
+  "egressAllowanceGiB": 1,
+  "estimatedCostUsd": 0.2349,
+  "cleanupErrors": [
+    "Evidence retention failed checksum verification before cleanup."
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "task_id": "85ed9f2f-4bac-406e-8992-73c21cb6acd3",
+  "prompt": "Implement is_even(value) so it returns true for every even integer, including zero and negative values. Do not change smoke_test.py. Use the provided tests to verify the change.",
+  "prompt_sha256": "9c103dfff959cd3d564a1b3dfa2ee35b803a8bc6ea2130a8b2ee1308157c257f",
+  "run_id": "c82abfb7-a468-44f9-ac88-b0d1f3af9825",
+  "status": "FAILED",
+  "result": {
+    "error": "OpenCode output did not confirm a final response, completed tool call, and normal session completion.",
+    "exitCode": 1
+  },
+  "events": [
+    {
+      "sequence": 1,
+      "eventType": "status",
+      "payload": {
+        "status": "RUNNING"
+      }
+    },
+    {
+      "sequence": 2,
+      "eventType": "status",
+      "payload": {
+        "vm": {
+          "zone": "us-central1-a",
+          "diskSizeGiB": 20,
+          "imageFamily": "ubuntu-2404-lts-amd64",
+          "machineType": "e2-standard-2"
+        },
+        "status": "STARTING"
+      }
+    },
+    {
+      "sequence": 3,
+      "eventType": "status",
+      "payload": {
+        "agent": {
+          "name": "OpenCode",
+          "model": "opencode/deepseek-v4.1-flash-free",
+          "version": "2.4.3"
+        },
+        "status": "RUNNING"
+      }
+    },
+    {
+      "sequence": 4,
+      "eventType": "agent_output",
+      "payload": {
+        "text": ""
+      }
+    },
+    {
+      "sequence": 5,
+      "eventType": "error",
+      "payload": {
+        "message": "OpenCode output did not confirm a final response, completed tool call, and normal session completion."
+      }
+    }
+  ]
+}\n

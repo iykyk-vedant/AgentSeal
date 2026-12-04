@@ -1,0 +1,10 @@
+Updated `sample.py`:
+
+```python
+def is_even(value):
+    return value % 2 == 0
+```
+
+The original returned `bool(value % 2)`, which was inverted (true for odd numbers). The new version correctly returns `True` for zero, positive evens, and negative evens.
+
+`smoke_test.py` was not modified. It passes, and additional checks for `0`, `±2`, `±4`, `±100` (even) and `±1`, `±3`, `±99` (odd) all passed.

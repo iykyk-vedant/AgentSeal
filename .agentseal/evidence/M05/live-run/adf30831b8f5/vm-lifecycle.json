@@ -1,0 +1,19 @@
+{
+  "projectId": "basebugbunty",
+  "zone": "us-central1-a",
+  "name": "agentseal-m05-adf30831b8f5",
+  "machineType": "e2-standard-2",
+  "vcpu": 2,
+  "memoryGiB": 8,
+  "diskSizeGiB": 20,
+  "diskType": "pd-standard",
+  "imageFamily": "ubuntu-2404-lts-amd64",
+  "serviceAccountAttached": false,
+  "gpu": false,
+  "createdAt": "2026-12-04T13:42:16.723Z",
+  "stoppedAt": "2026-12-04T13:51:43.405Z",
+  "runtimeMinutes": 10,
+  "egressAllowanceGiB": 1,
+  "estimatedCostUsd": 0.2422,
+  "cleanupErrors": []
+}

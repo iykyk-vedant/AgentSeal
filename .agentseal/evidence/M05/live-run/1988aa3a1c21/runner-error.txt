@@ -1,0 +1,1 @@
+OpenCode output did not confirm a final response, completed tool call, and normal session completion.

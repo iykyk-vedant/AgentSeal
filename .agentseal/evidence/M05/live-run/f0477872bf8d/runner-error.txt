@@ -1,0 +1,5 @@
+ssh failed (exit 2): ERROR: (gcloud.compute.ssh) unrecognized arguments: 5tmDlNofllly9dZWpXnvvCCs2Ia8i1tDSzUBCCqPl3I 
+
+To search the help text of gcloud commands, run:
+  gcloud help -- SEARCH_TERMS
+

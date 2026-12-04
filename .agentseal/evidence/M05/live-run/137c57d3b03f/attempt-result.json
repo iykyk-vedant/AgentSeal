@@ -1,0 +1,40 @@
+{
+  "runId": "137c57d3b03f",
+  "projectId": "basebugbunty",
+  "zone": "us-central1-a",
+  "authorizationCapUsd": 0.5,
+  "authorizationRuntimeMinutes": 75,
+  "configuredMachine": "e2-standard-2",
+  "cpu": 2,
+  "memoryGiB": 8,
+  "bootDisk": "20 GiB pd-standard",
+  "ubuntuImage": "ubuntu-2404-lts-amd64",
+  "gpu": false,
+  "serviceAccountAttached": false,
+  "outcome": "FAILED_BEFORE_OPENCODE_EXECUTION",
+  "runnerError": "The VM host egress firewall scope is invalid.",
+  "failingCondition": "The runner passed lowercase runId in chain ASL${runId}, while the host firewall validator required uppercase only.",
+  "m05": {
+    "T01": "NOT_REACHED",
+    "T02": "NOT_REACHED",
+    "T03": "NOT_REACHED"
+  },
+  "m06": {
+    "encryptedRawEvidence": "NOT_CREATED",
+    "hederaTopic": "0.0.11717278",
+    "recorderHcsCommitments": "NONE_FOR_THIS_SESSION",
+    "auditdCapture": "NOT_REACHED"
+  },
+  "vmRuntimeMinutes": 5,
+  "conservativeRunCostEstimateUsd": 0.2361,
+  "actualPostedCost": "Not yet available",
+  "cleanup": {
+    "runnerCleanupChecksumVerified": true,
+    "bootDisk": "absent",
+    "snapshots": "none for run",
+    "firewallRules": "none for run",
+    "cleanupErrors": "None",
+    "vm": "absent"
+  },
+  "liveHashscanOrMirrorReferences": []
+}

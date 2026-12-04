@@ -1,0 +1,27 @@
+TAP version 13
+# Subtest: VM host firewall accepts the runner-generated lowercase hexadecimal chain suffix
+not ok 1 - VM host firewall accepts the runner-generated lowercase hexadecimal chain suffix
+  ---
+  duration_ms: 1.0693
+  type: 'test'
+  location: 'D:\\Agent_market_Ethglobal\\tests\\m05\\gcp-runner-policy.test.mjs:198:1'
+  failureType: 'testCodeFailure'
+  error: 'The VM host egress firewall scope is invalid.'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    buildHostFirewallCommand (D:\Agent_market_Ethglobal\apps\api\src\tasks\gcp-runner.ts:402:111)
+    TestContext.<anonymous> (D:\Agent_market_Ethglobal\tests\m05\gcp-runner-policy.test.mjs:199:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 270.0303

@@ -1,0 +1,13 @@
+{
+  "byteSize": 221889,
+  "lineCount": 771,
+  "lostBefore": 0,
+  "lostAfter": 0,
+  "failure": "Linux Audit evidence export failed (ausearch exit 3221225477).",
+  "ausearchExitCode": 3221225477,
+  "auditdConfiguration": {
+    "maxLogFileMiB": 8,
+    "numLogs": 5,
+    "maxLogFileAction": "ROTATE"
+  }
+}

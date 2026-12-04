@@ -1,0 +1,11 @@
+{
+  "configuration": {
+    "maxLogFileMiB": 8,
+    "numLogs": 5,
+    "maxLogFileAction": "ROTATE"
+  },
+  "status": {
+    "enabled": 1,
+    "lost": 0
+  }
+}

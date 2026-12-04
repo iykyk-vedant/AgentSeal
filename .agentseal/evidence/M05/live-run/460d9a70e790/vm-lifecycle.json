@@ -1,0 +1,21 @@
+{
+  "projectId": "basebugbunty",
+  "zone": "us-central1-a",
+  "name": "agentseal-m05-460d9a70e790",
+  "machineType": "e2-standard-2",
+  "vcpu": 2,
+  "memoryGiB": 8,
+  "diskSizeGiB": 20,
+  "diskType": "pd-standard",
+  "imageFamily": "ubuntu-2404-lts-amd64",
+  "serviceAccountAttached": false,
+  "gpu": false,
+  "createdAt": "2026-12-03T13:04:25.127Z",
+  "stoppedAt": "2026-12-03T13:07:17.367Z",
+  "runtimeMinutes": 3,
+  "egressAllowanceGiB": 1,
+  "estimatedCostUsd": 0.2337,
+  "cleanupErrors": [
+    "instances failed (exit 1): Deleted [https://www.googleapis.com/compute/v1/projects/basebugbunty/zones/us-central1-a/instances/agentseal-m05-460d9a70e790].\r\n"
+  ]
+}

@@ -1,0 +1,2 @@
+instances failed (exit 1): Deleted [https://www.googleapis.com/compute/v1/projects/basebugbunty/zones/us-central1-a/instances/agentseal-m05-460d9a70e790].
+

@@ -1,0 +1,7 @@
+--- a/sample.py
++++ b/sample.py
+@@ -1,2 +1,2 @@
+-def is_even(value):
+-    return bool(value % 2)
++def is_even(value):
++    return value % 2 == 0

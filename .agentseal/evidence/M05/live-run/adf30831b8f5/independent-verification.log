@@ -1,0 +1,9 @@
+M05-T02 PASS: protected host path and host socket are inaccessible
+independent smoke checks passed
+Running as unit: agentseal-m05-verifier.service
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 117ms
+CPU time consumed: 97ms
+Memory peak: 1.5M
+Memory swap peak: 0B
