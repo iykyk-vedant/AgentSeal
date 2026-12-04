@@ -1,0 +1,794 @@
+
+> agentseal@0.1.0 test D:\Agent_market_Ethglobal
+> pnpm --filter @agentseal/policy build && pnpm --filter @agentseal/recorder build && pnpm --filter @agentseal/billing build && node scripts/run-tests.mjs
+
+
+> @agentseal/policy@0.1.0 build D:\Agent_market_Ethglobal\packages\policy
+> tsc -p tsconfig.json
+
+
+> @agentseal/recorder@0.1.0 build D:\Agent_market_Ethglobal\services\recorder
+> tsc -p tsconfig.json
+
+
+> @agentseal/billing@0.1.0 build D:\Agent_market_Ethglobal\packages\billing
+> tsc -p tsconfig.json
+
+TAP version 13
+# Subtest: M00-T04 secret scanner rejects a synthetic credential fixture
+ok 1 - M00-T04 secret scanner rejects a synthetic credential fixture
+  ---
+  duration_ms: 201.291
+  type: 'test'
+  ...
+# Subtest: M00-T04 Neon smoke evidence keeps its deliberately fake password out of static assignment patterns
+ok 2 - M00-T04 Neon smoke evidence keeps its deliberately fake password out of static assignment patterns
+  ---
+  duration_ms: 179.4794
+  type: 'test'
+  ...
+# Subtest: secret scan skips generated isolated Next output
+ok 3 - secret scan skips generated isolated Next output
+  ---
+  duration_ms: 197.7221
+  type: 'test'
+  ...
+# Subtest: M00-T05 CI installs the pinned pnpm before setup-node resolves its cache
+ok 4 - M00-T05 CI installs the pinned pnpm before setup-node resolves its cache
+  ---
+  duration_ms: 9.4619
+  type: 'test'
+  ...
+# Subtest: M01 database configuration requires TLS for remote Postgres and retains Neon hostname verification
+ok 5 - M01 database configuration requires TLS for remote Postgres and retains Neon hostname verification
+  ---
+  duration_ms: 170.2478
+  type: 'test'
+  ...
+# Subtest: M01 authentication rejects missing and unknown bearer sessions
+ok 6 - M01 authentication rejects missing and unknown bearer sessions
+  ---
+  duration_ms: 88.3429
+  type: 'test'
+  ...
+# Subtest: M01 authentication issues an opaque session for a valid password and revokes it on logout
+ok 7 - M01 authentication issues an opaque session for a valid password and revokes it on logout
+  ---
+  duration_ms: 355.178
+  type: 'test'
+  ...
+# Subtest: M01-T01 tenant A cannot read or write tenant B projects and tasks
+ok 8 - M01-T01 tenant A cannot read or write tenant B projects and tasks
+  ---
+  duration_ms: 412.2655
+  type: 'test'
+  ...
+# Subtest: M01-T02 developer without reviewer membership cannot approve
+ok 9 - M01-T02 developer without reviewer membership cannot approve
+  ---
+  duration_ms: 301.5428
+  type: 'test'
+  ...
+# Subtest: M01-T03 RUNNING to APPROVED transition is rejected
+ok 10 - M01-T03 RUNNING to APPROVED transition is rejected
+  ---
+  duration_ms: 314.4993
+  type: 'test'
+  ...
+# Subtest: M01-T04 repeated idempotency key and request returns the same task ID
+ok 11 - M01-T04 repeated idempotency key and request returns the same task ID
+  ---
+  duration_ms: 405.4229
+  type: 'test'
+  ...
+# Subtest: M01-T05 rejects invalid prompts and preserves a valid original prompt
+ok 12 - M01-T05 rejects invalid prompts and preserves a valid original prompt
+  ---
+  duration_ms: 475.3558
+  type: 'test'
+  ...
+# Subtest: M01-T06 concurrent expected-state transitions admit exactly one winner
+ok 13 - M01-T06 concurrent expected-state transitions admit exactly one winner
+  ---
+  duration_ms: 316.388
+  type: 'test'
+  ...
+# Subtest: M01-T07 explicit reviewer grant is recognized but incomplete audits still block approval
+ok 14 - M01-T07 explicit reviewer grant is recognized but incomplete audits still block approval
+  ---
+  duration_ms: 387.7805
+  type: 'test'
+  ...
+# Subtest: M02 clean checkout accepts unchanged migrations with Windows CRLF checkout
+ok 15 - M02 clean checkout accepts unchanged migrations with Windows CRLF checkout
+  ---
+  duration_ms: 175.4875
+  type: 'test'
+  ...
+# Subtest: M02-T08 project overview lists only authenticated tenant projects
+ok 16 - M02-T08 project overview lists only authenticated tenant projects
+  ---
+  duration_ms: 310.4735
+  type: 'test'
+  ...
+# Subtest: M02-T11 a signed-in user can revoke their session before selecting a tenant
+ok 17 - M02-T11 a signed-in user can revoke their session before selecting a tenant
+  ---
+  duration_ms: 290.3301
+  type: 'test'
+  ...
+# Subtest: M03 API dev, migration and fixture commands load the ignored local .env file
+ok 18 - M03 API dev, migration and fixture commands load the ignored local .env file
+  ---
+  duration_ms: 2.511
+  type: 'test'
+  ...
+# Subtest: M03-T05/T07 real CLI logs in, connects, pushes and reports a snapshot without changing local files
+ok 19 - M03-T05/T07 real CLI logs in, connects, pushes and reports a snapshot without changing local files
+  ---
+  duration_ms: 4220.452
+  type: 'test'
+  ...
+# Subtest: M03-T03 API rejects traversal paths in a snapshot manifest
+ok 20 - M03-T03 API rejects traversal paths in a snapshot manifest
+  ---
+  duration_ms: 422.9392
+  type: 'test'
+  ...
+# Subtest: M03-T04 API rejects a snapshot whose digest does not match its manifest
+ok 21 - M03-T04 API rejects a snapshot whose digest does not match its manifest
+  ---
+  duration_ms: 160.4802
+  type: 'test'
+  ...
+# Subtest: M03-T05 uploads and downloads an immutable snapshot with verified manifest and bytes
+ok 22 - M03-T05 uploads and downloads an immutable snapshot with verified manifest and bytes
+  ---
+  duration_ms: 233.7358
+  type: 'test'
+  ...
+# Subtest: M03-T06 project-scoped token cannot read another tenant project snapshot
+ok 23 - M03-T06 project-scoped token cannot read another tenant project snapshot
+  ---
+  duration_ms: 437.8261
+  type: 'test'
+  ...
+# Subtest: M03-T01 pairing codes are short-lived and single-use
+ok 24 - M03-T01 pairing codes are short-lived and single-use
+  ---
+  duration_ms: 339.6521
+  type: 'test'
+  ...
+# Subtest: M03-T02 snapshot manifest lists included files and excludes secret contents explicitly
+ok 25 - M03-T02 snapshot manifest lists included files and excludes secret contents explicitly
+  ---
+  duration_ms: 88.5537
+  type: 'test'
+  ...
+# Subtest: M03-T03 snapshot refuses a symlink that escapes the selected project root
+ok 26 - M03-T03 snapshot refuses a symlink that escapes the selected project root
+  ---
+  duration_ms: 21.1095
+  type: 'test'
+  ...
+# Subtest: M03-T05 snapshot bytes are encrypted at rest and authenticated on read
+ok 27 - M03-T05 snapshot bytes are encrypted at rest and authenticated on read
+  ---
+  duration_ms: 46.6796
+  type: 'test'
+  ...
+# Subtest: M04-T01 duplicate verified receipt credits a customer exactly once
+ok 28 - M04-T01 duplicate verified receipt credits a customer exactly once
+  ---
+  duration_ms: 748.9571
+  type: 'test'
+  ...
+# Subtest: M04-T01 live deposit endpoint fails closed when no provider verifier is configured
+ok 29 - M04-T01 live deposit endpoint fails closed when no provider verifier is configured
+  ---
+  duration_ms: 152.6456
+  type: 'test'
+  ...
+# Subtest: M04-T02 concurrent reservations cannot exceed a customer credit balance
+ok 30 - M04-T02 concurrent reservations cannot exceed a customer credit balance
+  ---
+  duration_ms: 783.392
+  type: 'test'
+  ...
+# Subtest: M04-T03 insufficient credits deny admission before task or queue event creation
+ok 31 - M04-T03 insufficient credits deny admission before task or queue event creation
+  ---
+  duration_ms: 248.5967
+  type: 'test'
+  ...
+# Subtest: M04-T09 daily task spending limit is enforced atomically
+ok 32 - M04-T09 daily task spending limit is enforced atomically
+  ---
+  duration_ms: 1441.1176
+  type: 'test'
+  ...
+# Subtest: M04-T04 settlement retry does not double-charge a reservation
+ok 33 - M04-T04 settlement retry does not double-charge a reservation
+  ---
+  duration_ms: 935.497
+  type: 'test'
+  ...
+# Subtest: M04-T05 75 minutes plus closeout charge 35 cents and leave 8 dollars 45 cents
+ok 34 - M04-T05 75 minutes plus closeout charge 35 cents and leave 8 dollars 45 cents
+  ---
+  duration_ms: 601.7878
+  type: 'test'
+  ...
+# Subtest: M04-T06 completed monitoring settles before review and waiting for approval adds no charge
+ok 35 - M04-T06 completed monitoring settles before review and waiting for approval adds no charge
+  ---
+  duration_ms: 229.697
+  type: 'test'
+  ...
+# Subtest: M04-T07 cancelled work charges measured time and shutdown while releasing unused reservation
+ok 36 - M04-T07 cancelled work charges measured time and shutdown while releasing unused reservation
+  ---
+  duration_ms: 182.1294
+  type: 'test'
+  ...
+# Subtest: M04-T08 customer liability remains distinct from revenue and temporary reservations
+ok 37 - M04-T08 customer liability remains distinct from revenue and temporary reservations
+  ---
+  duration_ms: 164.3901
+  type: 'test'
+  ...
+# Subtest: M04 billing workspace build emits declarations for every exported TypeScript entrypoint
+ok 38 - M04 billing workspace build emits declarations for every exported TypeScript entrypoint
+  ---
+  duration_ms: 2.3351
+  type: 'test'
+  ...
+# Subtest: GCP smoke configuration is pinned to the owner-authorized project, instance, disk, OS, runtime, and spend cap
+ok 39 - GCP smoke configuration is pinned to the owner-authorized project, instance, disk, OS, runtime, and spend cap
+  ---
+  duration_ms: 3.4991
+  type: 'test'
+  ...
+# Subtest: bounded retry estimates under the remaining budget and powers off before the 15-minute VM ceiling
+ok 40 - bounded retry estimates under the remaining budget and powers off before the 15-minute VM ceiling
+  ---
+  duration_ms: 22.9063
+  type: 'test'
+  ...
+# Subtest: VM bootstrap creates host UID 10001 primary GID 10001 before systemd runs isolated jobs
+ok 41 - VM bootstrap creates host UID 10001 primary GID 10001 before systemd runs isolated jobs
+  ---
+  duration_ms: 0.9377
+  type: 'test'
+  ...
+# Subtest: agent sandbox runs under a dedicated unprivileged host UID with root mapped only inside isolated namespaces
+ok 42 - agent sandbox runs under a dedicated unprivileged host UID with root mapped only inside isolated namespaces
+  ---
+  duration_ms: 1.8166
+  type: 'test'
+  ...
+# Subtest: sandbox identity files are minimal and bind read-only system lookup configuration
+ok 43 - sandbox identity files are minimal and bind read-only system lookup configuration
+  ---
+  duration_ms: 5.8048
+  type: 'test'
+  ...
+# Subtest: M06 runner partitions audit events around already-buffered heartbeats without exceeding 1,000 per batch
+ok 44 - M06 runner partitions audit events around already-buffered heartbeats without exceeding 1,000 per batch
+  ---
+  duration_ms: 0.7671
+  type: 'test'
+  ...
+# Subtest: M05-T02 trusted verifier checks a real host dummy path and Docker socket are not reachable in bwrap
+ok 45 - M05-T02 trusted verifier checks a real host dummy path and Docker socket are not reachable in bwrap
+  ---
+  duration_ms: 0.6808
+  type: 'test'
+  ...
+# Subtest: M05-T03 timeout probe starts a child inside AppArmor+bwrap and verifies the whole process tree is stopped
+ok 46 - M05-T03 timeout probe starts a child inside AppArmor+bwrap and verifies the whole process tree is stopped
+  ---
+  duration_ms: 0.514
+  type: 'test'
+  ...
+# Subtest: M05-T03 timeout verifier checks the private probe directory as root and explains failures
+ok 47 - M05-T03 timeout verifier checks the private probe directory as root and explains failures
+  ---
+  duration_ms: 0.5808
+  type: 'test'
+  ...
+# Subtest: generated remote Bash scripts pass bash -n before any VM is booted
+ok 48 - generated remote Bash scripts pass bash -n before any VM is booted
+  ---
+  duration_ms: 1745.9592
+  type: 'test'
+  ...
+# Subtest: M05-T03 timeout-verifier SSH command has enough time for Windows IAP and Plink completion
+ok 49 - M05-T03 timeout-verifier SSH command has enough time for Windows IAP and Plink completion
+  ---
+  duration_ms: 3.9308
+  type: 'test'
+  ...
+# Subtest: M06 audit preflight rejects unsafe rotation settings and missing or lost kernel events
+ok 50 - M06 audit preflight rejects unsafe rotation settings and missing or lost kernel events
+  ---
+  duration_ms: 5.842
+  type: 'test'
+  ...
+# Subtest: M06 raw audit diagnostics retain byte and line counts without raw private records
+ok 51 - M06 raw audit diagnostics retain byte and line counts without raw private records
+  ---
+  duration_ms: 32.9034
+  type: 'test'
+  ...
+# Subtest: M06 runner checks auditd configuration and kernel losses before exporting raw records
+ok 52 - M06 runner checks auditd configuration and kernel losses before exporting raw records
+  ---
+  duration_ms: 3.1588
+  type: 'test'
+  ...
+# Subtest: timeout probe launch allows Windows IAP and Plink to finish
+ok 53 - timeout probe launch allows Windows IAP and Plink to finish
+  ---
+  duration_ms: 2.8458
+  type: 'test'
+  ...
+# Subtest: raw audit export allows Windows IAP and Plink to finish
+ok 54 - raw audit export allows Windows IAP and Plink to finish
+  ---
+  duration_ms: 2.496
+  type: 'test'
+  ...
+# Subtest: post-verifier host probe cleanup allows Windows IAP and Plink to finish
+ok 55 - post-verifier host probe cleanup allows Windows IAP and Plink to finish
+  ---
+  duration_ms: 1.8517
+  type: 'test'
+  ...
+# Subtest: disposable VM cleanup explicitly stops the authorized instance before deletion
+ok 56 - disposable VM cleanup explicitly stops the authorized instance before deletion
+  ---
+  duration_ms: 1.0566
+  type: 'test'
+  ...
+# Subtest: OpenCode stdout and stderr are both retained and failures include stderr diagnostics
+ok 57 - OpenCode stdout and stderr are both retained and failures include stderr diagnostics
+  ---
+  duration_ms: 22.8799
+  type: 'test'
+  ...
+# Subtest: VM-side OpenCode provider DNS output retains every A record and excludes metadata or invalid answers
+ok 58 - VM-side OpenCode provider DNS output retains every A record and excludes metadata or invalid answers
+  ---
+  duration_ms: 7.2115
+  type: 'test'
+  ...
+# Subtest: cancellation SSH command pins the VM host key on Windows
+ok 59 - cancellation SSH command pins the VM host key on Windows
+  ---
+  duration_ms: 5.1592
+  type: 'test'
+  ...
+# Subtest: trusted verifier maps root inside namespaces while remaining UID 10001 on the host
+ok 60 - trusted verifier maps root inside namespaces while remaining UID 10001 on the host
+  ---
+  duration_ms: 12.252
+  type: 'test'
+  ...
+# Subtest: VM staging uploads the archived snapshot, immutable prompt, and trusted verifier to their required paths
+ok 61 - VM staging uploads the archived snapshot, immutable prompt, and trusted verifier to their required paths
+  ---
+  duration_ms: 14.8414
+  type: 'test'
+  ...
+# Subtest: cloud firewall denies all egress except the OpenCode model endpoint and blocks public SSH
+ok 62 - cloud firewall denies all egress except the OpenCode model endpoint and blocks public SSH
+  ---
+  duration_ms: 2.8794
+  type: 'test'
+  ...
+# Subtest: VM host firewall keeps every provider A record reachable, permits only loopback local RPC, and denies metadata and all other egress
+ok 63 - VM host firewall keeps every provider A record reachable, permits only loopback local RPC, and denies metadata and all other egress
+  ---
+  duration_ms: 1.1858
+  type: 'test'
+  ...
+# Subtest: VM host firewall accepts the runner-generated lowercase hexadecimal chain suffix
+ok 64 - VM host firewall accepts the runner-generated lowercase hexadecimal chain suffix
+  ---
+  duration_ms: 0.4345
+  type: 'test'
+  ...
+# Subtest: staged paths reject traversal, credentials, sockets, and protected host paths
+ok 65 - staged paths reject traversal, credentials, sockets, and protected host paths
+  ---
+  duration_ms: 1.934
+  type: 'test'
+  ...
+# Subtest: before and after file content produces a deterministic reviewable unified diff
+ok 66 - before and after file content produces a deterministic reviewable unified diff
+  ---
+  duration_ms: 0.5684
+  type: 'test'
+  ...
+# Subtest: Node bootstrap verifies the downloaded archive filename against the upstream checksum manifest
+ok 67 - Node bootstrap verifies the downloaded archive filename against the upstream checksum manifest
+  ---
+  duration_ms: 0.7417
+  type: 'test'
+  ...
+# Subtest: an empty pre-cleanup evidence directory verifies as an empty manifest
+ok 68 - an empty pre-cleanup evidence directory verifies as an empty manifest
+  ---
+  duration_ms: 17.3201
+  type: 'test'
+  ...
+# Subtest: delete response is verified by inventory when gcloud reports nonzero after deleting the resource
+ok 69 - delete response is verified by inventory when gcloud reports nonzero after deleting the resource
+  ---
+  duration_ms: 0.5206
+  type: 'test'
+  ...
+# Subtest: bootstrap readiness is confirmed from a host-visible serial signal before SSH connects
+ok 70 - bootstrap readiness is confirmed from a host-visible serial signal before SSH connects
+  ---
+  duration_ms: 0.2229
+  type: 'test'
+  ...
+# Subtest: IAP transport pins the SSH host key fingerprint emitted by the VM bootstrap
+ok 71 - IAP transport pins the SSH host key fingerprint emitted by the VM bootstrap
+  ---
+  duration_ms: 0.8663
+  type: 'test'
+  ...
+# Subtest: M05-T01 live dashboard prompt completes a real GCP OpenCode run with changed file and independent verification
+ok 72 - M05-T01 live dashboard prompt completes a real GCP OpenCode run with changed file and independent verification # SKIP
+  ---
+  duration_ms: 128.6624
+  type: 'test'
+  ...
+# Subtest: M05-T01 task run uses a stored snapshot, captures the agent result, and freezes without authorizing release
+ok 73 - M05-T01 task run uses a stored snapshot, captures the agent result, and freezes without authorizing release
+  ---
+  duration_ms: 592.0684
+  type: 'test'
+  ...
+# Subtest: M05-T05 a second active run for a project is rejected without a duplicate VM launch
+ok 74 - M05-T05 a second active run for a project is rejected without a duplicate VM launch
+  ---
+  duration_ms: 344.2627
+  type: 'test'
+  ...
+# Subtest: M05-T06 the original prompt and digest are visible in RUNNING state before the runner receives control
+ok 75 - M05-T06 the original prompt and digest are visible in RUNNING state before the runner receives control
+  ---
+  duration_ms: 156.9523
+  type: 'test'
+  ...
+# Subtest: M05-T07 an unavailable runner and missing snapshot both fail closed
+ok 76 - M05-T07 an unavailable runner and missing snapshot both fail closed
+  ---
+  duration_ms: 202.9123
+  type: 'test'
+  ...
+# Subtest: M05-T04 a reconnect cursor receives only later run events and the terminal status
+ok 77 - M05-T04 a reconnect cursor receives only later run events and the terminal status
+  ---
+  duration_ms: 1166.8116
+  type: 'test'
+  ...
+# Subtest: an authorized cancellation confirms a terminal stop and prevents a late success from freezing the task
+ok 78 - an authorized cancellation confirms a terminal stop and prevents a late success from freezing the task
+  ---
+  duration_ms: 139.4059
+  type: 'test'
+  ...
+# Subtest: M06-T01 Linux Audit parser recognizes scoped exec, file deletion, rename, and network events only
+ok 79 - M06-T01 Linux Audit parser recognizes scoped exec, file deletion, rename, and network events only
+  ---
+  duration_ms: 5.6857
+  type: 'test'
+  ...
+# Subtest: M06-T01 Linux Audit install and cleanup commands target only the job-specific recorder rules
+ok 80 - M06-T01 Linux Audit install and cleanup commands target only the job-specific recorder rules
+  ---
+  duration_ms: 1.8969
+  type: 'test'
+  ...
+# Subtest: M06-T01 read-only open does not masquerade as a file write when its mode argument is nonzero
+ok 81 - M06-T01 read-only open does not masquerade as a file write when its mode argument is nonzero
+  ---
+  duration_ms: 1.1995
+  type: 'test'
+  ...
+# Subtest: M06-T01 recorded Linux Audit cgroup scope is trusted when a short-lived pid has already exited
+ok 82 - M06-T01 recorded Linux Audit cgroup scope is trusted when a short-lived pid has already exited
+  ---
+  duration_ms: 0.4235
+  type: 'test'
+  ...
+# Subtest: M06-T05 partial Linux Audit setup removes only rules installed by this recorder
+ok 83 - M06-T05 partial Linux Audit setup removes only rules installed by this recorder
+  ---
+  duration_ms: 0.988
+  type: 'test'
+  ...
+# Subtest: M06-T07 authorized HCS submission is confirmed by the selected network Mirror Node
+ok 84 - M06-T07 authorized HCS submission is confirmed by the selected network Mirror Node # SKIP
+  ---
+  duration_ms: 1.8597
+  type: 'test'
+  ...
+# Subtest: M06-T09 unauthenticated callers cannot list recorder evidence
+ok 85 - M06-T09 unauthenticated callers cannot list recorder evidence
+  ---
+  duration_ms: 200.9907
+  type: 'test'
+  ...
+# Subtest: M06-T09 evidence API exposes tenant-scoped recorder status without raw event payloads
+ok 86 - M06-T09 evidence API exposes tenant-scoped recorder status without raw event payloads
+  ---
+  duration_ms: 153.9289
+  type: 'test'
+  ...
+# Subtest: M06-T09 trusted recorder batch ingestion verifies signatures, hides raw fields, deduplicates, and isolates tenants
+ok 87 - M06-T09 trusted recorder batch ingestion verifies signatures, hides raw fields, deduplicates, and isolates tenants
+  ---
+  duration_ms: 456.4366
+  type: 'test'
+  ...
+# Subtest: M06-T01 host recorder retains correlated process and file events with contiguous signed sequence
+ok 88 - M06-T01 host recorder retains correlated process and file events with contiguous signed sequence
+  ---
+  duration_ms: 19.4279
+  type: 'test'
+  ...
+# Subtest: M06-T02 deleting the local trace does not remove encrypted evidence retained by the vault
+ok 89 - M06-T02 deleting the local trace does not remove encrypted evidence retained by the vault
+  ---
+  duration_ms: 105.2717
+  type: 'test'
+  ...
+# Subtest: M06-T02 raw audit source is encrypted, digest-bound, idempotent, and tenant-scoped in the evidence vault
+ok 90 - M06-T02 raw audit source is encrypted, digest-bound, idempotent, and tenant-scoped in the evidence vault
+  ---
+  duration_ms: 142.2989
+  type: 'test'
+  ...
+# Subtest: M06-T03 tampering with a retained signed batch fails signature and digest verification
+ok 91 - M06-T03 tampering with a retained signed batch fails signature and digest verification
+  ---
+  duration_ms: 78.5914
+  type: 'test'
+  ...
+# Subtest: M06-T04 a missing event sequence is reported as an evidence gap
+ok 92 - M06-T04 a missing event sequence is reported as an evidence gap
+  ---
+  duration_ms: 8.0609
+  type: 'test'
+  ...
+# Subtest: M06-T05 stale heartbeat or dropped records stop the job and block release
+ok 93 - M06-T05 stale heartbeat or dropped records stop the job and block release
+  ---
+  duration_ms: 0.5334
+  type: 'test'
+  ...
+# Subtest: M06-T05 recorder watchdog invokes the supervisor stop callback once and stays fail-closed
+ok 94 - M06-T05 recorder watchdog invokes the supervisor stop callback once and stays fail-closed
+  ---
+  duration_ms: 0.7028
+  type: 'test'
+  ...
+# Subtest: M06-T06 retrying the same batch persists one idempotent evidence object
+ok 95 - M06-T06 retrying the same batch persists one idempotent evidence object
+  ---
+  duration_ms: 114.6713
+  type: 'test'
+  ...
+# Subtest: M06 recorder flushes bounded batches with continuous event and batch chains beyond 1,000 events
+ok 96 - M06 recorder flushes bounded batches with continuous event and batch chains beyond 1,000 events
+  ---
+  duration_ms: 600.1841
+  type: 'test'
+  ...
+# Subtest: M06-T07 an absent HCS adapter refuses submission and cannot fabricate consensus verification
+ok 97 - M06-T07 an absent HCS adapter refuses submission and cannot fabricate consensus verification
+  ---
+  duration_ms: 1.674
+  type: 'test'
+  ...
+# Subtest: M06-T07 Mirror Node receipt verification requires the exact topic, sequence, time, and message
+ok 98 - M06-T07 Mirror Node receipt verification requires the exact topic, sequence, time, and message
+  ---
+  duration_ms: 4669.5451
+  type: 'test'
+  ...
+# Subtest: M06-T08 pending or missing consensus and incomplete recorder coverage block release
+ok 99 - M06-T08 pending or missing consensus and incomplete recorder coverage block release
+  ---
+  duration_ms: 0.5485
+  type: 'test'
+  ...
+# Subtest: M06-T09 evidence vault denies foreign tenant access and unsafe batch paths
+ok 100 - M06-T09 evidence vault denies foreign tenant access and unsafe batch paths
+  ---
+  duration_ms: 18.9519
+  type: 'test'
+  ...
+# Subtest: M06-T10 public HCS payload contains only opaque commitment metadata, not raw paths or source
+ok 101 - M06-T10 public HCS payload contains only opaque commitment metadata, not raw paths or source
+  ---
+  duration_ms: 9.5086
+  type: 'test'
+  ...
+# Subtest: M06 recorder workspace build exports generated TypeScript declarations for API consumers
+ok 102 - M06 recorder workspace build exports generated TypeScript declarations for API consumers
+  ---
+  duration_ms: 32.8882
+  type: 'test'
+  ...
+# Subtest: M07-T05 approval is denied until an evidence-complete audit report is ready
+ok 103 - M07-T05 approval is denied until an evidence-complete audit report is ready
+  ---
+  duration_ms: 386.2848
+  type: 'test'
+  ...
+# Subtest: M07 audit list is authenticated and scoped to the caller organization
+ok 104 - M07 audit list is authenticated and scoped to the caller organization
+  ---
+  duration_ms: 566.5513
+  type: 'test'
+  ...
+# Subtest: M07-T07 stale report or patch digest cannot approve the current frozen artifact
+ok 105 - M07-T07 stale report or patch digest cannot approve the current frozen artifact
+  ---
+  duration_ms: 673.9734
+  type: 'test'
+  ...
+# Subtest: M07-T03 hard policy violations override a high score and block release
+ok 106 - M07-T03 hard policy violations override a high score and block release
+  ---
+  duration_ms: 3.2614
+  type: 'test'
+  ...
+# Subtest: M07-T05 a perfect audit still requires an authorized human decision
+ok 107 - M07-T05 a perfect audit still requires an authorized human decision
+  ---
+  duration_ms: 0.5592
+  type: 'test'
+  ...
+# Subtest: M07-T06 unknown checks or incomplete recorder coverage block approval
+ok 108 - M07-T06 unknown checks or incomplete recorder coverage block approval
+  ---
+  duration_ms: 0.3755
+  type: 'test'
+  ...
+# Subtest: M07-T07 signed release binds exact report, base, patch, policy, and tenant
+ok 109 - M07-T07 signed release binds exact report, base, patch, policy, and tenant
+  ---
+  duration_ms: 25.4498
+  type: 'test'
+  ...
+# Subtest: M07-T08/T09 pull rejects unapproved release, traversal, symlinks, and conflicts without changes
+ok 110 - M07-T08/T09 pull rejects unapproved release, traversal, symlinks, and conflicts without changes
+  ---
+  duration_ms: 4.9204
+  type: 'test'
+  ...
+# Subtest: M07-T08/T10 verifies approved signature, stages without modifying source, then applies exact patch
+ok 111 - M07-T08/T10 verifies approved signature, stages without modifying source, then applies exact patch
+  ---
+  duration_ms: 515.7281
+  type: 'test'
+  ...
+# Subtest: M07-T09 rejects tampered signature, wrong tenant, changed base and local conflict before writes
+ok 112 - M07-T09 rejects tampered signature, wrong tenant, changed base and local conflict before writes
+  ---
+  duration_ms: 322.8437
+  type: 'test'
+  ...
+# Subtest: M07-T08 rejects path traversal and symlink targets without writing outside the project
+ok 113 - M07-T08 rejects path traversal and symlink targets without writing outside the project
+  ---
+  duration_ms: 101.7873
+  type: 'test'
+  ...
+# Subtest: M07-T09 refuses a project symlink that escapes the selected root
+ok 114 - M07-T09 refuses a project symlink that escapes the selected root
+  ---
+  duration_ms: 209.3717
+  type: 'test'
+  ...
+# Subtest: M07-T10 applies a signed deletion without changing unrelated files
+ok 115 - M07-T10 applies a signed deletion without changing unrelated files
+  ---
+  duration_ms: 775.0535
+  type: 'test'
+  ...
+# Subtest: M07 patch artifact binds modified, added and deleted file content to the final tree digest
+ok 116 - M07 patch artifact binds modified, added and deleted file content to the final tree digest
+  ---
+  duration_ms: 26.2511
+  type: 'test'
+  ...
+# Subtest: M07 patch artifact rejects duplicate, traversal, stale-base and unbound file data
+ok 117 - M07 patch artifact rejects duplicate, traversal, stale-base and unbound file data
+  ---
+  duration_ms: 3.2528
+  type: 'test'
+  ...
+# Subtest: M08-T01 verified stablecoin receipt credits only exact configured tenant recipient and network
+ok 118 - M08-T01 verified stablecoin receipt credits only exact configured tenant recipient and network
+  ---
+  duration_ms: 67.338
+  type: 'test'
+  ...
+# Subtest: M08-T01 wrong network, token, recipient, failed transaction, and invalid amount fail closed
+ok 119 - M08-T01 wrong network, token, recipient, failed transaction, and invalid amount fail closed
+  ---
+  duration_ms: 3.6709
+  type: 'test'
+  ...
+# Subtest: M09 API resolves observer identity dynamically and never fabricates an unverified profile
+ok 120 - M09 API resolves observer identity dynamically and never fabricates an unverified profile
+  ---
+  duration_ms: 113.5128
+  type: 'test'
+  ...
+# Subtest: M09-T03/T06 valid service identity verifies dynamic owner address, HTTPS endpoint, and payment records
+ok 121 - M09-T03/T06 valid service identity verifies dynamic owner address, HTTPS endpoint, and payment records
+  ---
+  duration_ms: 3.0471
+  type: 'test'
+  ...
+# Subtest: M09-T05 mismatched signer, invalid endpoint, and missing payment preference stay unverified
+ok 122 - M09-T05 mismatched signer, invalid endpoint, and missing payment preference stay unverified
+  ---
+  duration_ms: 0.4137
+  type: 'test'
+  ...
+# Subtest: M09 resolver refuses unsupported chain and unsafe RPC URL
+ok 123 - M09 resolver refuses unsupported chain and unsafe RPC URL
+  ---
+  duration_ms: 0.4658
+  type: 'test'
+  ...
+# Subtest: M10-T01 operating authorization rejects unknown network, token, recipient, and overspend
+ok 124 - M10-T01 operating authorization rejects unknown network, token, recipient, and overspend
+  ---
+  duration_ms: 2.2876
+  type: 'test'
+  ...
+# Subtest: M10-T02 expired quote and excess slippage fail before broadcast
+ok 125 - M10-T02 expired quote and excess slippage fail before broadcast
+  ---
+  duration_ms: 0.5755
+  type: 'test'
+  ...
+# Subtest: M10-T03 duplicate payment IDs are denied and fallback capital stays outside earned revenue
+ok 126 - M10-T03 duplicate payment IDs are denied and fallback capital stays outside earned revenue
+  ---
+  duration_ms: 1.7415
+  type: 'test'
+  ...
+# Subtest: M11-T05 blank optional DATABASE_HOSTADDR preserves the URL loopback host
+ok 127 - M11-T05 blank optional DATABASE_HOSTADDR preserves the URL loopback host
+  ---
+  duration_ms: 2.0491
+  type: 'test'
+  ...
+# Subtest: M11-T03 browser runners isolate Next build output from a concurrently running local dashboard
+ok 128 - M11-T03 browser runners isolate Next build output from a concurrently running local dashboard
+  ---
+  duration_ms: 18.6455
+  type: 'test'
+  ...
+1..128
+# tests 128
+# suites 0
+# pass 126
+# fail 0
+# cancelled 0
+# skipped 2
+# todo 0
+# duration_ms 13070.158

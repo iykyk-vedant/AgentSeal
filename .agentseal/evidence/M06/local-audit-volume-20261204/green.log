@@ -1,0 +1,238 @@
+TAP version 13
+# Subtest: GCP smoke configuration is pinned to the owner-authorized project, instance, disk, OS, runtime, and spend cap
+ok 1 - GCP smoke configuration is pinned to the owner-authorized project, instance, disk, OS, runtime, and spend cap
+  ---
+  duration_ms: 1.3583
+  type: 'test'
+  ...
+# Subtest: bounded retry estimates under the remaining budget and powers off before the 15-minute VM ceiling
+ok 2 - bounded retry estimates under the remaining budget and powers off before the 15-minute VM ceiling
+  ---
+  duration_ms: 5.7037
+  type: 'test'
+  ...
+# Subtest: VM bootstrap creates host UID 10001 primary GID 10001 before systemd runs isolated jobs
+ok 3 - VM bootstrap creates host UID 10001 primary GID 10001 before systemd runs isolated jobs
+  ---
+  duration_ms: 0.1911
+  type: 'test'
+  ...
+# Subtest: agent sandbox runs under a dedicated unprivileged host UID with root mapped only inside isolated namespaces
+ok 4 - agent sandbox runs under a dedicated unprivileged host UID with root mapped only inside isolated namespaces
+  ---
+  duration_ms: 0.7019
+  type: 'test'
+  ...
+# Subtest: sandbox identity files are minimal and bind read-only system lookup configuration
+ok 5 - sandbox identity files are minimal and bind read-only system lookup configuration
+  ---
+  duration_ms: 2.0491
+  type: 'test'
+  ...
+# Subtest: M06 runner partitions audit events around already-buffered heartbeats without exceeding 1,000 per batch
+ok 6 - M06 runner partitions audit events around already-buffered heartbeats without exceeding 1,000 per batch
+  ---
+  duration_ms: 0.2787
+  type: 'test'
+  ...
+# Subtest: M05-T02 trusted verifier checks a real host dummy path and Docker socket are not reachable in bwrap
+ok 7 - M05-T02 trusted verifier checks a real host dummy path and Docker socket are not reachable in bwrap
+  ---
+  duration_ms: 0.2452
+  type: 'test'
+  ...
+# Subtest: M05-T03 timeout probe starts a child inside AppArmor+bwrap and verifies the whole process tree is stopped
+ok 8 - M05-T03 timeout probe starts a child inside AppArmor+bwrap and verifies the whole process tree is stopped
+  ---
+  duration_ms: 0.1938
+  type: 'test'
+  ...
+# Subtest: M05-T03 timeout verifier checks the private probe directory as root and explains failures
+ok 9 - M05-T03 timeout verifier checks the private probe directory as root and explains failures
+  ---
+  duration_ms: 0.2439
+  type: 'test'
+  ...
+# Subtest: generated remote Bash scripts pass bash -n before any VM is booted
+ok 10 - generated remote Bash scripts pass bash -n before any VM is booted
+  ---
+  duration_ms: 421.6014
+  type: 'test'
+  ...
+# Subtest: M05-T03 timeout-verifier SSH command has enough time for Windows IAP and Plink completion
+ok 11 - M05-T03 timeout-verifier SSH command has enough time for Windows IAP and Plink completion
+  ---
+  duration_ms: 2.2305
+  type: 'test'
+  ...
+# Subtest: M06 audit preflight rejects unsafe rotation settings and missing or lost kernel events
+ok 12 - M06 audit preflight rejects unsafe rotation settings and missing or lost kernel events
+  ---
+  duration_ms: 1.7526
+  type: 'test'
+  ...
+# Subtest: M06 raw audit diagnostics retain byte and line counts without raw private records
+ok 13 - M06 raw audit diagnostics retain byte and line counts without raw private records
+  ---
+  duration_ms: 11.355
+  type: 'test'
+  ...
+# Subtest: M06 runner checks auditd configuration and kernel losses before exporting raw records
+ok 14 - M06 runner checks auditd configuration and kernel losses before exporting raw records
+  ---
+  duration_ms: 1.7705
+  type: 'test'
+  ...
+# Subtest: timeout probe launch allows Windows IAP and Plink to finish
+ok 15 - timeout probe launch allows Windows IAP and Plink to finish
+  ---
+  duration_ms: 1.3176
+  type: 'test'
+  ...
+# Subtest: raw audit export allows Windows IAP and Plink to finish
+ok 16 - raw audit export allows Windows IAP and Plink to finish
+  ---
+  duration_ms: 1.3804
+  type: 'test'
+  ...
+# Subtest: post-verifier host probe cleanup allows Windows IAP and Plink to finish
+ok 17 - post-verifier host probe cleanup allows Windows IAP and Plink to finish
+  ---
+  duration_ms: 1.0525
+  type: 'test'
+  ...
+# Subtest: disposable VM cleanup explicitly stops the authorized instance before deletion
+ok 18 - disposable VM cleanup explicitly stops the authorized instance before deletion
+  ---
+  duration_ms: 0.3945
+  type: 'test'
+  ...
+# Subtest: OpenCode stdout and stderr are both retained and failures include stderr diagnostics
+ok 19 - OpenCode stdout and stderr are both retained and failures include stderr diagnostics
+  ---
+  duration_ms: 8.3856
+  type: 'test'
+  ...
+# Subtest: VM-side OpenCode provider DNS output retains every A record and excludes metadata or invalid answers
+ok 20 - VM-side OpenCode provider DNS output retains every A record and excludes metadata or invalid answers
+  ---
+  duration_ms: 1.2533
+  type: 'test'
+  ...
+# Subtest: cancellation SSH command pins the VM host key on Windows
+ok 21 - cancellation SSH command pins the VM host key on Windows
+  ---
+  duration_ms: 0.8813
+  type: 'test'
+  ...
+# Subtest: trusted verifier maps root inside namespaces while remaining UID 10001 on the host
+ok 22 - trusted verifier maps root inside namespaces while remaining UID 10001 on the host
+  ---
+  duration_ms: 0.5922
+  type: 'test'
+  ...
+# Subtest: VM staging uploads the archived snapshot, immutable prompt, and trusted verifier to their required paths
+ok 23 - VM staging uploads the archived snapshot, immutable prompt, and trusted verifier to their required paths
+  ---
+  duration_ms: 0.7105
+  type: 'test'
+  ...
+# Subtest: cloud firewall denies all egress except the OpenCode model endpoint and blocks public SSH
+ok 24 - cloud firewall denies all egress except the OpenCode model endpoint and blocks public SSH
+  ---
+  duration_ms: 0.5468
+  type: 'test'
+  ...
+# Subtest: VM host firewall keeps every provider A record reachable, permits only loopback local RPC, and denies metadata and all other egress
+ok 25 - VM host firewall keeps every provider A record reachable, permits only loopback local RPC, and denies metadata and all other egress
+  ---
+  duration_ms: 0.3155
+  type: 'test'
+  ...
+# Subtest: VM host firewall accepts the runner-generated lowercase hexadecimal chain suffix
+ok 26 - VM host firewall accepts the runner-generated lowercase hexadecimal chain suffix
+  ---
+  duration_ms: 0.1123
+  type: 'test'
+  ...
+# Subtest: staged paths reject traversal, credentials, sockets, and protected host paths
+ok 27 - staged paths reject traversal, credentials, sockets, and protected host paths
+  ---
+  duration_ms: 0.6494
+  type: 'test'
+  ...
+# Subtest: before and after file content produces a deterministic reviewable unified diff
+ok 28 - before and after file content produces a deterministic reviewable unified diff
+  ---
+  duration_ms: 0.2069
+  type: 'test'
+  ...
+# Subtest: Node bootstrap verifies the downloaded archive filename against the upstream checksum manifest
+ok 29 - Node bootstrap verifies the downloaded archive filename against the upstream checksum manifest
+  ---
+  duration_ms: 0.0962
+  type: 'test'
+  ...
+# Subtest: an empty pre-cleanup evidence directory verifies as an empty manifest
+ok 30 - an empty pre-cleanup evidence directory verifies as an empty manifest
+  ---
+  duration_ms: 5.1687
+  type: 'test'
+  ...
+# Subtest: delete response is verified by inventory when gcloud reports nonzero after deleting the resource
+ok 31 - delete response is verified by inventory when gcloud reports nonzero after deleting the resource
+  ---
+  duration_ms: 0.1863
+  type: 'test'
+  ...
+# Subtest: bootstrap readiness is confirmed from a host-visible serial signal before SSH connects
+ok 32 - bootstrap readiness is confirmed from a host-visible serial signal before SSH connects
+  ---
+  duration_ms: 0.0608
+  type: 'test'
+  ...
+# Subtest: IAP transport pins the SSH host key fingerprint emitted by the VM bootstrap
+ok 33 - IAP transport pins the SSH host key fingerprint emitted by the VM bootstrap
+  ---
+  duration_ms: 0.3679
+  type: 'test'
+  ...
+# Subtest: M06-T01 Linux Audit parser recognizes scoped exec, file deletion, rename, and network events only
+ok 34 - M06-T01 Linux Audit parser recognizes scoped exec, file deletion, rename, and network events only
+  ---
+  duration_ms: 2.4136
+  type: 'test'
+  ...
+# Subtest: M06-T01 Linux Audit install and cleanup commands target only the job-specific recorder rules
+ok 35 - M06-T01 Linux Audit install and cleanup commands target only the job-specific recorder rules
+  ---
+  duration_ms: 1.0136
+  type: 'test'
+  ...
+# Subtest: M06-T01 read-only open does not masquerade as a file write when its mode argument is nonzero
+ok 36 - M06-T01 read-only open does not masquerade as a file write when its mode argument is nonzero
+  ---
+  duration_ms: 0.5722
+  type: 'test'
+  ...
+# Subtest: M06-T01 recorded Linux Audit cgroup scope is trusted when a short-lived pid has already exited
+ok 37 - M06-T01 recorded Linux Audit cgroup scope is trusted when a short-lived pid has already exited
+  ---
+  duration_ms: 0.1936
+  type: 'test'
+  ...
+# Subtest: M06-T05 partial Linux Audit setup removes only rules installed by this recorder
+ok 38 - M06-T05 partial Linux Audit setup removes only rules installed by this recorder
+  ---
+  duration_ms: 0.4492
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 823.1769

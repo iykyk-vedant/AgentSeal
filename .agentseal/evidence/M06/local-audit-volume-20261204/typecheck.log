@@ -1,0 +1,24 @@
+
+> agentseal@0.1.0 typecheck D:\Agent_market_Ethglobal
+> pnpm --filter @agentseal/policy build && pnpm --filter @agentseal/recorder build && pnpm --filter @agentseal/billing build && pnpm --filter @agentseal/ens build && pnpm --filter @agentseal/hedera build && node scripts/typecheck.mjs
+
+
+> @agentseal/policy@0.1.0 build D:\Agent_market_Ethglobal\packages\policy
+> tsc -p tsconfig.json
+
+
+> @agentseal/recorder@0.1.0 build D:\Agent_market_Ethglobal\services\recorder
+> tsc -p tsconfig.json
+
+
+> @agentseal/billing@0.1.0 build D:\Agent_market_Ethglobal\packages\billing
+> tsc -p tsconfig.json
+
+
+> @agentseal/ens@0.1.0 build D:\Agent_market_Ethglobal\packages\ens
+> tsc -p tsconfig.json
+
+
+> @agentseal/hedera@0.1.0 build D:\Agent_market_Ethglobal\packages\hedera
+> tsc -p tsconfig.json
+

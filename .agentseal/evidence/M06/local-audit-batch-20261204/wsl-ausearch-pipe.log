@@ -1,0 +1,4 @@
+=== empty pipe without --input-logs ===
+bare_pipe_exit=1
+=== empty pipe WITH --input-logs ===
+input_logs_exit=0 bytes=2182
