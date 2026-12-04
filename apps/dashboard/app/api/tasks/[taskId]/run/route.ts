@@ -1,0 +1,4 @@
+import { forwardApi } from '../../../../../lib/server-api';
+async function path(params: Promise<{ taskId: string }>) { const { taskId } = await params; return /^[0-9a-f-]{36}$/i.test(taskId) ? `/v1/tasks/${taskId}/run` : null; }
+export async function GET(request: Request, { params }: { params: Promise<{ taskId: string }> }) { const target = await path(params); return target ? forwardApi(request, target, 'GET') : Response.json({ error: { code: 'invalid_task', message: 'Task ID is invalid.' } }, { status: 400 }); }
+export async function POST(request: Request, { params }: { params: Promise<{ taskId: string }> }) { const target = await path(params); return target ? forwardApi(request, target, 'POST') : Response.json({ error: { code: 'invalid_task', message: 'Task ID is invalid.' } }, { status: 400 }); }
