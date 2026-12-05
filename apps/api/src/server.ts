@@ -2,7 +2,7 @@ import { createApp } from './app.js';
 import { createPrivateKey, randomBytes } from 'node:crypto';
 import { createPool } from './db.js';
 import { createEncryptedSnapshotStorage } from './projects/snapshot-storage.js';
-import { createHederaDepositVerifier } from '@agentseal/hedera';
+import { createHederaDepositVerifier, createHieroEconomicsRuntimeFromEnvironment, createResourceProviderDeliveryVerifierFromEnvironment } from '@agentseal/hedera';
 import { createUniswapTreasuryFromEnvironment } from '@agentseal/billing/uniswap';
 import { createEnsObserverResolver } from '@agentseal/ens';
 import { createHieroHcsAdapterFromEnvironment } from '@agentseal/recorder/hedera';
@@ -73,9 +73,12 @@ const smokeProjectIds = (process.env.AGENTSEAL_GCP_SMOKE_PROJECT_IDS ?? '').spli
 const taskRunner = gcpRunnerEnabled ? createGcpTaskRunner({ evidenceDirectory: resolve(process.env.AGENTSEAL_GCP_EVIDENCE_DIR ?? './.agentseal/evidence/M05/live-run'), smokeProjectIds, verifierPath: resolve(process.env.AGENTSEAL_GCP_VERIFIER_PATH ?? './.agentseal/evidence/M05/trusted-smoke-test.py'), recorderReady: true, ...(evidenceVault ? { recorderVault: evidenceVault } : {}) }) : undefined;
 const economicsNetwork = process.env.HEDERA_NETWORK === 'mainnet' ? 'mainnet' : 'testnet';
 const economicsOperatorTenantIds = (process.env.AGENTSEAL_ECONOMICS_OPERATOR_TENANT_IDS ?? '').split(',').map((value) => value.trim()).filter(Boolean);
+const hederaEconomicsRuntime = createHieroEconomicsRuntimeFromEnvironment();
+const hederaDeliveryVerifier = createResourceProviderDeliveryVerifierFromEnvironment();
 const uniswapTreasury = createUniswapTreasuryFromEnvironment();
-const app = createApp({ pool, ...(snapshotStorage ? { snapshotStorage } : {}), ...(evidenceVault ? { evidenceVault } : {}), ...(releaseSigningKey ? { releaseSigningKey } : {}), ...(depositVerifier ? { depositVerifier } : {}), ...(taskRunner ? { taskRunner } : {}), ...(ensResolver ? { ensResolver } : {}), ...(recorderIngestToken ? { recorderIngestToken } : {}), auditIngestToken, autoAudit: true, ...(auditObserver ? { auditObserver } : {}), ...(hcsRuntime ? { hcsAdapter: hcsRuntime.adapter, hcsTopicId: process.env.HEDERA_EVIDENCE_TOPIC_ID! } : {}), economics: { network: economicsNetwork, ...(economicsOperatorTenantIds.length ? { operatorTenantIds: economicsOperatorTenantIds } : {}) }, ...(uniswapTreasury ? { uniswapTreasury } : {}) });
+const app = createApp({ pool, ...(snapshotStorage ? { snapshotStorage } : {}), ...(evidenceVault ? { evidenceVault } : {}), ...(releaseSigningKey ? { releaseSigningKey } : {}), ...(depositVerifier ? { depositVerifier } : {}), ...(taskRunner ? { taskRunner } : {}), ...(ensResolver ? { ensResolver } : {}), ...(recorderIngestToken ? { recorderIngestToken } : {}), auditIngestToken, autoAudit: true, ...(auditObserver ? { auditObserver } : {}), ...(hcsRuntime ? { hcsAdapter: hcsRuntime.adapter, hcsTopicId: process.env.HEDERA_EVIDENCE_TOPIC_ID! } : {}), economics: { network: economicsNetwork, ...(economicsOperatorTenantIds.length ? { operatorTenantIds: economicsOperatorTenantIds } : {}), ...(hederaEconomicsRuntime ? { nativeSigner: hederaEconomicsRuntime.signer } : {}), ...(hederaEconomicsRuntime?.hcsPublisher ? { hcsPublisher: hederaEconomicsRuntime.hcsPublisher, hcsTopicId: hederaEconomicsRuntime.hcsPublisher.topicId } : {}), ...(hederaDeliveryVerifier ? { deliveryVerifier: hederaDeliveryVerifier } : {}) }, ...(uniswapTreasury ? { uniswapTreasury } : {}) });
 if (hcsRuntime) app.addHook('onClose', async () => hcsRuntime.close());
+if (hederaEconomicsRuntime) app.addHook('onClose', async () => hederaEconomicsRuntime.close());
 
 try {
   const port = Number(process.env.PORT ?? 3000);
@@ -84,6 +87,7 @@ try {
   app.log.info({ host, port }, 'AgentSeal API listening');
 } catch {
   hcsRuntime?.close();
+  hederaEconomicsRuntime?.close();
   await pool.end();
   process.exitCode = 1;
 }

@@ -39,3 +39,11 @@ This gives teams a traceable path from the original request to the final reviewe
 - **Development teams** can use coding agents while keeping project changes reviewable.
 - **Reviewers and security teams** can inspect what changed and why before approval.
 - **Organizations** can track task activity, evidence, decisions, and usage in one workspace.
+
+## Public testnet references — checked 2026-12-05
+
+- Hedera Testnet HTS transaction `0.0.11324646-1796478790-846424470` is reported by Mirror Node as successful: [transaction record](https://testnet.mirrornode.hedera.com/api/v1/transactions/0.0.11324646-1796478790-846424470).
+- Hedera Testnet topic `0.0.11717278` includes sequence 6: [topic messages](https://testnet.mirrornode.hedera.com/api/v1/topics/0.0.11717278/messages?limit=100). This confirms existence only; the payload-to-root comparison was not performed in this audit.
+- Render API health: [runner status](https://agentseal-api.onrender.com/v1/runner/status). Vercel dashboard: [AgentSeal](https://agent-seal-six.vercel.app/).
+
+These references do not claim an HBAR operating purchase, finance HCS record, Uniswap swap, or provider payout.

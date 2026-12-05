@@ -710,3 +710,108 @@ test('M08-T07 backend economics routes enforce role/tenant guards, native transf
     await app.close();
   }
 });
+
+test('M08-T04 durable payment reservation is visible before broadcast and blocks retry after an uncertain transfer result', async () => {
+  const owner = await createTenantActor('owner');
+  let broadcastCalls = 0;
+  const signer = {
+    network: 'testnet', observerAccountId: '0.0.5001', treasuryAccountId: '0.0.2002',
+    policySummary: () => ({ allowedRecipients: ['0.0.6001'], allowedAssets: ['HBAR'], perTxCapCents: 20, dailyBudgetCapCents: 30 }),
+    async executeTransfer() {
+      broadcastCalls += 1;
+      const attempt = await pool.query(
+        `SELECT status FROM agentseal.operating_expense_attempts WHERE tenant_id = $1 AND payment_id = $2`,
+        [owner.tenantId, 'durable-before-broadcast'],
+      );
+      assert.equal(attempt.rows[0]?.status, 'PENDING', 'the committed payment attempt must exist before calling the signer');
+      throw new Error('simulated timeout after the provider may have accepted the transfer');
+    },
+  };
+  const app = createApp({ pool, economics: {
+    network: 'testnet', nativeSigner: signer, hcsTopicId: '0.0.11717278',
+    deliveryVerifier: { async verifyDelivery() { return { delivered: true, deliveryId: 'test-delivery', resourceSummary: 'test resource', deliveredAt: new Date().toISOString() }; } },
+    hcsPublisher: { topicId: '0.0.11717278', async publish() { throw new Error('not reached'); } },
+  } });
+  await app.ready();
+  try {
+    const payload = {
+      paymentId: 'durable-before-broadcast', network: 'testnet', recipient: '0.0.6001', asset: 'HBAR',
+      amountAtomic: '1000000', amountCents: 1, fundingSource: 'earned', purpose: 'compute', providerId: 'provider-test',
+    };
+    const first = await app.inject({ method: 'POST', url: '/v1/admin/economics/purchases', headers: owner.headers, payload });
+    assert.equal(first.statusCode, 502, first.body);
+    const durable = await pool.query(
+      `SELECT status FROM agentseal.operating_expense_attempts WHERE tenant_id = $1 AND payment_id = $2`,
+      [owner.tenantId, payload.paymentId],
+    );
+    assert.equal(durable.rows[0]?.status, 'PENDING');
+    const retry = await app.inject({ method: 'POST', url: '/v1/admin/economics/purchases', headers: owner.headers, payload });
+    assert.equal(retry.statusCode, 409, retry.body);
+    assert.equal(broadcastCalls, 1, 'neither concurrent nor later retries may invoke the native signer again');
+  } finally {
+    await app.close();
+    await pool.query('DELETE FROM agentseal.operating_expense_attempts WHERE tenant_id = $1', [owner.tenantId]).catch(() => undefined);
+  }
+});
+
+test('M08-T04 refuses native purchase before signer when no provider delivery verifier is configured', async () => {
+  const owner = await createTenantActor('owner');
+  let broadcastCalls = 0;
+  const app = createApp({ pool, economics: {
+    network: 'testnet', nativeSigner: {
+      network: 'testnet', observerAccountId: '0.0.5001', treasuryAccountId: '0.0.2002',
+      policySummary: () => ({ allowedRecipients: ['0.0.6001'], allowedAssets: ['HBAR'], perTxCapCents: 20, dailyBudgetCapCents: 30 }),
+      async executeTransfer() { broadcastCalls += 1; throw new Error('must not broadcast'); },
+    },
+    hcsTopicId: '0.0.11717278', hcsPublisher: { topicId: '0.0.11717278', async publish() { throw new Error('must not publish'); } },
+  } });
+  await app.ready();
+  try {
+    const response = await app.inject({
+      method: 'POST', url: '/v1/admin/economics/purchases', headers: owner.headers,
+      payload: { paymentId: 'no-provider-verifier', network: 'testnet', recipient: '0.0.6001', asset: 'HBAR', amountAtomic: '1000000', amountCents: 1, fundingSource: 'earned', purpose: 'compute', providerId: 'provider-test' },
+    });
+    assert.equal(response.statusCode, 503);
+    assert.equal(response.json().error.code, 'delivery_verifier_required');
+    assert.equal(broadcastCalls, 0);
+  } finally {
+    await app.close();
+  }
+});
+
+test('M08-T04 provider receipt verifier requires HTTPS and binds delivery to the exact Hedera payment', async () => {
+  assert.equal(typeof economicsModule?.createResourceProviderDeliveryVerifierFromEnvironment, 'function');
+  assert.equal(economicsModule.createResourceProviderDeliveryVerifierFromEnvironment({}), undefined);
+  assert.throws(
+    () => economicsModule.createResourceProviderDeliveryVerifierFromEnvironment({ AGENTSEAL_HEDERA_DELIVERY_VERIFY_URL: 'http://provider.example.test/verify', AGENTSEAL_HEDERA_DELIVERY_VERIFY_TOKEN: 'fake-token' }),
+    /HTTPS/,
+  );
+  const request = { paymentId: 'hedera-pay-1', transactionId: '0.0.5001@1764000030.000000001', network: 'testnet', recipient: '0.0.6001', asset: 'HBAR', amountAtomic: '1000000', purpose: 'compute' };
+  let receivedAuthorization = '';
+  const verifier = economicsModule.createResourceProviderDeliveryVerifierFromEnvironment(
+    { AGENTSEAL_HEDERA_DELIVERY_VERIFY_URL: 'https://provider.example.test/verify', AGENTSEAL_HEDERA_DELIVERY_VERIFY_TOKEN: 'do-not-print-this-token' },
+    async (_url, init) => {
+      receivedAuthorization = new Headers(init?.headers).get('authorization') ?? '';
+      return Response.json({ ...request, delivered: true, deliveryId: 'delivery-1', resourceSummary: 'Compute minutes', deliveredAt: '2026-12-05T00:00:00.000Z' });
+    },
+  );
+  assert.ok(verifier);
+  const verified = await verifier.verifyDelivery(request);
+  assert.equal(verified.delivered, true);
+  assert.equal(verified.deliveryId, 'delivery-1');
+  assert.equal(receivedAuthorization.startsWith('Bearer '), true);
+  const mismatched = economicsModule.createResourceProviderDeliveryVerifierFromEnvironment(
+    { AGENTSEAL_HEDERA_DELIVERY_VERIFY_URL: 'https://provider.example.test/verify', AGENTSEAL_HEDERA_DELIVERY_VERIFY_TOKEN: 'fake-token' },
+    async () => Response.json({ ...request, recipient: '0.0.9999', delivered: true, deliveryId: 'delivery-2', resourceSummary: 'Compute minutes', deliveredAt: '2026-12-05T00:00:00.000Z' }),
+  );
+  assert.equal((await mismatched.verifyDelivery(request)).delivered, false);
+});
+
+test('M08 server runtime treats the shared evidence network setting as no economics signer configuration', () => {
+  assert.equal(typeof economicsModule?.createHieroEconomicsRuntimeFromEnvironment, 'function');
+  assert.equal(economicsModule.createHieroEconomicsRuntimeFromEnvironment({ HEDERA_NETWORK: 'testnet' }), undefined);
+  assert.throws(
+    () => economicsModule.createHieroEconomicsRuntimeFromEnvironment({ HEDERA_NETWORK: 'testnet', HEDERA_OBSERVER_ACCOUNT_ID: '0.0.11597557' }),
+    /private key|required|cap|atomic/i,
+  );
+});

@@ -753,6 +753,60 @@ export interface ResourceProviderDeliveryVerifier {
   }): Promise<ResourceDeliveryReceipt>;
 }
 
+/** Creates a fail-closed provider receipt client. The endpoint must bind its response to the full payment request. */
+export function createResourceProviderDeliveryVerifierFromEnvironment(
+  env: Record<string, string | undefined> = process.env,
+  fetcher: typeof fetch = fetch,
+): ResourceProviderDeliveryVerifier | undefined {
+  const endpoint = env.AGENTSEAL_HEDERA_DELIVERY_VERIFY_URL?.trim();
+  const token = env.AGENTSEAL_HEDERA_DELIVERY_VERIFY_TOKEN?.trim();
+  if (!endpoint && !token) return undefined;
+  if (!endpoint || !token) throw new Error('Hedera provider delivery verification requires both endpoint and bearer token.');
+  let url: URL;
+  try { url = new URL(endpoint); } catch { throw new Error('Hedera provider delivery verification endpoint must be a valid HTTPS URL.'); }
+  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) {
+    throw new Error('Hedera provider delivery verification endpoint must use HTTPS and contain no credentials, query, or fragment.');
+  }
+
+  return {
+    async verifyDelivery(input) {
+      try {
+        const response = await fetcher(url, {
+          method: 'POST',
+          headers: { accept: 'application/json', 'content-type': 'application/json', authorization: `Bearer ${token}` },
+          body: JSON.stringify(input),
+          signal: AbortSignal.timeout(10_000),
+        });
+        if (!response.ok) return { delivered: false, reason: 'Provider delivery receipt could not be verified.' };
+        const body: unknown = await response.json();
+        if (!body || typeof body !== 'object' || Array.isArray(body)) return { delivered: false, reason: 'Provider delivery receipt was invalid.' };
+        const receipt = body as Record<string, unknown>;
+        const allowedKeys = new Set(['paymentId', 'transactionId', 'network', 'recipient', 'asset', 'amountAtomic', 'purpose', 'delivered', 'deliveryId', 'resourceSummary', 'deliveredAt']);
+        if (Object.keys(receipt).some((key) => !allowedKeys.has(key))) return { delivered: false, reason: 'Provider delivery receipt contained unsupported fields.' };
+        const exactMatch = receipt.paymentId === input.paymentId
+          && receipt.transactionId === input.transactionId
+          && receipt.network === input.network
+          && receipt.recipient === input.recipient
+          && receipt.asset === input.asset
+          && receipt.amountAtomic === input.amountAtomic
+          && receipt.purpose === input.purpose;
+        const deliveredAt = typeof receipt.deliveredAt === 'string' ? Date.parse(receipt.deliveredAt) : Number.NaN;
+        const deliveryId = typeof receipt.deliveryId === 'string' && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(receipt.deliveryId) ? receipt.deliveryId : undefined;
+        const resourceSummary = typeof receipt.resourceSummary === 'string' && receipt.resourceSummary.length <= 240 && !/[\u0000-\u001f\u007f]/.test(receipt.resourceSummary)
+          ? receipt.resourceSummary
+          : undefined;
+        const timeValid = Number.isFinite(deliveredAt) && deliveredAt <= Date.now() + 5 * 60_000;
+        if (receipt.delivered !== true || !exactMatch || !deliveryId || !resourceSummary || !timeValid) {
+          return { delivered: false, ...(deliveryId ? { deliveryId } : {}), reason: 'Provider delivery receipt did not match the payment or was incomplete.' };
+        }
+        return { delivered: true, deliveryId, resourceSummary, deliveredAt: new Date(deliveredAt).toISOString() };
+      } catch {
+        return { delivered: false, reason: 'Provider delivery receipt could not be verified.' };
+      }
+    },
+  };
+}
+
 export type ResourcePurchaseResult =
   | {
       ok: true;
@@ -780,15 +834,16 @@ export async function executeResourcePurchase(input: {
   hcsPublisher?: HcsFinancialCommitmentPublisher;
   feeCents?: number;
 }): Promise<ResourcePurchaseResult> {
+  if (!input.deliveryVerifier) {
+    return { ok: false, broadcast: false, code: 'delivery_verifier_required', reason: 'Verified provider delivery is required before a native transfer can be sent.' };
+  }
   const transfer = await input.signer.executeTransfer(input.request, input.ledger);
   if (!transfer.ok) {
     return transfer;
   }
 
   let delivery: { status: 'DELIVERED' | 'FAILED' | 'UNVERIFIED'; delivered: boolean; deliveryId?: string; resourceSummary?: string; deliveredAt?: string; reason?: string } = {
-    status: 'UNVERIFIED',
-    delivered: false,
-    reason: 'No provider delivery verifier was configured.',
+    status: 'UNVERIFIED', delivered: false, reason: 'Provider delivery could not be verified.',
   };
 
   if (input.deliveryVerifier) {
@@ -973,7 +1028,6 @@ export function createHieroEconomicsRuntimeFromEnvironment(
   close(): void;
 } | undefined {
   const keys = [
-    'HEDERA_NETWORK',
     'HEDERA_OBSERVER_ACCOUNT_ID',
     'HEDERA_OBSERVER_PRIVATE_KEY',
     'HEDERA_ALLOWED_RECIPIENTS',

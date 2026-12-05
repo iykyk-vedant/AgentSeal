@@ -618,6 +618,54 @@ export interface ProviderDeliveryVerifier {
   }): Promise<{ delivered: boolean; resourceRef?: string | undefined; verifiedAt: string }>;
 }
 
+/** Builds a provider receipt verifier that requires an exact invoice/transaction match over HTTPS. */
+export function createProviderDeliveryVerifierFromEnvironment(
+  env: Record<string, string | undefined> = process.env,
+  fetcher: typeof fetch = fetch,
+): ProviderDeliveryVerifier | undefined {
+  const endpoint = env.UNISWAP_PROVIDER_DELIVERY_VERIFY_URL?.trim();
+  const token = env.UNISWAP_PROVIDER_DELIVERY_VERIFY_TOKEN?.trim();
+  if (!endpoint && !token) return undefined;
+  if (!endpoint || !token) throw new UniswapTreasuryError(500, 'provider_verifier_env_incomplete', 'Provider delivery verification requires both endpoint and bearer token.');
+  let url: URL;
+  try { url = new URL(endpoint); } catch { throw new UniswapTreasuryError(500, 'provider_verifier_url_invalid', 'Provider delivery verification endpoint must be a valid HTTPS URL.'); }
+  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) {
+    throw new UniswapTreasuryError(500, 'provider_verifier_url_invalid', 'Provider delivery verification endpoint must use HTTPS and contain no credentials, query, or fragment.');
+  }
+  return {
+    async verifyDelivery(input) {
+      try {
+        const response = await fetcher(url, {
+          method: 'POST',
+          headers: { accept: 'application/json', 'content-type': 'application/json', authorization: `Bearer ${token}` },
+          body: JSON.stringify(input),
+          signal: AbortSignal.timeout(10_000),
+        });
+        if (!response.ok) return { delivered: false, verifiedAt: '' };
+        const body: unknown = await response.json();
+        if (!body || typeof body !== 'object' || Array.isArray(body)) return { delivered: false, verifiedAt: '' };
+        const receipt = body as Record<string, unknown>;
+        const allowedKeys = new Set(['invoiceId', 'providerId', 'txHash', 'recipient', 'token', 'amountUnits', 'delivered', 'resourceRef', 'verifiedAt']);
+        if (Object.keys(receipt).some((key) => !allowedKeys.has(key))) return { delivered: false, verifiedAt: '' };
+        const exactMatch = receipt.invoiceId === input.invoiceId
+          && receipt.providerId === input.providerId
+          && receipt.txHash === input.txHash
+          && receipt.recipient === input.recipient
+          && receipt.token === input.token
+          && receipt.amountUnits === input.amountUnits;
+        const verifiedTime = typeof receipt.verifiedAt === 'string' ? Date.parse(receipt.verifiedAt) : Number.NaN;
+        const resourceRef = typeof receipt.resourceRef === 'string' && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(receipt.resourceRef) ? receipt.resourceRef : undefined;
+        if (receipt.delivered !== true || !exactMatch || !resourceRef || !Number.isFinite(verifiedTime) || verifiedTime > Date.now() + 5 * 60_000) {
+          return { delivered: false, verifiedAt: '' };
+        }
+        return { delivered: true, resourceRef, verifiedAt: new Date(verifiedTime).toISOString() };
+      } catch {
+        return { delivered: false, verifiedAt: '' };
+      }
+    },
+  };
+}
+
 export interface ExecuteSwapInput {
   paymentId: string;
   chainId: number;
@@ -828,6 +876,7 @@ export function createUniswapTreasuryService(options: {
         allowedContracts: [...options.policy.allowedContracts],
         budgetCents: options.policy.budgetCents,
         maxSlippageBps: options.policy.maxSlippageBps,
+        providerDeliveryVerificationConfigured: Boolean(options.providerVerifier),
       };
     },
 
@@ -1364,6 +1413,7 @@ export function createUniswapTreasuryService(options: {
 
 export function createUniswapTreasuryFromEnvironment(
   env: Record<string, string | undefined> = process.env,
+  fetcher: typeof fetch = fetch,
 ): UniswapTreasuryService | undefined {
   const keys = [
     'UNISWAP_API_KEY',
@@ -1418,5 +1468,6 @@ export function createUniswapTreasuryFromEnvironment(
     policy,
   });
 
-  return createUniswapTreasuryService({ tradingClient, signer, policy });
+  const providerVerifier = createProviderDeliveryVerifierFromEnvironment(env, fetcher);
+  return createUniswapTreasuryService({ tradingClient, signer, policy, ...(providerVerifier ? { providerVerifier } : {}) });
 }

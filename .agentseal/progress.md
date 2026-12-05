@@ -50,3 +50,17 @@ M05 and M06 remain **BLOCKED/PARTIAL** pending the already-recorded clean live d
 ## 2026-12-05 local verification continuation
 
 This continuation updates the M07, M09, M10, and M11 rows above. Latest full results: `pnpm test` **169 passed, 0 failed, 2 live-only skipped**; `pnpm test:ui` **30 passed**; `pnpm lint` (including secret scan), `pnpm typecheck`, and `pnpm build` passed. Neon migration ledger includes 009–014; runtime table privileges and Node TLS/certificate authorization were verified without printing credentials. No GCP VM or chain transaction was run. M07, M09, M10, and M11 remain partial because required real VM, ENS, sponsor transaction/delivery, deployment, hosted CI, demo, and reviewer gates are not all met. See the linked reports for boundaries and details.
+
+## M08–M11 closeout audit — 2026-12-05 (supersedes earlier current-gate summaries above)
+
+| Milestone | Status | Latest verified result and remaining gate |
+| --- | --- | --- |
+| M05 | BLOCKED | No GCP VM started, as instructed. Prior live task harness is not a clean exit-0 gate; cannot sign off. |
+| M06 | PARTIAL | Hedera topic sequence 6 exists, but this pass did not decode/compare its payload to the stored batch root. |
+| M07 | PARTIAL | Local implementation/regressions pass; live dashboard-to-VM and hostile-code containment remain unverified. |
+| M08 | PARTIAL | Runtime signer/HCS wiring, durable SQL reservation, and fail-closed provider delivery verification implemented and locally tested. No live native HBAR purchase or finance HCS; migration 015 not applied to Neon. |
+| M09 | PARTIAL | Public lookup reports ENSIP-26/28/31 present, but overall `verified=false` due to missing ENSIP-25 registry inputs. Hire endpoint returned 401; no hire/payment/write. |
+| M10 | PARTIAL | Provider verifier and existing durable history/swap code pass local tests. No authorized live quote/swap or provider payout was executed. |
+| M11 | PARTIAL | Local lint/secret scan, typecheck, build, unit/integration and UI suites pass; Render/Vercel health return 200. Hosted CI and reviewer gates remain unverified. |
+
+Latest current-tree local verification: `pnpm lint` (secret scan passed), `pnpm typecheck`, `pnpm build`, `pnpm test` (179 total: 177 passed, 0 failed, 2 live-only skipped), `pnpm test:ui` (31 passed). Live public reads confirmed the supplied Hedera HTS transaction is successful and topic sequence 6 exists; neither proves an operating HBAR purchase or financial HCS. The user-provided ENS transaction receipt could not be confirmed with the public RPCs queried. No GCP VM or paid chain transaction was run. Direct Neon use/migration is withheld until the previously disclosed database credential exposure is remediated and access is safe. See M05–M11 reports for evidence and boundaries.

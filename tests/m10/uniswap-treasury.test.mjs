@@ -646,3 +646,46 @@ test('M10-T05 provider payment fails closed before broadcast without a delivery 
   }), (err) => err.code === 'provider_delivery_verifier_required');
   assert.equal(sent, false);
 });
+
+test('M10-T05 environment provider verifier requires HTTPS and an exact signed-in-request receipt match', async () => {
+  assert.equal(typeof uniswapModule?.createProviderDeliveryVerifierFromEnvironment, 'function');
+  assert.equal(uniswapModule.createProviderDeliveryVerifierFromEnvironment({}), undefined);
+  assert.throws(
+    () => uniswapModule.createProviderDeliveryVerifierFromEnvironment({ UNISWAP_PROVIDER_DELIVERY_VERIFY_URL: 'http://provider.example.test/verify', UNISWAP_PROVIDER_DELIVERY_VERIFY_TOKEN: 'fake-token' }),
+    /HTTPS/,
+  );
+  const input = { invoiceId: 'invoice-1', providerId: 'provider-1', txHash: TX_HASH_1, recipient: PROVIDER, token: USDC_BASE, amountUnits: '1234' };
+  let authHeader = '';
+  const verifier = uniswapModule.createProviderDeliveryVerifierFromEnvironment(
+    { UNISWAP_PROVIDER_DELIVERY_VERIFY_URL: 'https://provider.example.test/verify', UNISWAP_PROVIDER_DELIVERY_VERIFY_TOKEN: 'never-print-this-token' },
+    async (_url, init) => {
+      authHeader = new Headers(init?.headers).get('authorization') ?? '';
+      return Response.json({ ...input, delivered: true, resourceRef: 'receipt-1', verifiedAt: '2026-12-05T00:00:00.000Z' });
+    },
+  );
+  assert.ok(verifier);
+  assert.deepEqual(await verifier.verifyDelivery(input), { delivered: true, resourceRef: 'receipt-1', verifiedAt: '2026-12-05T00:00:00.000Z' });
+  assert.equal(authHeader.startsWith('Bearer '), true);
+  const mismatch = uniswapModule.createProviderDeliveryVerifierFromEnvironment(
+    { UNISWAP_PROVIDER_DELIVERY_VERIFY_URL: 'https://provider.example.test/verify', UNISWAP_PROVIDER_DELIVERY_VERIFY_TOKEN: 'fake-token' },
+    async () => Response.json({ ...input, txHash: TX_HASH_2, delivered: true, resourceRef: 'wrong-receipt', verifiedAt: '2026-12-05T00:00:00.000Z' }),
+  );
+  assert.deepEqual(await mismatch.verifyDelivery(input), { delivered: false, verifiedAt: '' });
+});
+
+test('M10-T05 environment constructor wires only the explicitly configured provider receipt verifier', async () => {
+  const common = {
+    UNISWAP_API_KEY: 'fake-api-key-for-test', UNISWAP_EVM_RPC_URL: 'https://rpc.example.test',
+    UNISWAP_OPERATING_PRIVATE_KEY: TEST_PRIVATE_KEY, UNISWAP_CHAIN_ID: '8453', UNISWAP_NETWORK: 'base',
+    UNISWAP_ALLOWED_TOKENS: `${WETH_BASE},${USDC_BASE}`, UNISWAP_ALLOWED_RECIPIENTS: PROVIDER,
+    UNISWAP_ALLOWED_CONTRACTS: `${ROUTER},${USDC_BASE}`, UNISWAP_BUDGET_CENTS: '500',
+  };
+  const unconfigured = uniswapModule.createUniswapTreasuryFromEnvironment(common);
+  assert.equal(unconfigured.getStatus().providerDeliveryVerificationConfigured, false);
+  const configured = uniswapModule.createUniswapTreasuryFromEnvironment({
+    ...common,
+    UNISWAP_PROVIDER_DELIVERY_VERIFY_URL: 'https://provider.example.test/verify',
+    UNISWAP_PROVIDER_DELIVERY_VERIFY_TOKEN: 'fake-provider-token',
+  });
+  assert.equal(configured.getStatus().providerDeliveryVerificationConfigured, true);
+});

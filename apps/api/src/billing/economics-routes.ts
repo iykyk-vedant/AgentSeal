@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { Pool, PoolClient } from 'pg';
 import { z } from 'zod';
@@ -389,14 +389,58 @@ export function registerEconomicsRoutes(
     if (!options.nativeSigner) {
       throw new ApiError(503, 'native_signer_unavailable', 'Constrained Hedera native signer is not configured.');
     }
+    if (!options.deliveryVerifier) {
+      throw new ApiError(503, 'delivery_verifier_required', 'Verified provider delivery is required before any native purchase can be sent.');
+    }
+    if (!options.hcsPublisher || !options.hcsTopicId) {
+      throw new ApiError(503, 'hcs_unconfigured', 'A verified financial HCS publisher is required before any native purchase can be sent.');
+    }
 
     const client = await pool.connect();
     try {
+      const requestHash = createHash('sha256').update(JSON.stringify({
+        network: input.network, recipient: input.recipient, asset: input.asset, amountAtomic: input.amountAtomic,
+        amountCents: input.amountCents, fundingSource: input.fundingSource, purpose: input.purpose,
+        providerId: input.providerId, feeCents: input.feeCents ?? 0, memo: input.memo ?? null,
+      })).digest('hex');
+
+      await client.query('BEGIN');
+      const reservation = await client.query(
+        `INSERT INTO agentseal.operating_expense_attempts(id, tenant_id, payment_id, request_hash, status, created_by)
+         VALUES ($1,$2,$3,$4,'PENDING',$5)
+         ON CONFLICT (tenant_id, payment_id) DO NOTHING
+         RETURNING id`,
+        [randomUUID(), principal.tenantId, input.paymentId, requestHash, principal.userId],
+      );
+      if (!reservation.rowCount) {
+        await client.query('COMMIT');
+        throw new ApiError(409, 'duplicate_payment', 'This payment ID is already reserved or has a recorded result. Reconcile pending attempts before using a new payment ID.');
+      }
+      await client.query('COMMIT');
+
       await client.query('BEGIN');
       await client.query('SELECT id FROM agentseal.tenants WHERE id = $1 FOR UPDATE', [principal.tenantId]);
+      const priorPending = await client.query(
+        `SELECT payment_id FROM agentseal.operating_expense_attempts
+         WHERE tenant_id = $1 AND status = 'PENDING' AND payment_id <> $2
+           AND created_at <= (SELECT created_at FROM agentseal.operating_expense_attempts WHERE tenant_id=$1 AND payment_id=$2)
+         ORDER BY created_at LIMIT 1`,
+        [principal.tenantId, input.paymentId],
+      );
+      if (priorPending.rowCount) {
+        await client.query(
+          `UPDATE agentseal.operating_expense_attempts SET status='FAILED', failure_code='prior_attempt_requires_reconciliation', updated_at=now()
+           WHERE tenant_id=$1 AND payment_id=$2 AND status='PENDING'`,
+          [principal.tenantId, input.paymentId],
+        );
+        await client.query('COMMIT');
+        throw new ApiError(409, 'pending_payment_requires_reconciliation', 'An earlier native payment has an uncertain outcome; reconcile it before another purchase.');
+      }
       const snapshot = await loadEconomicsSnapshot(client, principal.tenantId, options);
 
-      const outcome = await executeResourcePurchase({
+      let outcome: Awaited<ReturnType<typeof executeResourcePurchase>>;
+      try {
+        outcome = await executeResourcePurchase({
         tenantId: principal.tenantId,
         request: {
           paymentId: input.paymentId,
@@ -420,12 +464,22 @@ export function registerEconomicsRoutes(
           seenPaymentIds: snapshot.seenPaymentIds,
         },
         signer: options.nativeSigner,
-        ...(options.deliveryVerifier ? { deliveryVerifier: options.deliveryVerifier } : {}),
-        ...(options.hcsPublisher ? { hcsPublisher: options.hcsPublisher } : {}),
+        deliveryVerifier: options.deliveryVerifier,
+        hcsPublisher: options.hcsPublisher,
         feeCents: input.feeCents ?? 0,
-      });
+        });
+      } catch {
+        throw new ApiError(502, 'payment_outcome_unknown', 'The native payment outcome could not be confirmed. Its payment ID is locked for manual reconciliation and cannot be retried.');
+      }
 
       if (!outcome.ok) {
+        if (!outcome.broadcast) {
+          await client.query(
+            `UPDATE agentseal.operating_expense_attempts SET status='FAILED', failure_code=$3, updated_at=now()
+             WHERE tenant_id=$1 AND payment_id=$2 AND status='PENDING'`,
+            [principal.tenantId, input.paymentId, outcome.code],
+          );
+        }
         const denyId = randomUUID();
         await client.query(
           `INSERT INTO agentseal.audit_events(id, tenant_id, actor_user_id, entity_type, entity_id, event_type, payload)
@@ -447,6 +501,7 @@ export function registerEconomicsRoutes(
           ],
         );
         await client.query('COMMIT');
+        if (outcome.broadcast) throw new ApiError(502, 'payment_outcome_unknown', 'The network reported an uncertain transfer result. This payment ID is locked for manual reconciliation.');
         throw new ApiError(denyStatusCode(outcome.code), outcome.code, outcome.reason);
       }
 
@@ -546,6 +601,11 @@ export function registerEconomicsRoutes(
         `INSERT INTO agentseal.outbox_events(id, tenant_id, aggregate_type, aggregate_id, event_type, payload)
          VALUES ($1, $2, 'economics', $3, 'economics.resource_purchased', $4::jsonb)`,
         [randomUUID(), principal.tenantId, expenseId, eventPayload],
+      );
+      await client.query(
+        `UPDATE agentseal.operating_expense_attempts SET status='COMPLETED', transaction_id=$3, updated_at=now()
+         WHERE tenant_id=$1 AND payment_id=$2 AND status='PENDING'`,
+        [principal.tenantId, input.paymentId, outcome.receipt.transactionId],
       );
       await client.query('COMMIT');
 
