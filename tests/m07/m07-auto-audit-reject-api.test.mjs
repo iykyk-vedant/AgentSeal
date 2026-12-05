@@ -150,7 +150,14 @@ test('M07 auto-audit feeds frozen diff and verification to observer, transitions
     assert.equal(auditRes.json().audit.commitmentState, 'VERIFIED');
     assert.equal(auditRes.json().audit.evidenceComplete, true);
 
-    const reservation = (await pool.query('SELECT status, outcome, audit_performed FROM agentseal.credit_reservations WHERE task_id=$1', [taskId])).rows[0];
+    // The audit route publishes REVIEW_REQUIRED before the auto-audit callback
+    // settles the reservation. Wait for both asynchronous effects before asserting.
+    let reservation;
+    for (let i = 0; i < 60; i += 1) {
+      reservation = (await pool.query('SELECT status, outcome, audit_performed FROM agentseal.credit_reservations WHERE task_id=$1', [taskId])).rows[0];
+      if (reservation?.status === 'SETTLED') break;
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
     assert.equal(reservation.status, 'SETTLED', 'credit reservation must settle after automatic audit');
     assert.equal(reservation.outcome, 'COMPLETED');
     assert.equal(reservation.audit_performed, true);
