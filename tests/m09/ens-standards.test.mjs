@@ -306,3 +306,10 @@ test('M09 ENSv2 uses resolver text-key roles and DNS-encoded name setters', asyn
   });
   assert.equal(denied.authorized, false);
 });
+
+test('M09 sepolia-update writes ABI-encoded ENSIP-28 accounts list instead of JSON shorthand', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const source = await readFile(new URL('../../packages/ens/src/sepolia-update.ts', import.meta.url), 'utf8');
+  assert.doesNotMatch(source, /JSON\.stringify\(\[account\.address\]\)/, 'accounts[chainId] must be 32-byte ABI-encoded address words');
+  assert.match(source, /encodeAbiParameters/, 'sepolia-update must ABI-encode accounts[chainId] for parseEnsip28AccountList');
+});

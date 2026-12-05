@@ -1,4 +1,4 @@
-import { createPublicClient, http } from 'viem';
+import { createPublicClient, encodeAbiParameters, http } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 import { createEnsip28ConsentProof } from './ensip.js';
 import { encodeErc7930EvmAddress } from './erc7930.js';
@@ -33,7 +33,7 @@ export async function updateAgentSealSepoliaRecords(config: SepoliaAgentSealUpda
     { key: 'agent-context', value: config.agentContext },
     { key: 'agent-endpoint[web]', value: config.webEndpoint },
     { key: 'payment-preference', value: paymentPreferenceHex },
-    { key: `accounts[${chainId}]`, value: JSON.stringify([account.address]) },
+    { key: `accounts[${chainId}]`, value: encodeAbiParameters([{ type: 'address' }], [account.address]) },
     { key: `accounts[${chainId}][${account.address.toLowerCase()}]`, value: proof },
   ];
 
