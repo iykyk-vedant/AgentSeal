@@ -1,4 +1,5 @@
 import { createHash, createPublicKey, timingSafeEqual } from 'node:crypto';
+import { basename } from 'node:path';
 import { z } from 'zod';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { Pool } from 'pg';
@@ -24,6 +25,35 @@ const batchSchema = z.object({
 }).strict();
 const batchSubmissionSchema = z.union([batchSchema, z.object({ batch: batchSchema, rawEvidence: z.string().max(10 * 1024 * 1024) }).strict()]);
 const receiptSchema = z.object({ topicId: z.string().regex(/^0\.0\.[1-9]\d{0,9}$/), sequenceNumber: z.number().int().positive(), consensusTimestamp: z.string().min(1).max(64), message: z.string().max(1024), transactionId: z.string().min(1).max(128) }).strict();
+
+function safeExecutableName(value?: string): string | undefined {
+  if (!value) return undefined;
+  const name = basename(value.replaceAll('\\', '/')).replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 128);
+  return name || undefined;
+}
+
+function describeEvent(event: SignedEvidenceBatch['events'][number]) {
+  const executable = safeExecutableName(event.executable);
+  const targetFingerprint = event.pathDigest;
+  const destinationFingerprint = event.destinationDigest;
+  const action = event.kind === 'process.exec' ? `Executed ${executable ?? 'a process'}`
+    : event.kind === 'file.write' ? 'Opened a file for writing'
+      : event.kind === 'file.delete' ? 'Deleted a file'
+        : event.kind === 'file.rename' ? 'Renamed a file'
+          : event.kind === 'network.connect' ? 'Attempted a network connection'
+            : event.kind === 'test.result' ? 'Recorded a test result'
+              : 'Recorder heartbeat';
+  return {
+    action,
+    processId: event.pid,
+    ...(executable ? { executable } : {}),
+    ...(event.result ? { outcome: event.result } : {}),
+    ...(targetFingerprint ? { targetFingerprint } : {}),
+    ...(destinationFingerprint ? { destinationFingerprint } : {}),
+    ...(event.contentDigest ? { contentFingerprint: event.contentDigest } : {}),
+    ...(event.protocol ? { protocol: event.protocol } : {}),
+  };
+}
 
 function internalAuthorized(request: FastifyRequest, configuredToken?: string): boolean {
   if (!configuredToken) throw new ApiError(503, 'recorder_ingest_unconfigured', 'Trusted recorder ingestion is not configured.');
@@ -55,11 +85,32 @@ export function registerEvidenceRoutes(app: FastifyInstance, pool: Pool, options
     const principal = await authenticate(request, pool);
     const params = z.object({ sessionId: uuid }).parse(request.params);
     const query = z.object({ afterSequence: z.coerce.number().int().min(0).default(0), limit: z.coerce.number().int().min(1).max(500).default(100) }).parse(request.query);
-    const session = await pool.query('SELECT 1 FROM agentseal.evidence_sessions WHERE id=$1 AND tenant_id=$2', [params.sessionId, principal.tenantId]);
+    const session = await pool.query('SELECT public_key_pem AS "publicKeyPem" FROM agentseal.evidence_sessions WHERE id=$1 AND tenant_id=$2', [params.sessionId, principal.tenantId]);
     if (!session.rowCount) throw notFound();
-    const events = await pool.query(`SELECT sequence,observed_at AS "observedAt",kind,digest,previous_digest AS "previousDigest"
-      FROM agentseal.evidence_events WHERE session_id=$1 AND tenant_id=$2 AND sequence>$3 ORDER BY sequence LIMIT $4`, [params.sessionId, principal.tenantId, query.afterSequence, query.limit]);
-    return { sessionId: params.sessionId, events: events.rows, cursor: events.rows.length ? Number(events.rows.at(-1).sequence) : query.afterSequence };
+    const events = await pool.query(`SELECT e.sequence,e.observed_at AS "observedAt",e.kind,e.digest,e.previous_digest AS "previousDigest",b.batch_id AS "batchId"
+      FROM agentseal.evidence_events e LEFT JOIN agentseal.evidence_batches b ON b.session_id=e.session_id AND b.tenant_id=e.tenant_id
+        AND e.sequence BETWEEN b.first_sequence AND b.last_sequence
+      WHERE e.session_id=$1 AND e.tenant_id=$2 AND e.sequence>$3 ORDER BY e.sequence LIMIT $4`, [params.sessionId, principal.tenantId, query.afterSequence, query.limit]);
+    const batchEvents = new Map<string, Map<number, SignedEvidenceBatch['events'][number]>>();
+    if (options.evidenceVault) {
+      const key = createPublicKey(session.rows[0]!.publicKeyPem);
+      for (const batchId of new Set(events.rows.map((event: { batchId?: string }) => event.batchId).filter((id: string | undefined): id is string => Boolean(id)))) {
+        try {
+          const batch = await options.evidenceVault.read(principal.tenantId, batchId);
+          if (batch.sessionId !== params.sessionId || !verifySignedBatch(batch, key)) continue;
+          batchEvents.set(batchId, new Map(batch.events.map((event) => [event.sequence, event])));
+        } catch { /* Missing or invalid encrypted evidence is shown without unverifiable details. */ }
+      }
+    }
+    const rows = events.rows.map((row: { batchId?: string; sequence: number; observedAt: Date | string; kind: string; digest: string; previousDigest: string }) => {
+      const signedEvent = row.batchId ? batchEvents.get(row.batchId)?.get(Number(row.sequence)) : undefined;
+      const observedAtMatches = signedEvent && Date.parse(signedEvent.observedAt) === new Date(row.observedAt).getTime();
+      const verified = signedEvent && signedEvent.tenantId === principal.tenantId && signedEvent.sessionId === params.sessionId
+        && signedEvent.digest === row.digest && signedEvent.sequence === Number(row.sequence) && signedEvent.kind === row.kind
+        && signedEvent.previousDigest === row.previousDigest && observedAtMatches;
+      return { ...row, observedAt: verified ? signedEvent.observedAt : row.observedAt, batchId: undefined, ...(verified ? { detailStatus: 'verified', ...describeEvent(signedEvent) } : { detailStatus: 'unavailable' }) };
+    });
+    return { sessionId: params.sessionId, events: rows, cursor: rows.length ? Number(rows.at(-1)!.sequence) : query.afterSequence };
   });
 
   app.post('/v1/internal/evidence/sessions', async (request, reply) => {

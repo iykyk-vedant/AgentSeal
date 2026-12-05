@@ -13,8 +13,8 @@ async function fixtures(page: import('@playwright/test').Page, sessions: unknown
   await page.route('**/api/wallet', (route) => route.fulfill({ status: 200, json: { wallet: { availableCents: 1000, reservedCents: 0 } } }));
   await page.route('**/api/evidence', (route) => route.fulfill({ status: 200, json: { sessions } }));
   await page.route(`**/api/evidence/${sessionId}/events`, (route) => route.fulfill({ status: 200, json: { sessionId, events: [
-    { sequence: 1, kind: 'process.exec', observedAt: '2026-12-03T12:00:00.000Z', digest: 'b'.repeat(64), previousDigest: '0'.repeat(64) },
-    { sequence: 2, kind: 'file.write', observedAt: '2026-12-03T12:00:01.000Z', digest: 'c'.repeat(64), previousDigest: 'b'.repeat(64) },
+    { sequence: 1, kind: 'process.exec', observedAt: '2026-12-03T12:00:00.000Z', digest: 'b'.repeat(64), previousDigest: '0'.repeat(64), detailStatus: 'verified', action: 'Executed python3', executable: 'python3', processId: 420, outcome: 'success' },
+    { sequence: 2, kind: 'file.write', observedAt: '2026-12-03T12:00:01.000Z', digest: 'c'.repeat(64), previousDigest: 'b'.repeat(64), detailStatus: 'verified', action: 'Opened a file for writing', processId: 420, targetFingerprint: 'd'.repeat(64) },
   ], cursor: 2 } }));
 }
 
@@ -31,8 +31,13 @@ test('M06 Evidence Vault distinguishes empty state and renders verified session 
   await expect(page.getByText('Commitment verified')).toBeVisible();
   await expect(page.getByText('0.0.42 · 9')).toBeVisible();
   await page.getByRole('button', { name: 'View events' }).click();
-  await expect(page.getByRole('heading', { name: 'Independent event metadata' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Observed agent activity' })).toBeVisible();
+  await expect(page.getByText('Executed python3')).toBeVisible();
+  await expect(page.getByText('Opened a file for writing')).toBeVisible();
+  await expect(page.getByText(/Executable: python3.*process.*420/)).toBeVisible();
+  await expect(page.getByText('Target fingerprint: dddddddd…dddddd')).toBeVisible();
   await expect(page.getByText('process.exec')).toBeVisible();
+  await expect(page.getByText(/Paths, source text, and command arguments stay private/)).toBeVisible();
   await expect(page.getByText(/customer-secret|private-project/)).toHaveCount(0);
 
   const evidenceDir = resolve(process.cwd(), '../../.agentseal/evidence/M06/ui');

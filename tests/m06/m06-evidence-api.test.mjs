@@ -50,8 +50,8 @@ test('M06-T09 trusted recorder batch ingestion verifies signatures, hides raw fi
     const registered = await receiver.inject({ method: 'POST', url: '/v1/internal/evidence/sessions', headers, payload: { id: sessionId, tenantId: actor.tenantId, taskId: task.id, publicKeyPem } });
     assert.equal(registered.statusCode, 201);
     const recorder = createRecorder({ tenantId: actor.tenantId, sessionId, signingPrivateKey: signing.privateKey, vault: recorderVault });
-    await recorder.record({ kind: 'process.exec', pid: 420, cgroup: '/sys/fs/cgroup/agentseal/task-x', executable: '/usr/bin/python3', argvDigest: 'a'.repeat(64) });
-    await recorder.record({ kind: 'file.write', pid: 420, cgroup: '/sys/fs/cgroup/agentseal/task-x', path: '/workspace/private-project/customer-secret.ts', pathDigest: 'b'.repeat(64), contentDigest: 'c'.repeat(64) });
+    await recorder.record({ kind: 'process.exec', pid: 420, cgroup: '/sys/fs/cgroup/agentseal/task-x', executable: '/usr/bin/python3', argvDigest: 'a'.repeat(64), result: 'success' });
+    await recorder.record({ kind: 'file.write', pid: 420, cgroup: '/sys/fs/cgroup/agentseal/task-x', path: '/workspace/private-project/customer-secret.ts', pathDigest: 'b'.repeat(64), contentDigest: 'c'.repeat(64), result: 'success' });
     const rawAudit = 'type=SYSCALL msg=audit(1764000000.001:51): pid=420 path="/workspace/private-project/customer-secret.ts" key="agentseal-run"\n';
     const rawAuditDigest = createHash('sha256').update(rawAudit).digest('hex');
     const batch = await recorder.flush({ rawEvidenceDigest: rawAuditDigest });
@@ -91,9 +91,16 @@ test('M06-T09 trusted recorder batch ingestion verifies signatures, hides raw fi
     assert.equal(secondCommitment.json().verificationState, 'VERIFIED');
     assert.equal(submissions.length, 2);
     assert.equal(JSON.parse(submissions[1].message).previousBatchDigest, batch.digest);
-    const ownerEvents = await app.inject({ method: 'GET', url: `/v1/evidence/${sessionId}/events`, headers: actor.headers });
+    const ownerEvents = await receiver.inject({ method: 'GET', url: `/v1/evidence/${sessionId}/events`, headers: actor.headers });
     assert.equal(ownerEvents.statusCode, 200);
     assert.equal(ownerEvents.json().events.length, 3);
+    assert.deepEqual(ownerEvents.json().events.slice(0, 2).map(({ action, executable, outcome, processId, targetFingerprint }) => ({ action, executable, outcome, processId, targetFingerprint })), [
+      { action: 'Executed python3', executable: 'python3', outcome: 'success', processId: 420, targetFingerprint: undefined },
+      { action: 'Opened a file for writing', executable: undefined, outcome: 'success', processId: 420, targetFingerprint: 'b'.repeat(64) },
+    ]);
+    assert.equal(JSON.stringify(ownerEvents.json()).includes('customer-secret.ts'), false);
+    assert.equal(JSON.stringify(ownerEvents.json()).includes('private-project'), false);
+    assert.equal(JSON.stringify(ownerEvents.json()).includes('argvDigest'), false);
     assert.equal(JSON.stringify(ownerEvents.json()).includes('customer-secret'), false);
     const foreignEvents = await app.inject({ method: 'GET', url: `/v1/evidence/${sessionId}/events`, headers: foreign.headers });
     assert.equal(foreignEvents.statusCode, 404);

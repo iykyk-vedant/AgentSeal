@@ -1,0 +1,4 @@
+Command: node --import tsx --test tests/m06/m06-evidence-api.test.mjs
+Observed before implementation: exit 1; 2 passed, 1 failed.
+Failing check: trusted recorder batch API must return a signature-verified action, executable basename, process ID, result, and path fingerprint.
+Actual before implementation: action, executable, process ID, and target fingerprint were undefined in the API response; only stored event kind/time/digests were exposed.
