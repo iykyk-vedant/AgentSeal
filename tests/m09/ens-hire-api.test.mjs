@@ -16,6 +16,7 @@ const VERIFIED_ACCOUNT = privateKeyToAccount(VERIFIED_KEY);
 const REGISTRY_ADDRESS = '0x8004A169FB4a3325136EB29fA0ceB6D2e539a432';
 const REGISTRY_ERC7930 = encodeErc7930EvmAddress({ chainId: 8453, address: REGISTRY_ADDRESS });
 const BASE_USDC = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
+const BASE_RECEIVER = '0x2222222222222222222222222222222222222222';
 const PAYMENT_PREFERENCE_HEX = encodeErc7930EvmAddress({ chainId: 8453, address: BASE_USDC });
 
 async function createTenantSession(tenantId) {
@@ -44,7 +45,8 @@ const app = createApp({
     expectedAddress: VERIFIED_ACCOUNT.address,
     client: {
       normalize: (name) => name.trim().toLowerCase(),
-      resolveAddress: async (name) => {
+      resolveAddress: async (name, coinType) => {
+        if (name === 'verified.agentseal.eth' && coinType === 2147492101n) return BASE_RECEIVER;
         if (name === 'verified.agentseal.eth') return VERIFIED_ACCOUNT.address;
         if (name === 'mismatched.eth') return '0x9999999999999999999999999999999999999999';
         if (name === 'unverified.eth') return VERIFIED_ACCOUNT.address;
@@ -150,7 +152,7 @@ test('M09 API POST /v1/observers/:name/hire enforces auth, identity verification
   });
   assert.equal(badPayment.statusCode, 422);
 
-  // Verified observer + matching ENSIP-31 payment destination succeeds 201
+  // A receiver resolved from the default Ethereum address must not be accepted for Base.
   const hired = await app.inject({
     method: 'POST',
     url: '/v1/observers/verified.agentseal.eth/hire',
@@ -162,11 +164,25 @@ test('M09 API POST /v1/observers/:name/hire enforces auth, identity verification
       paymentDestination: { chainId: 8453, address: VERIFIED_ACCOUNT.address, asset: BASE_USDC },
     },
   });
-  assert.equal(hired.statusCode, 201, hired.body);
-  assert.equal(hired.json().hire.normalizedName, 'verified.agentseal.eth');
-  assert.equal(hired.json().hire.paymentDestination.chainId, 8453);
-  assert.equal(hired.json().hire.paymentDestination.address, VERIFIED_ACCOUNT.address);
-  assert.equal(hired.json().hire.paymentDestination.asset, BASE_USDC);
+  assert.equal(hired.statusCode, 422);
+
+  // Verified observer + matching chain-specific ENSIP-31 destination succeeds 201.
+  const chainHire = await app.inject({
+    method: 'POST',
+    url: '/v1/observers/verified.agentseal.eth/hire',
+    headers: authHeadersA,
+    payload: {
+      registryChainId: 8453,
+      registryAddress: REGISTRY_ADDRESS,
+      agentId: '42',
+      paymentDestination: { chainId: 8453, address: BASE_RECEIVER, asset: BASE_USDC },
+    },
+  });
+  assert.equal(chainHire.statusCode, 201, chainHire.body);
+  assert.equal(chainHire.json().hire.normalizedName, 'verified.agentseal.eth');
+  assert.equal(chainHire.json().hire.paymentDestination.chainId, 8453);
+  assert.equal(chainHire.json().hire.paymentDestination.address, BASE_RECEIVER);
+  assert.equal(chainHire.json().hire.paymentDestination.asset, BASE_USDC);
 
   // Tenant isolation on hire list
   const listA = await app.inject({ method: 'GET', url: '/v1/observer-hires', headers: authHeadersA });

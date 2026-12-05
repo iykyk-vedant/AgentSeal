@@ -106,18 +106,20 @@ function parseChainIdFromDestination(dest: ObserverHirePaymentDestination): numb
 function matchPaymentDestination(
   preferences: DecodedErc7930Entry[],
   dest: ObserverHirePaymentDestination,
-  observerAddress: string,
+  paymentReceivers: Record<string, string>,
 ): { chainId: number | null; chain: string; address: string | null; asset: string } | null {
   if (preferences.length === 0) return null;
   const requestedChainId = parseChainIdFromDestination(dest);
   const requestedAddr = dest.address?.trim();
+  if (requestedChainId === null) return null;
 
   for (const entry of preferences) {
     if (entry.chainId !== null && requestedChainId !== entry.chainId) {
       continue;
     }
     if (entry.kind === 'token_or_account' && entry.address) {
-      if (!requestedAddr || requestedAddr.toLowerCase() !== observerAddress.toLowerCase()) {
+      const receiver = paymentReceivers[String(entry.chainId)];
+      if (!receiver || !requestedAddr || requestedAddr.toLowerCase() !== receiver.toLowerCase()) {
         continue;
       }
       if (dest.asset && dest.asset.trim().toLowerCase() !== entry.address.toLowerCase()) {
@@ -126,18 +128,19 @@ function matchPaymentDestination(
       return {
         chainId: entry.chainId,
         chain: entry.chainName ?? (entry.chainId ? `eip155:${entry.chainId}` : entry.chainType),
-        address: observerAddress,
+        address: receiver,
         asset: entry.address,
       };
     }
     if (entry.kind === 'native_chain') {
-      if (requestedAddr && requestedAddr.toLowerCase() !== observerAddress.toLowerCase()) {
+      const receiver = paymentReceivers[String(entry.chainId)];
+      if (!receiver || !requestedAddr || requestedAddr.toLowerCase() !== receiver.toLowerCase()) {
         continue;
       }
       return {
         chainId: entry.chainId,
         chain: entry.chainName ?? (entry.chainId ? `eip155:${entry.chainId}` : entry.chainType),
-        address: observerAddress,
+        address: receiver,
         asset: dest.asset?.trim() || 'native',
       };
     }
@@ -247,7 +250,7 @@ export function registerEnsRoutes(
     const matchedDestination = matchPaymentDestination(
       lookup.paymentPreferences ?? [],
       body.paymentDestination,
-      lookup.address,
+      lookup.paymentReceivers ?? {},
     );
     if (!matchedDestination) {
       throw new ApiError(

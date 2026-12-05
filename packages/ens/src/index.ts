@@ -80,7 +80,7 @@ export type {
 
 export interface EnsRecordClient {
   normalize(name: string): string;
-  resolveAddress(name: string): Promise<string | null>;
+  resolveAddress(name: string, coinType?: bigint): Promise<string | null>;
   resolveText(name: string, key: string): Promise<string | null>;
   verifyMessage?: VerifyMessageFn;
 }
@@ -103,6 +103,7 @@ export interface EnsLookup {
   endpoint: string | null;
   payment: { chain: string; asset: string } | null;
   paymentPreferences: DecodedErc7930Entry[];
+  paymentReceivers: Record<string, string>;
   ensip25: Ensip25Verification;
   ensip26: Ensip26Verification;
   ensip28: Ensip28Verification;
@@ -144,8 +145,8 @@ export function createEnsObserverResolver(options: {
     });
     return {
       normalize,
-      async resolveAddress(name) {
-        return await publicClient.getEnsAddress({ name: normalize(name), strict: true }) ?? null;
+      async resolveAddress(name, coinType) {
+        return await publicClient.getEnsAddress({ name: normalize(name), ...(coinType !== undefined ? { coinType } : {}), strict: true }) ?? null;
       },
       async resolveText(name, key) {
         return await publicClient.getEnsText({ name: normalize(name), key, strict: true }) ?? null;
@@ -191,6 +192,7 @@ export function createEnsObserverResolver(options: {
           endpoint: null,
           payment: null,
           paymentPreferences: [],
+          paymentReceivers: {},
           ensip25: { evaluated: false, verified: false, key: null, registryErc7930: null, registryChainId: null, registryAddress: null, agentId: null, value: null },
           ensip26: { verified: false, context: null, parsedContext: null, webEndpoint: null, legacyEndpoint: null },
           ensip28: { verified: false, accountListed: false, proofType: null, expiresAt: null, signerAddress: null },
@@ -314,6 +316,13 @@ export function createEnsObserverResolver(options: {
         verified: decodedPayment.valid,
         entries: decodedPayment.entries,
       };
+      const receiverEntries = decodedPayment.entries.filter((entry) => entry.chainType === 'eip155' && entry.chainId !== null && entry.chainId <= 0x7fffffff);
+      const paymentReceiverValues = await Promise.all(receiverEntries.map(async (entry) => {
+        const coinType = entry.chainId === 1 ? 60n : 0x80000000n | BigInt(entry.chainId!);
+        const receiver = await client.resolveAddress(normalizedName, coinType);
+        return receiver && /^0x[a-fA-F0-9]{40}$/.test(receiver) ? [String(entry.chainId), receiver] as const : null;
+      }));
+      const paymentReceivers = Object.fromEntries(paymentReceiverValues.filter((item): item is readonly [string, string] => item !== null));
 
       // ENSIP-28
       const ensip28Result = await verifyEnsip28Association({
@@ -407,6 +416,7 @@ export function createEnsObserverResolver(options: {
         endpoint,
         payment,
         paymentPreferences: ensip31.entries,
+        paymentReceivers,
         ensip25,
         ensip26,
         ensip28: ensip28Result.verification,

@@ -112,6 +112,7 @@ test('M10 API executes authorized quote, swap, provider-pay, capital top-up, and
 
   let wethBal = 50_000_000_000_000_000n;
   let usdcBal = 10_000_000n;
+  let sendTransactionCalls = 0;
   const policy = {
     allowedChainIds: [8453],
     allowedNetworks: ['base'],
@@ -133,6 +134,7 @@ test('M10 API executes authorized quote, swap, provider-pay, capital top-up, and
       async getBalance(token) { return token.toLowerCase() === USDC_BASE.toLowerCase() ? usdcBal : wethBal; },
       async getAllowance() { return 100_000_000_000_000_000n; },
       async sendTransaction(tx) {
+        sendTransactionCalls += 1;
         if (tx.to.toLowerCase() === ROUTER.toLowerCase()) {
           wethBal -= 10_000_000_000_000_000n;
           usdcBal += 20_000_000n;
@@ -198,6 +200,12 @@ test('M10 API executes authorized quote, swap, provider-pay, capital top-up, and
     });
     assert.equal(capRes.statusCode, 201, capRes.body);
 
+    const allocationRes = await app.inject({ method: 'POST', url: '/v1/treasury/allocations', headers: owner.headers, payload: { allocationId: 'earned-api-1', network: 'base', asset: 'USDC', amountCents: 400 } });
+    assert.equal(allocationRes.statusCode, 201, allocationRes.body);
+
+    const bridgeRes = await app.inject({ method: 'POST', url: '/v1/treasury/bridges', headers: owner.headers, payload: { bridgeId: 'bridge-api-1', sourceNetwork: 'base', destinationNetwork: 'arbitrum', asset: 'USDC', destinationAddress: PROVIDER, expectedAmountCents: 250 } });
+    assert.equal(bridgeRes.statusCode, 201, bridgeRes.body);
+
     const quoteRes = await app.inject({
       method: 'POST',
       url: '/v1/treasury/quote',
@@ -223,6 +231,7 @@ test('M10 API executes authorized quote, swap, provider-pay, capital top-up, and
       payload: { paymentId: 'api-swap-1', chainId: 8453, network: 'base', tokenIn: WETH_BASE, tokenOut: USDC_BASE, amountIn: '10000000000000000', amountCents: 200, source: 'prefunded-capital', maxSlippageBps: 50 },
     });
     assert.equal(dupSwapRes.statusCode, 409, dupSwapRes.body);
+    assert.equal(dupSwapRes.json().error.code, 'duplicate_treasury_operation');
 
     const payRes = await app.inject({
       method: 'POST',
@@ -235,9 +244,41 @@ test('M10 API executes authorized quote, swap, provider-pay, capital top-up, and
 
     const reconRes = await app.inject({ method: 'GET', url: '/v1/treasury/reconciliation', headers: owner.headers });
     assert.equal(reconRes.statusCode, 200, reconRes.body);
-    assert.equal(reconRes.json().reconciliation.earnedRevenueCents, 0);
+    assert.equal(reconRes.json().reconciliation.earnedRevenueCents, 400);
     assert.equal(reconRes.json().reconciliation.prefundedWorkingCapitalCents, 1500);
     assert.equal(reconRes.json().reconciliation.providerExpensesCents, 300);
+
+    const historyRes = await app.inject({ method: 'GET', url: '/v1/treasury/history', headers: owner.headers });
+    assert.equal(historyRes.statusCode, 200, historyRes.body);
+    assert.equal(historyRes.json().history.swaps.length, 1);
+    assert.equal(historyRes.json().history.providerPayments.length, 1);
+    assert.equal(historyRes.json().history.capital.length, 1);
+    assert.equal(historyRes.json().history.earnedAllocations.length, 1);
+    assert.equal(historyRes.json().history.bridges.length, 1);
+
+    const restartService = createUniswapTreasuryService({
+      tradingClient, signer, policy,
+      providerVerifier: { async verifyDelivery({ invoiceId, txHash }) { return { delivered: true, resourceRef: `test-resource-${invoiceId}`, verifiedAt: new Date().toISOString(), txHash }; } },
+      now: () => 1000,
+    });
+    const restartedApp = createApp({ pool, uniswapTreasury: restartService });
+    await restartedApp.ready();
+    try {
+      const persistedHistory = await restartedApp.inject({ method: 'GET', url: '/v1/treasury/history', headers: owner.headers });
+      assert.equal(persistedHistory.statusCode, 200);
+      assert.equal(persistedHistory.json().history.bridges[0].bridge_id, 'bridge-api-1');
+      const duplicateBridge = await restartedApp.inject({ method: 'POST', url: '/v1/treasury/bridges', headers: owner.headers, payload: { bridgeId: 'bridge-api-1', sourceNetwork: 'base', destinationNetwork: 'arbitrum', asset: 'USDC', destinationAddress: PROVIDER, expectedAmountCents: 250 } });
+      assert.equal(duplicateBridge.statusCode, 409, duplicateBridge.body);
+      const restartDuplicate = await restartedApp.inject({
+        method: 'POST', url: '/v1/treasury/provider-pay', headers: owner.headers,
+        payload: { invoiceId: 'inv-api-1', paymentId: 'api-pay-1', providerId: 'prov-1', network: 'base', chainId: 8453, token: USDC_BASE, recipient: PROVIDER, amountUnits: '3000000', amountCents: 300, source: 'prefunded-capital', resourceDescription: 'Provider compute' },
+      });
+      assert.equal(restartDuplicate.statusCode, 409, restartDuplicate.body);
+      assert.equal(restartDuplicate.json().error.code, 'duplicate_treasury_operation');
+      assert.equal(sendTransactionCalls, 2, 'database idempotency must stop a second process before the signer sends');
+    } finally {
+      await restartedApp.close();
+    }
   } finally {
     await app.close();
   }
