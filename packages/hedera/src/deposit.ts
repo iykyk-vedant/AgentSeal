@@ -4,7 +4,8 @@ const MIRROR_NODES: Record<HederaNetwork, string> = {
   mainnet: 'https://mainnet-public.mirrornode.hedera.com',
 };
 type TokenTransfer = { token_id?: string; account?: string; amount?: number };
-type MirrorTransaction = { transaction_id?: string; payer_account_id?: string; consensus_timestamp?: string; result?: string; token_transfers?: TokenTransfer[] };
+type HbarTransfer = { account?: string; amount?: number; is_approval?: boolean };
+type MirrorTransaction = { transaction_id?: string; payer_account_id?: string; consensus_timestamp?: string; result?: string; transfers?: HbarTransfer[]; token_transfers?: TokenTransfer[] };
 type MirrorResponse = { transactions?: MirrorTransaction[] };
 function validAccount(value: string): boolean { return /^(?:\d+\.){2}\d+$/.test(value); }
 function mirrorId(transactionId: string): string | undefined {
@@ -14,6 +15,20 @@ function mirrorId(transactionId: string): string | undefined {
 function canonicalTxId(value: string): string | undefined {
   const match = /^(\d+\.\d+\.\d+)[-@](\d+)[.-](\d{1,9})(?:-\d+)?$/.exec(value);
   return match ? `${match[1]}@${match[2]}.${match[3]}` : undefined;
+}
+function resolveMirrorPayer(transaction: MirrorTransaction): string | undefined {
+  if (typeof transaction.payer_account_id === 'string' && validAccount(transaction.payer_account_id)) {
+    return transaction.payer_account_id;
+  }
+  const canonical = canonicalTxId(transaction.transaction_id ?? '');
+  const prefix = canonical?.split('@')[0];
+  if (!prefix || !validAccount(prefix) || !Array.isArray(transaction.transfers) || transaction.transfers.length === 0) {
+    return undefined;
+  }
+  const debitedPayerFee = transaction.transfers.some(
+    (entry) => entry.account === prefix && Number.isSafeInteger(entry.amount) && Number(entry.amount) < 0 && entry.is_approval !== true,
+  );
+  return debitedPayerFee ? prefix : undefined;
 }
 function verifiedDate(timestamp: string): string | null {
   const match = /^(\d+)\.(\d{1,9})$/.exec(timestamp);
@@ -70,7 +85,7 @@ export function createHederaDepositVerifier(options: HederaDepositVerifierOption
       if (matching.length !== 1) return null;
       const transaction = matching[0]!;
       if (transaction.result !== 'SUCCESS') return null;
-      const payerAccount = transaction.payer_account_id;
+      const payerAccount = resolveMirrorPayer(transaction);
       if (!payerAccount || payerAccount === recipient || !allowedPayers.includes(payerAccount)) return null;
       const date = verifiedDate(transaction.consensus_timestamp ?? '');
       if (!date) return null;

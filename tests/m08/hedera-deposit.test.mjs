@@ -37,3 +37,24 @@ test('M08-T01 wrong network, token, recipient, failed transaction, and invalid a
   assert.equal(await setup({ transactions: [{ ...transaction.transactions[0], token_transfers: transaction.transactions[0].token_transfers.map((entry) => ({ ...entry, account: '0.0.789' })) }] }).verify({ tenantId: 'tenant-a', network: 'testnet', transactionId: '0.0.123@1764000000.000000001' }), null);
   assert.equal(await setup({ transactions: [{ ...transaction.transactions[0], token_transfers: [{ token_id: '0.0.999', account: '0.0.123', amount: -1250001 }, { token_id: '0.0.999', account: '0.0.456', amount: 1250001 }] }] }).verify({ tenantId: 'tenant-a', network: 'testnet', transactionId: '0.0.123@1764000000.000000001' }), null);
 });
+
+test('M08-T02 resolves payer from real Hedera Mirror Node transaction_id and HBAR fee transfers when payer_account_id is omitted', async () => {
+  const realMirrorShape = {
+    transactions: [{
+      transaction_id: '0.0.123-1764000000-000000001',
+      consensus_timestamp: '1764000000.000000001',
+      result: 'SUCCESS',
+      transfers: [
+        { account: '0.0.802', amount: 2281403, is_approval: false },
+        { account: '0.0.123', amount: -2281403, is_approval: false },
+      ],
+      token_transfers: [
+        { token_id: '0.0.999', account: '0.0.123', amount: -1250000 },
+        { token_id: '0.0.999', account: '0.0.456', amount: 1250000 },
+      ],
+    }],
+  };
+  const receipt = await setup(realMirrorShape).verify({ tenantId: 'tenant-a', network: 'testnet', transactionId: '0.0.123@1764000000.000000001' });
+  assert.equal(receipt?.payerAccount, '0.0.123');
+  assert.equal(receipt?.amountCents, 125);
+});
