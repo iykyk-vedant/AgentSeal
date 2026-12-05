@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { FormEvent, useState } from 'react';
-import { Shield } from 'lucide-react';
 
 export default function SignInPage() {
   const [error, setError] = useState('');
@@ -22,7 +22,7 @@ export default function SignInPage() {
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Sign in failed. Try again.'); }
     finally { setBusy(false); }
   }
-  return <main className="auth-page"><section className="auth-card"><Link href="/sign-in" className="auth-brand"><span className="brand-mark"><Shield size={20} aria-hidden="true"/></span>AgentSeal</Link><p className="eyebrow">Secure coding workspace</p><h1>Sign in</h1><p className="auth-description">Use your organization account to open your workspace.</p>
+  return <main className="auth-page"><section className="auth-card"><Link href="/sign-in" className="auth-brand"><span className="brand-mark"><Image src="/agentseal-logo.png" alt="" width={30} height={30} priority/></span>AgentSeal</Link><p className="eyebrow">Secure coding workspace</p><h1>Sign in</h1><p className="auth-description">Use your organization account to open your workspace.</p>
     <form onSubmit={submit} noValidate><div className="field"><label htmlFor="email">Email</label><input id="email" name="email" type="email" autoComplete="username" required maxLength={254}/></div><div className="field"><label htmlFor="password">Password</label><input id="password" name="password" type="password" autoComplete="current-password" required maxLength={1024}/></div>{error && <p className="form-error" role="alert">{error}</p>}<button className="button button-primary auth-submit" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button></form>
     <p className="auth-footnote">Workspace accounts are provisioned by your organization administrator. <Link href="/setup">Set up a workspace</Link></p>
   </section></main>;

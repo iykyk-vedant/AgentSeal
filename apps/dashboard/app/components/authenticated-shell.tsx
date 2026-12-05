@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import { Activity, Archive, BadgeCheck, ChevronDown, ClipboardCheck, FolderGit2, Landmark, LayoutDashboard, Menu, Settings, Shield, Wallet, X } from 'lucide-react';
@@ -14,8 +15,20 @@ const sections = [
 
 function formatCredits(cents:number):string{return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);}
 
+type BreadcrumbItem = { label: string; href?: string };
+function breadcrumbsFor(pathname: string): BreadcrumbItem[] {
+  if (/^\/projects\/[^/]+\/workspace\/?$/.test(pathname)) return [{ label: 'Projects', href: '/projects' }, { label: 'Coding Workspace' }];
+  const titles: Record<string, string> = {
+    '/overview': 'Overview', '/projects': 'Projects', '/observers': 'Observer directory', '/audits': 'Audit Center',
+    '/approvals': 'Approvals', '/evidence': 'Evidence Vault', '/wallet': 'Wallet & Usage',
+    '/admin/economics': 'Operating Economics', '/admin/treasury': 'Conversion history',
+  };
+  return [{ label: 'AgentSeal', href: '/overview' }, { label: titles[pathname] ?? 'Workspace' }];
+}
+
 export function AuthenticatedShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const breadcrumbs = breadcrumbsFor(pathname);
   const router = useRouter();
   const [identity, setIdentity] = useState<Identity | null>(null);
   const [failed, setFailed] = useState(false);
@@ -64,7 +77,7 @@ export function AuthenticatedShell({ children }: { children: ReactNode }) {
     <a className="skip-link" href="#main-content">Skip to main content</a>
     {mobileOpen && <button className="drawer-scrim" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
     <aside className={`sidebar${mobileOpen ? ' sidebar-open' : ''}`} aria-label="Primary navigation">
-      <Link className="brand" href="/overview" aria-label="AgentSeal overview"><span className="brand-mark"><Shield size={19} aria-hidden="true" /></span><span>AgentSeal</span></Link>
+      <Link className="brand" href="/overview" aria-label="AgentSeal overview"><span className="brand-mark"><Image src="/agentseal-logo.png" alt="" width={30} height={30} priority /></span><span>AgentSeal</span></Link>
       <button className="workspace-trigger" onClick={() => setDialogOpen(true)} aria-haspopup="dialog"><span><span className="workspace-label">Current workspace</span><span className="workspace-value">Workspace <small>· {identity.tenantId.slice(0, 8)}</small></span></span><ChevronDown size={16} aria-hidden="true" /></button>
       <nav className="nav-groups">
         {sections.map((section) => {
@@ -78,7 +91,7 @@ export function AuthenticatedShell({ children }: { children: ReactNode }) {
       <div className="sidebar-bottom"><button className="nav-link" aria-label="Sign out" onClick={() => void signOut()}><X size={18} aria-hidden="true"/><span>Sign out</span></button></div>
     </aside>
     <div className="content-frame">
-      <header className="topbar"><button className="mobile-menu" aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={mobileOpen} onClick={() => setMobileOpen((open) => !open)}>{mobileOpen ? <X/> : <Menu/>}</button><div className="breadcrumb"><span>AgentSeal</span><span aria-hidden="true">/</span><span>{pathname.endsWith('/workspace') ? 'Coding Workspace' : pathname === '/projects' ? 'Projects' : pathname==='/wallet'?'Wallet & Usage':pathname==='/evidence'?'Evidence Vault':pathname==='/observers'?'Observer directory':pathname==='/admin/economics'?'Operating Economics':pathname==='/admin/treasury'?'Conversion history':'Overview'}</span></div><div className="topbar-actions"><Link className="topbar-wallet-balance" href="/wallet" aria-label={availableCredits===null?'Wallet, credits unavailable':`${formatCredits(availableCredits)} available credits`}><Wallet size={16} aria-hidden="true"/><span>{availableCredits===null?'Credits unavailable':formatCredits(availableCredits)}</span></Link><span className="role-label">{identity.roles.join(', ')}</span><button className="avatar-button" aria-label="Workspace access" aria-haspopup="dialog" onClick={() => setDialogOpen(true)}><span>W</span></button></div></header>
+      <header className="topbar"><button className="mobile-menu" aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={mobileOpen} onClick={() => setMobileOpen((open) => !open)}>{mobileOpen ? <X/> : <Menu/>}</button><nav className="breadcrumb" aria-label="Breadcrumb"><ol>{breadcrumbs.map((item, index) => <li key={`${item.label}-${index}`}>{index > 0 && <span className="breadcrumb-separator" aria-hidden="true">/</span>}{item.href ? <Link href={item.href}>{item.label}</Link> : <span aria-current="page">{item.label}</span>}</li>)}</ol></nav><div className="topbar-actions"><Link className="topbar-wallet-balance" href="/wallet" aria-label={availableCredits===null?'Wallet, credits unavailable':`${formatCredits(availableCredits)} available credits`}><Wallet size={16} aria-hidden="true"/><span>{availableCredits===null?'Credits unavailable':formatCredits(availableCredits)}</span></Link><span className="role-label">{identity.roles.join(', ')}</span><button className="avatar-button" aria-label="Workspace access" aria-haspopup="dialog" onClick={() => setDialogOpen(true)}><span>W</span></button></div></header>
     <main id="main-content" className="main-content">{children}</main>
     </div>
     <dialog ref={dialogRef} className="workspace-dialog" aria-labelledby="workspace-dialog-title" aria-describedby="workspace-dialog-description" onClose={() => setDialogOpen(false)} onKeyDown={(event) => {

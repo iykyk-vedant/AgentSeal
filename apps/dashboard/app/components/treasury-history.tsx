@@ -44,7 +44,7 @@ export function TreasuryHistory() {
   const delivered = history.providerPayments.filter(deliveryVerified).length;
 
   return <div className="treasury-page">
-    <div className="page-heading treasury-heading"><div><p className="treasury-eyebrow">Organization · Treasury</p><h1>Conversion history</h1><p className="page-description">Review saved quotes, confirmed swaps, provider receipts, operating funds, and bridge reconciliation.</p></div><button className="button button-secondary treasury-refresh" onClick={() => void load()} disabled={loading}><RefreshCw size={16} aria-hidden="true" className={loading ? 'treasury-spin' : ''}/>{loading ? 'Refreshing' : 'Refresh'}</button></div>
+    <div className="page-heading treasury-heading"><div><p className="eyebrow">Organization · Treasury</p><h1>Conversion history</h1><p className="page-description">Review saved quotes, confirmed swaps, provider receipts, operating funds, and bridge reconciliation.</p></div><button className="button button-secondary treasury-refresh" onClick={() => void load()} disabled={loading}><RefreshCw size={16} aria-hidden="true" className={loading ? 'treasury-spin' : ''}/>{loading ? 'Refreshing' : 'Refresh'}</button></div>
     <div className="treasury-metrics" aria-label="Treasury summary">
       <article><span><WalletCards size={17}/>Working capital</span><strong>{money(workingCapital)}</strong><small>Prefunded operating capital recorded</small></article>
       <article><span><ArrowDownLeft size={17}/>Earned revenue</span><strong>{money(earnedRevenue)}</strong><small>Earned allocations recorded</small></article>

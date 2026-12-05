@@ -283,7 +283,7 @@ export function AdminEconomics() {
     <section aria-labelledby="economics-page-title">
       <div className="page-heading flex-wrap">
         <div>
-          <p className="eyebrow">OPERATOR TREASURY</p>
+          <p className="eyebrow">Operator treasury</p>
           <h1 id="economics-page-title">Operating Economics</h1>
           <p className="page-description">
             Earned revenue, protected customer liabilities, provider expenses, fees, working capital, and HashScan proofs.

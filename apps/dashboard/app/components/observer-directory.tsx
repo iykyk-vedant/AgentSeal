@@ -243,7 +243,7 @@ export function ObserverDirectory() {
   return <section className="page-wrap observer-page" aria-labelledby="observer-title">
     <div className="page-heading">
       <div>
-        <p className="eyebrow">IDENTITY &amp; DISCOVERY</p>
+        <p className="eyebrow">Identity and discovery</p>
         <h1 id="observer-title">Observer directory</h1>
         <p className="page-description">Resolve an ENS identity and review its published service and payment records.</p>
       </div>
